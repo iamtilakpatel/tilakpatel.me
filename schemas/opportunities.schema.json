@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tilakpatel.me/schemas/opportunities.schema.json",
+  "title": "Student Resources Hub — Engineering Opportunities dataset",
+  "description": "Canonical snapshot of engineering opportunities for high-school students, or an incremental research update merged into one. This file is the source of truth for every allowed enum value and for the field allowlist; tools/validate_opportunities.py reads its enums directly so the two cannot drift.",
+  "type": "object",
+  "required": ["schema_version", "kind", "generated_at", "cycle_focus", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "description": "Dataset schema version. Bumped only for breaking shape changes."
+    },
+    "kind": {
+      "enum": ["snapshot", "incremental"],
+      "description": "The canonical file is always a 'snapshot'. Research updates may be either; both are merged by cycle_id and never delete records."
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "ISO-8601 UTC timestamp. Must not be older than the canonical dataset it replaces."
+    },
+    "cycle_focus": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The application cycle this dataset is being maintained for, e.g. '2026-2027'."
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One record per program-cycle. Never a per-URL record: distinct programs and distinct cycles of one program may share a URL.",
+      "items": { "$ref": "#/$defs/record" }
+    }
+  },
+
+  "$defs": {
+    "date": {
+      "anyOf": [
+        { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        { "type": "null" }
+      ]
+    },
+    "url": {
+      "anyOf": [
+        { "type": "string", "pattern": "^https?://\\S+$" },
+        { "type": "null" }
+      ]
+    },
+
+    "category": {
+      "description": "Coarse, student-facing grouping. Deliberately separates employment internships, university research, paid mentored research programmes, educational programmes, competitions and direct outreach.",
+      "enum": [
+        "employment_internship",
+        "engineering_apprenticeship",
+        "university_research",
+        "mentored_research_program",
+        "mentored_technical_project",
+        "educational_program",
+        "competition",
+        "community_organization",
+        "outreach_target"
+      ]
+    },
+    "record_type": {
+      "description": "Finer-grained shape of the opportunity.",
+      "enum": [
+        "internship",
+        "apprenticeship",
+        "faculty_lab_research",
+        "summer_research_program",
+        "mentored_technical_project",
+        "competition",
+        "summer_camp",
+        "workshop_series",
+        "experiential_program",
+        "club_organization",
+        "outreach_contact"
+      ]
+    },
+    "availability": {
+      "description": "Whether an application exists and is open RIGHT NOW. Independent of eligibility and of the student's personal progress.",
+      "enum": [
+        "open_verified",
+        "open_reported",
+        "expected",
+        "conditional",
+        "rolling",
+        "closed",
+        "unknown",
+        "watch",
+        "not_applicable"
+      ]
+    },
+    "format": { "enum": ["in_person", "hybrid", "remote", "unknown"] },
+    "verification_status": {
+      "description": "'reported' = a source was read but not re-checked this cycle. 'verified' = re-checked, and requires sources plus last_verified. 'unverified' = no source reviewed. 'stale' = previously verified but past its review window.",
+      "enum": ["reported", "verified", "unverified", "stale"]
+    },
+    "relevance_level": { "enum": ["high", "moderate", "exploratory", "low"] },
+    "eligibility_status": {
+      "description": "How completely the published eligibility requirements are understood — never a verdict on a particular student.",
+      "enum": ["stated", "conditional", "unknown"]
+    },
+    "age_reference": {
+      "description": "The date an age requirement is measured against. 'unknown' when the source did not say; never assumed.",
+      "enum": ["program_start", "application_deadline", "unknown"]
+    },
+    "citizenship_requirement": { "enum": ["any", "us_citizen", "us_person", "unknown"] },
+    "residency_requirement": { "enum": ["any", "national", "state", "local", "unknown"] },
+    "cost_type": { "enum": ["free", "paid", "stipend", "mixed", "unknown"] },
+    "selectivity_level": { "enum": ["open", "competitive", "highly_selective", "unknown"] },
+    "deadline_confidence": { "enum": ["confirmed", "reported", "expected", "unknown"] },
+    "discipline": {
+      "enum": [
+        "aerospace",
+        "rocketry_propulsion",
+        "mechanical",
+        "robotics",
+        "embedded_avionics",
+        "electronics",
+        "cad_simulation",
+        "prototyping",
+        "manufacturing_testing",
+        "lab_research"
+      ]
+    },
+
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cycle_id",
+        "program_id",
+        "title",
+        "organization",
+        "category",
+        "record_type",
+        "disciplines",
+        "summary",
+        "responsibilities",
+        "deliverables",
+        "official_url",
+        "application_url",
+        "sources",
+        "cycle",
+        "availability",
+        "format",
+        "location",
+        "duration",
+        "dates",
+        "eligibility",
+        "academic_prerequisites",
+        "cost",
+        "residential",
+        "selectivity",
+        "relevance",
+        "verification",
+        "tags"
+      ],
+      "properties": {
+        "cycle_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Stable identity of THIS program in THIS cycle. Unique across the dataset. Never derived from a URL."
+        },
+        "program_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Identifies the underlying programme across cycles. Several cycle_ids may share one program_id."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "organization": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/category" },
+        "record_type": { "$ref": "#/$defs/record_type" },
+        "disciplines": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/discipline" }
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "responsibilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "What the student actually does. Empty when the reviewed source did not say."
+        },
+        "deliverables": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Expected technical output. Empty when the reviewed source did not say."
+        },
+        "official_url": { "$ref": "#/$defs/url" },
+        "application_url": {
+          "$ref": "#/$defs/url",
+          "description": "Only set when the reviewed material distinguishes a separate application form from the programme page."
+        },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^https?://\\S+$" },
+          "description": "Supporting source URLs preserved from the review. Empty when none were recorded."
+        },
+        "cycle": { "type": "string", "pattern": "^([0-9]{4}|ongoing)$" },
+        "availability": { "$ref": "#/$defs/availability" },
+        "format": { "$ref": "#/$defs/format" },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["country", "region", "city", "remote", "notes"],
+          "properties": {
+            "country": { "anyOf": [{ "type": "string", "pattern": "^[A-Z]{2}$" }, { "type": "null" }] },
+            "region": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+            "city": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+            "remote": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["weeks_min", "weeks_max", "notes"],
+          "properties": {
+            "weeks_min": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "weeks_max": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "dates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["opens", "deadline", "deadline_confidence", "program_start", "program_end", "rolling", "notes"],
+          "properties": {
+            "opens": { "$ref": "#/$defs/date" },
+            "deadline": { "$ref": "#/$defs/date" },
+            "deadline_confidence": { "$ref": "#/$defs/deadline_confidence" },
+            "program_start": { "$ref": "#/$defs/date" },
+            "program_end": { "$ref": "#/$defs/date" },
+            "rolling": { "type": "boolean" },
+            "notes": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "description": "Verbatim-ish display text for windows that have no exact date, e.g. 'Expected January–February 2027 (reported)'."
+            }
+          }
+        },
+        "eligibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "min_age",
+            "max_age",
+            "age_reference",
+            "grade_min",
+            "grade_max",
+            "citizenship",
+            "work_authorization",
+            "residency",
+            "notes"
+          ],
+          "description": "Published requirements only. This is not a personal eligibility verdict and must never be presented as universal.",
+          "properties": {
+            "status": { "$ref": "#/$defs/eligibility_status" },
+            "min_age": { "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 99 }, { "type": "null" }] },
+            "max_age": { "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 99 }, { "type": "null" }] },
+            "age_reference": { "$ref": "#/$defs/age_reference" },
+            "grade_min": { "anyOf": [{ "type": "integer", "minimum": 6, "maximum": 13 }, { "type": "null" }] },
+            "grade_max": { "anyOf": [{ "type": "integer", "minimum": 6, "maximum": 13 }, { "type": "null" }] },
+            "citizenship": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["requirement", "notes"],
+              "properties": {
+                "requirement": { "$ref": "#/$defs/citizenship_requirement" },
+                "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              }
+            },
+            "work_authorization": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["required", "notes"],
+              "properties": {
+                "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+                "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              }
+            },
+            "residency": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["requirement", "states", "notes"],
+              "properties": {
+                "requirement": { "$ref": "#/$defs/residency_requirement" },
+                "states": { "type": "array", "items": { "type": "string" } },
+                "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+              }
+            },
+            "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "academic_prerequisites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "recommended", "notes"],
+          "properties": {
+            "required": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "recommended": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cost_type",
+            "currency",
+            "application_fee",
+            "tuition_min",
+            "tuition_max",
+            "additional_costs",
+            "stipend",
+            "financial_aid",
+            "notes"
+          ],
+          "properties": {
+            "cost_type": { "$ref": "#/$defs/cost_type" },
+            "currency": { "anyOf": [{ "type": "string", "pattern": "^[A-Z]{3}$" }, { "type": "null" }] },
+            "application_fee": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "tuition_min": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "tuition_max": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "additional_costs": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "stipend": { "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+            "financial_aid": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+            "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "residential": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["available", "notes"],
+          "properties": {
+            "available": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "selectivity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "evidence"],
+          "description": "Documented selectivity only. 'unknown' when no acceptance data was published.",
+          "properties": {
+            "level": { "$ref": "#/$defs/selectivity_level" },
+            "evidence": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+          }
+        },
+        "relevance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "rationale"],
+          "properties": {
+            "level": { "$ref": "#/$defs/relevance_level" },
+            "rationale": { "type": "string", "minLength": 1 }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "first_discovered",
+            "imported_at",
+            "last_verified",
+            "last_updated",
+            "material_change"
+          ],
+          "properties": {
+            "status": { "$ref": "#/$defs/verification_status" },
+            "first_discovered": {
+              "$ref": "#/$defs/date",
+              "description": "When the opportunity was genuinely first found. null when that history is unknown — never invented."
+            },
+            "imported_at": {
+              "$ref": "#/$defs/date",
+              "description": "When the record entered this dataset. Distinct from first_discovered."
+            },
+            "last_verified": { "$ref": "#/$defs/date" },
+            "last_updated": {
+              "$ref": "#/$defs/date",
+              "description": "Last MATERIAL change. Routine re-verification must not move this."
+            },
+            "material_change": {
+              "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }],
+              "description": "One-line summary of the last material change. null for a first import."
+            }
+          }
+        },
+        "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

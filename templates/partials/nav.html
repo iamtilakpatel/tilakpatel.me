@@ -17,8 +17,9 @@
       {% for item in nav_items %}
       <li><a href="/{{ item.url }}">{{ item.label }}</a></li>
       {% endfor %}
-      {% elif page in ['projects', 'about', 'blog', 'post'] and nav.get('projects_nav') is sequence %}
-      {# Projects index, My Journey, the Build Log index and article pages use
+      {% elif page in ['projects', 'about', 'blog', 'post', 'resources'] and nav.get('projects_nav') is sequence %}
+      {# Projects index, My Journey, the Build Log index, article pages and the
+         unlisted Student Resources Hub use
          the same approved label set with page-accurate destinations:
          Journey = the actual Journey page, Beyond = its homepage section. #}
       {% for item in nav.projects_nav %}
@@ -51,7 +52,7 @@
       <a href="/{{ item.url }}">{{ item.label }}</a>
       {% endfor %}
       <a href="/#contact">{{ nav.cta.label }}</a>
-      {% elif page in ['projects', 'about', 'blog', 'post'] and nav.get('projects_nav') is sequence %}
+      {% elif page in ['projects', 'about', 'blog', 'post', 'resources'] and nav.get('projects_nav') is sequence %}
       {% for item in nav.projects_nav %}
       <a href="{{ item.url }}">{{ item.label }}</a>
       {% endfor %}

@@ -1,0 +1,904 @@
+{% extends "base.html" %}
+
+{% block title %}Student Resources Hub — {{ meta.author }}{% endblock %}
+{% block description %}Discover internships, research programs, competitions and hands-on engineering experiences for high school students.{% endblock %}
+{% block body_page %}resources{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="/assets/css/resources.css" />
+<script src="/assets/js/resources-data.js" defer></script>
+<script src="/assets/js/resources.js" defer></script>
+{% endblock %}
+
+{# ── presentation labels ──────────────────────────────────────────────────── #}
+{% set CATEGORY_LABELS = {
+  "employment_internship": "Internships",
+  "engineering_apprenticeship": "Apprenticeships",
+  "university_research": "University research",
+  "mentored_research_program": "Mentored research programmes",
+  "mentored_technical_project": "Mentored technical projects",
+  "educational_program": "Camps & courses",
+  "competition": "Competitions",
+  "community_organization": "Organisations & clubs",
+  "outreach_target": "Direct outreach"
+} %}
+
+{% set AVAILABILITY_LABELS = {
+  "open_verified": "Verified open",
+  "open_reported": "Reported open",
+  "expected": "Expected to open",
+  "conditional": "Conditionally open",
+  "rolling": "Rolling",
+  "closed": "Closed",
+  "unknown": "Unconfirmed",
+  "watch": "On watch",
+  "not_applicable": "Not an application"
+} %}
+
+{% set RELEVANCE_LABELS = {
+  "high": "High relevance",
+  "moderate": "Moderate relevance",
+  "exploratory": "Exploratory",
+  "low": "Low relevance"
+} %}
+
+{% set VERIFICATION_LABELS = {
+  "verified": "Verified",
+  "reported": "Reported",
+  "unverified": "Unverified",
+  "stale": "Stale"
+} %}
+
+{% set DISCIPLINE_LABELS = {
+  "aerospace": "Aerospace",
+  "rocketry_propulsion": "Rocketry & propulsion",
+  "mechanical": "Mechanical",
+  "robotics": "Robotics",
+  "embedded_avionics": "Embedded & avionics",
+  "electronics": "Electronics",
+  "cad_simulation": "CAD & simulation",
+  "prototyping": "Prototyping",
+  "manufacturing_testing": "Manufacturing & testing",
+  "lab_research": "Lab research"
+} %}
+
+{% set ELIGIBILITY_STATUS_LABELS = {
+  "stated": "Published requirements stated",
+  "conditional": "Published requirements are conditional",
+  "unknown": "Published requirements not established"
+} %}
+
+{% set AGE_REFERENCE_LABELS = {
+  "program_start": "Measured at program start",
+  "application_deadline": "Measured at application deadline",
+  "unknown": "Reference date not stated"
+} %}
+
+{% set CITIZENSHIP_LABELS = {
+  "any": "No citizenship restriction stated",
+  "us_citizen": "U.S. citizen",
+  "us_person": "U.S. person",
+  "unknown": "Not stated"
+} %}
+
+{% set RESIDENCY_LABELS = {
+  "any": "No residency restriction stated",
+  "national": "National",
+  "state": "State",
+  "local": "Local",
+  "unknown": "Not stated"
+} %}
+
+{% set COST_TYPE_LABELS = {
+  "free": "Free",
+  "paid": "Paid",
+  "stipend": "Stipend",
+  "mixed": "Mixed",
+  "unknown": "Not stated"
+} %}
+
+{% set SELECTIVITY_LABELS = {
+  "open": "Open",
+  "competitive": "Competitive",
+  "highly_selective": "Highly selective",
+  "unknown": "Not stated"
+} %}
+
+{% set DEADLINE_CONFIDENCE_LABELS = {
+  "confirmed": "confirmed",
+  "reported": "reported",
+  "expected": "expected",
+  "unknown": "unknown"
+} %}
+
+{% set FORMAT_LABELS = {
+  "in_person": "In person",
+  "hybrid": "Hybrid",
+  "remote": "Remote",
+  "unknown": "Not stated"
+} %}
+
+{# ── formatting helpers ───────────────────────────────────────────────────── #}
+
+{% macro money(value, currency) -%}
+{%- if currency and currency != "USD" -%}{{ currency }} {{ "{:,}".format(value) }}{%- else -%}${{ "{:,}".format(value) }}{%- endif -%}
+{%- endmacro %}
+
+{% macro list_text(values) -%}
+{%- if values -%}{{ values | join(" · ") }}{%- else -%}Not stated{%- endif -%}
+{%- endmacro %}
+
+{% macro verification_text(record) -%}
+{%- set v = record.verification -%}
+{%- if v.status == "verified" -%}
+Verified{% if v.last_verified %} on {{ v.last_verified }}{% endif %} — re-check details on the official site.
+{%- elif v.status == "reported" -%}
+Reported — independent verification pending; confirm details on the official site.
+{%- elif v.status == "stale" -%}
+Stale{% if v.last_verified %} (last verified {{ v.last_verified }}){% endif %} — re-check before applying.
+{%- else -%}
+Unverified — no source reviewed; confirm details on the official site.
+{%- endif -%}
+{%- endmacro %}
+
+{% macro deadline_text(dates) -%}
+{%- if dates.deadline -%}
+{{ dates.deadline }} ({{ DEADLINE_CONFIDENCE_LABELS.get(dates.deadline_confidence, "unknown") }})
+{%- elif dates.notes -%}
+{{ dates.notes }}
+{%- else -%}
+Not published
+{%- endif -%}
+{%- endmacro %}
+
+{% macro age_text(e) -%}
+{%- if e.min_age is not none and e.max_age is not none -%}
+{%- if e.min_age == e.max_age -%}Age {{ e.min_age }}{%- else -%}Ages {{ e.min_age }}–{{ e.max_age }}{%- endif -%}
+{%- elif e.min_age is not none -%}
+Age {{ e.min_age }}+
+{%- elif e.max_age is not none -%}
+Up to age {{ e.max_age }}
+{%- else -%}
+Not stated
+{%- endif -%}
+{%- if (e.min_age is not none or e.max_age is not none) and e.age_reference -%}
+ · {{ AGE_REFERENCE_LABELS.get(e.age_reference, "Reference date not stated") }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro grade_text(e) -%}
+{%- if e.grade_min is not none and e.grade_max is not none -%}
+{%- if e.grade_min == e.grade_max -%}Grade {{ e.grade_min }}{%- else -%}Grades {{ e.grade_min }}–{{ e.grade_max }}{%- endif -%}
+{%- elif e.grade_min is not none -%}
+Grade {{ e.grade_min }}+
+{%- elif e.grade_max is not none -%}
+Up to grade {{ e.grade_max }}
+{%- else -%}
+Not stated
+{%- endif -%}
+{%- endmacro %}
+
+{% macro duration_text(duration) -%}
+{%- set parts = [] -%}
+{%- if duration.weeks_min is not none and duration.weeks_max is not none -%}
+{%- if duration.weeks_min == duration.weeks_max -%}
+{%- set _ = parts.append(duration.weeks_min ~ (" week" if duration.weeks_min == 1 else " weeks")) -%}
+{%- else -%}
+{%- set _ = parts.append(duration.weeks_min ~ "–" ~ duration.weeks_max ~ " weeks") -%}
+{%- endif -%}
+{%- elif duration.weeks_min is not none -%}
+{%- set _ = parts.append("At least " ~ duration.weeks_min ~ (" week" if duration.weeks_min == 1 else " weeks")) -%}
+{%- elif duration.weeks_max is not none -%}
+{%- set _ = parts.append("Up to " ~ duration.weeks_max ~ (" week" if duration.weeks_max == 1 else " weeks")) -%}
+{%- endif -%}
+{%- if duration.notes -%}{%- set _ = parts.append(duration.notes) -%}{%- endif -%}
+{%- if parts -%}{{ parts | join(" · ") }}{%- else -%}Not stated{%- endif -%}
+{%- endmacro %}
+
+{% macro location_text(location) -%}
+{%- set parts = [] -%}
+{%- if location.city -%}{%- set _ = parts.append(location.city) -%}{%- endif -%}
+{%- if location.region -%}{%- set _ = parts.append(location.region) -%}{%- endif -%}
+{%- if location.country -%}{%- set _ = parts.append(location.country) -%}{%- endif -%}
+{%- if location.remote -%}{%- set _ = parts.append("Remote") -%}{%- endif -%}
+{%- if location.notes -%}{%- set _ = parts.append(location.notes) -%}{%- endif -%}
+{%- if parts -%}{{ parts | join(", ") }}{%- else -%}Not stated{%- endif -%}
+{%- endmacro %}
+
+{% macro residential_text(residential) -%}
+{%- if residential.available is sameas true -%}Available{% if residential.notes %} · {{ residential.notes }}{% endif %}
+{%- elif residential.available is sameas false -%}Not available{% if residential.notes %} · {{ residential.notes }}{% endif %}
+{%- else -%}Not stated{% if residential.notes %} · {{ residential.notes }}{% endif %}
+{%- endif -%}
+{%- endmacro %}
+
+{# ── detail helpers ───────────────────────────────────────────────────────── #}
+
+{% macro fact(label) %}
+<div class="ress-detail-fact">
+  <dt>{{ label }}</dt>
+  <dd>{{ caller() }}</dd>
+</div>
+{% endmacro %}
+
+{% macro fact_text(label, value) %}
+{% call fact(label) %}{% if value is none or value == "" %}Not stated{% else %}{{ value }}{% endif %}{% endcall %}
+{% endmacro %}
+
+{% macro list_fact(label, values) %}
+{% call fact(label) %}
+{% if values %}
+<ul class="ress-detail-list">
+  {% for value in values %}<li>{{ value }}</li>{% endfor %}
+</ul>
+{% else %}Not stated{% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro link_fact(label, url, text) %}
+{% set href = url | safe_url %}
+{% call fact(label) %}
+{% if href %}
+<a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ text or href }}</a>
+{% else %}Not stated{% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro sources_fact(sources) %}
+{% call fact("Supporting sources") %}
+{% if sources %}
+<ul class="ress-detail-list">
+  {% for source in sources %}
+  {% set href = source | safe_url %}
+  <li>
+    {% if href %}
+    <a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ href }}</a>
+    {% else %}
+    Invalid source URL
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}No supporting sources recorded{% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro static_detail(record) %}
+<details class="ress-static-detail">
+  <summary>Details &amp; application</summary>
+  <div class="ress-detail-content">
+    {% if record.category == "outreach_target" or record.availability == "not_applicable" %}
+    <p class="ress-detail-flag">
+      Direct outreach target — this is an organisation to contact, not an application programme.
+    </p>
+    {% endif %}
+    {% if record.availability == "closed" %}
+    <p class="ress-detail-flag">Closed — kept in this dataset for the next application cycle.</p>
+    {% endif %}
+
+    <section class="ress-detail-section">
+      <h4>Program</h4>
+      <dl class="ress-detail-facts">
+        {{ fact_text("Program", record.title) }}
+        {{ fact_text("Organization", record.organization) }}
+        {{ fact_text("Description", record.summary) }}
+        {{ link_fact("Official website", record.official_url, "Open the official website") }}
+        {% if record.application_url %}
+        {{ link_fact("Application", record.application_url, "Open the application page") }}
+        {% else %}
+        {{ fact_text("Application", "No separate application link published") }}
+        {% endif %}
+      </dl>
+    </section>
+
+    <section class="ress-detail-section">
+      <h4>Technical experience</h4>
+      <dl class="ress-detail-facts">
+        {% call fact("Disciplines") %}
+        {% if record.disciplines %}
+        {% for discipline in record.disciplines %}{{ DISCIPLINE_LABELS.get(discipline, discipline) }}{% if not loop.last %} · {% endif %}{% endfor %}
+        {% else %}Not stated{% endif %}
+        {% endcall %}
+        {{ list_fact("Responsibilities", record.responsibilities) }}
+        {{ list_fact("Deliverables", record.deliverables) }}
+        {{ fact_text("Relevance", (RELEVANCE_LABELS.get(record.relevance.level, record.relevance.level)) ~ " — " ~ record.relevance.rationale) }}
+      </dl>
+    </section>
+
+    <section class="ress-detail-section">
+      <h4>Eligibility</h4>
+      <dl class="ress-detail-facts">
+        {{ fact_text("Published requirements", ELIGIBILITY_STATUS_LABELS.get(record.eligibility.status, record.eligibility.status)) }}
+        {{ fact_text("Age", age_text(record.eligibility)) }}
+        {{ fact_text("Age reference", AGE_REFERENCE_LABELS.get(record.eligibility.age_reference, "Reference date not stated")) }}
+        {{ fact_text("Grades", grade_text(record.eligibility)) }}
+        {{ list_fact("Academic prerequisites", record.academic_prerequisites.required) }}
+        {{ list_fact("Recommended preparation", record.academic_prerequisites.recommended) }}
+        {% if record.academic_prerequisites.notes %}
+        {{ fact_text("Prerequisite notes", record.academic_prerequisites.notes) }}
+        {% endif %}
+        {% call fact("Citizenship") %}
+        {{ CITIZENSHIP_LABELS.get(record.eligibility.citizenship.requirement, "Not stated") }}{% if record.eligibility.citizenship.notes %} · {{ record.eligibility.citizenship.notes }}{% endif %}
+        {% endcall %}
+        {% call fact("Work authorization") %}
+        {% if record.eligibility.work_authorization.required is sameas true %}Required{% elif record.eligibility.work_authorization.required is sameas false %}Not required{% else %}Not established{% endif %}{% if record.eligibility.work_authorization.notes %} · {{ record.eligibility.work_authorization.notes }}{% endif %}
+        {% endcall %}
+        {% call fact("Residency") %}
+        {{ RESIDENCY_LABELS.get(record.eligibility.residency.requirement, "Not stated") }}{% if record.eligibility.residency.states %} · {{ record.eligibility.residency.states | join(", ") }}{% endif %}{% if record.eligibility.residency.notes %} · {{ record.eligibility.residency.notes }}{% endif %}
+        {% endcall %}
+        {% if record.eligibility.notes %}
+        {{ fact_text("Unresolved conditions", record.eligibility.notes) }}
+        {% endif %}
+      </dl>
+    </section>
+
+    <section class="ress-detail-section">
+      <h4>Logistics</h4>
+      <dl class="ress-detail-facts">
+        {{ fact_text("Location", location_text(record.location)) }}
+        {{ fact_text("Format", FORMAT_LABELS.get(record.format, "Not stated")) }}
+        {{ fact_text("Residential", residential_text(record.residential)) }}
+        {{ fact_text("Applications open", record.dates.opens) }}
+        {{ fact_text("Deadline", deadline_text(record.dates)) }}
+        {{ fact_text("Program starts", record.dates.program_start) }}
+        {{ fact_text("Program ends", record.dates.program_end) }}
+        {{ fact_text("Rolling", "Yes" if record.dates.rolling else "No") }}
+        {% if record.dates.notes %}
+        {{ fact_text("Timing notes", record.dates.notes) }}
+        {% endif %}
+        {{ fact_text("Duration", duration_text(record.duration)) }}
+      </dl>
+    </section>
+
+    <section class="ress-detail-section">
+      <h4>Cost and selectivity</h4>
+      <dl class="ress-detail-facts">
+        {{ fact_text("Cost type", COST_TYPE_LABELS.get(record.cost.cost_type, record.cost.cost_type)) }}
+        {% call fact("Tuition") %}
+        {% if record.cost.tuition_min is not none and record.cost.tuition_max is not none %}
+        {% if record.cost.tuition_min == record.cost.tuition_max %}
+        {{ money(record.cost.tuition_min, record.cost.currency) }}
+        {% else %}
+        {{ money(record.cost.tuition_min, record.cost.currency) }}–{{ money(record.cost.tuition_max, record.cost.currency) }}
+        {% endif %}
+        {% elif record.cost.tuition_min is not none %}
+        From {{ money(record.cost.tuition_min, record.cost.currency) }}
+        {% elif record.cost.tuition_max is not none %}
+        Up to {{ money(record.cost.tuition_max, record.cost.currency) }}
+        {% else %}
+        Not stated
+        {% endif %}
+        {% endcall %}
+        {{ fact_text("Application fee", money(record.cost.application_fee, record.cost.currency) if record.cost.application_fee is not none else "Not stated") }}
+        {{ fact_text("Additional costs", money(record.cost.additional_costs, record.cost.currency) if record.cost.additional_costs is not none else "Not stated") }}
+        {{ fact_text("Compensation", money(record.cost.stipend, record.cost.currency) if record.cost.stipend is not none else "Not stated") }}
+        {{ fact_text("Financial assistance", record.cost.financial_aid) }}
+        {% if record.cost.notes %}
+        {{ fact_text("Cost notes", record.cost.notes) }}
+        {% endif %}
+        {{ fact_text("Selectivity", (SELECTIVITY_LABELS.get(record.selectivity.level, record.selectivity.level)) ~ (" — " ~ record.selectivity.evidence if record.selectivity.evidence else "")) }}
+      </dl>
+    </section>
+
+    <section class="ress-detail-section">
+      <h4>Research provenance</h4>
+      <dl class="ress-detail-facts">
+        {{ fact_text("Verification", VERIFICATION_LABELS.get(record.verification.status, "Unverified")) }}
+        {{ fact_text("Last verified", record.verification.last_verified or "Not re-checked") }}
+        {{ fact_text("Last material update", record.verification.last_updated or "Not recorded") }}
+        {{ fact_text("Material change", record.verification.material_change or "No material change recorded") }}
+        {{ fact_text("Added to dataset", record.verification.imported_at or "Unknown") }}
+        {{ sources_fact(record.sources) }}
+      </dl>
+    </section>
+
+    <section class="ress-detail-section">
+      <h4>My application</h4>
+      <p class="ress-hint">
+        Status, notes, next actions and reminder dates are stored in this browser only.
+        Enable JavaScript to edit them here or in My tracker.
+      </p>
+    </section>
+  </div>
+</details>
+{% endmacro %}
+
+{% macro static_row(record) %}
+<li class="ress-row" data-cycle-id="{{ record.cycle_id }}">
+  <div class="ress-row-head">
+    <h4 class="ress-row-title">
+      {% set official_href = record.official_url | safe_url %}
+      {% if official_href %}
+      <a href="{{ official_href }}" target="_blank" rel="noopener noreferrer">{{ record.title }}</a>
+      {% else %}
+      {{ record.title }}
+      {% endif %}
+    </h4>
+    <span class="ress-chip ress-chip--{{ record.availability }}">{{ AVAILABILITY_LABELS.get(record.availability, record.availability) }}</span>
+  </div>
+  <p class="ress-row-org">{{ record.organization }}</p>
+  <p class="ress-row-meta">
+    <span class="ress-mono">{{ CATEGORY_LABELS.get(record.category, record.category) }}</span>
+    {% if record.dates.deadline %}
+    <span class="ress-mono">Deadline {{ record.dates.deadline }}</span>
+    {% endif %}
+    {% if record.eligibility.grade_min is not none %}
+    <span class="ress-mono">{{ grade_text(record.eligibility) }}</span>
+    {% endif %}
+  </p>
+  <p class="ress-row-summary">{{ record.summary }}</p>
+  {% if record.dates.notes %}
+  <p class="ress-row-note">{{ record.dates.notes }}</p>
+  {% endif %}
+  <p class="ress-row-note">
+    Added to this dataset {{ record.verification.imported_at or "unknown date" }}{% if record.verification.material_change %}
+    · changed: {{ record.verification.material_change }}{% endif %}
+  </p>
+  <p class="ress-row-verify">
+    <span class="ress-relevance">{{ RELEVANCE_LABELS.get(record.relevance.level, record.relevance.level) }}</span>
+    <span class="ress-verify ress-verify--{{ record.verification.status }}">{{ VERIFICATION_LABELS.get(record.verification.status, "Unverified") }}</span>
+    {{ verification_text(record) }}
+  </p>
+  {{ static_detail(record) }}
+</li>
+{% endmacro %}
+
+{% set records = dataset.records %}
+{% set verified_count = records | selectattr("verification.status", "equalto", "verified") | list | length %}
+{% set reported_count = records | selectattr("verification.status", "equalto", "reported") | list | length %}
+{% set unverified_count = records | selectattr("verification.status", "equalto", "unverified") | list | length %}
+{% set stale_count = records | selectattr("verification.status", "equalto", "stale") | list | length %}
+{% set high_count = records | selectattr("relevance.level", "equalto", "high") | rejectattr("availability", "equalto", "closed") | list | length %}
+{% set open_count = records | selectattr("availability", "in", ["open_verified", "open_reported"]) | list | length %}
+{% set upcoming_count = records | selectattr("availability", "in", ["expected", "watch", "unknown", "conditional", "rolling"]) | list | length %}
+{# Closed records keep their past deadline but must not lead an "upcoming" list. #}
+{% set dated = records | selectattr("dates.deadline") | rejectattr("availability", "equalto", "closed") | selectattr("dates.deadline", "ge", today) | list | sort(attribute="dates.deadline") %}
+{% set deadline_ids = dated[:5] | map(attribute="cycle_id") | list %}
+{# Picks exclude anything already listed above, so the two columns do not repeat. #}
+{# A closed programme is kept in the dataset, but it is not a current pick. #}
+{% set picks = records | selectattr("relevance.level", "equalto", "high") | rejectattr("cycle_id", "in", deadline_ids) | rejectattr("availability", "equalto", "closed") | list %}
+{% set expected = records | selectattr("availability", "in", ["expected", "watch"]) | list | sort(attribute="title") %}
+{% set closed = records | selectattr("availability", "equalto", "closed") | list %}
+{% set outreach = records | selectattr("category", "equalto", "outreach_target") | list %}
+{# Provenance views: what entered the dataset recently, and what actually changed. #}
+{% set added = records | sort(attribute="verification.imported_at", reverse=True) %}
+{% set changed = records | selectattr("verification.material_change") | list %}
+{% set regions = records | map(attribute="location.region") | select | unique | list | sort %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="figure-label">STUDENT RESOURCES</span>
+    <h1>Student Resources Hub</h1>
+    <p class="subtitle">
+      Discover internships, research programs, competitions and hands-on engineering
+      experiences for high school students.
+    </p>
+    <div class="ress-intro">
+      <p>
+        I built this index while looking for my own next step, and I am sharing it
+        because the searching was the slow part.
+        {% if records and verified_count == records | length %}
+        Every entry has been checked against an official source, but deadlines, costs
+        and eligibility still change, so confirm details on the organisation's own page
+        before you apply.
+        {% elif verified_count == 0 and reported_count == 0 %}
+        Everything here is <strong>unverified</strong>: deadlines, costs and eligibility
+        change, and none of these entries has been confirmed against the organisation's
+        own page yet. Check the official site before you apply.
+        {% else %}
+        This dataset mixes verification levels: some entries are confirmed against
+        an official page, others still need independent checking. Deadlines, costs
+        and eligibility change, so confirm details on the official site before you apply.
+        {% endif %}
+      </p>
+      <p>
+        Nothing on this page is published about you. Saved items, application status
+        and notes stay in this browser only.
+      </p>
+    </div>
+  </div>
+</header>
+
+<section class="section ress-section">
+  <div class="container">
+
+    <div class="ress-meta">
+      <span class="figure-label">DATASET</span>
+      <p class="ress-meta-line">
+        <span>
+          Generated
+          <time datetime="{{ dataset.generated_at }}">{{ dataset.generated_at[:10] }}</time>
+        </span>
+        <span>{{ records | length }} records</span>
+        <span>Cycle focus {{ dataset.cycle_focus }}</span>
+        <span>
+          {{ verified_count }} verified · {{ reported_count }} reported ·
+          {{ unverified_count }} unverified{% if stale_count %} · {{ stale_count }} stale{% endif %}
+        </span>
+      </p>
+      <p class="ress-freshness" id="ress-freshness" role="status" aria-live="polite"></p>
+    </div>
+
+    {# These are anchors so they still work with JavaScript disabled. The script
+       upgrades them to an accessible tab pattern. #}
+    <nav class="ress-tabs" id="ress-tabs" aria-label="Resource views">
+      <a class="ress-tab" id="ress-tab-overview" href="#ress-overview" data-view="overview">Overview</a>
+      <a class="ress-tab" id="ress-tab-explore" href="#ress-explore" data-view="explore">Explore</a>
+      <a class="ress-tab" id="ress-tab-tracker" href="#ress-tracker" data-view="tracker">My tracker</a>
+      <a class="ress-tab" id="ress-tab-watchlist" href="#ress-watchlist" data-view="watchlist">Watchlist</a>
+    </nav>
+
+    {# ── Overview ─────────────────────────────────────────────────────────── #}
+    <section class="ress-view" id="ress-overview" data-view="overview" aria-labelledby="ress-tab-overview">
+      <h2 class="ress-view-title">Overview</h2>
+
+      <ul class="ress-metrics">
+        <li>
+          <b id="ress-metric-opportunities">{{ records | selectattr("category", "ne", "outreach_target") | list | length }}</b>
+          <span>opportunities and programmes</span>
+        </li>
+        <li>
+          <b id="ress-metric-open">{{ open_count }}</b>
+          <span>open now</span>
+        </li>
+        <li>
+          <b id="ress-metric-upcoming">{{ upcoming_count }}</b>
+          <span>upcoming or unconfirmed</span>
+        </li>
+        <li>
+          <b id="ress-metric-high">{{ high_count }}</b>
+          <span>high relevance</span>
+        </li>
+        <li>
+          <b id="ress-metric-tracked">0</b>
+          <span>tracked in this browser</span>
+        </li>
+        <li>
+          <b id="ress-metric-active">0</b>
+          <span>applications in progress</span>
+        </li>
+        <li>
+          <b id="ress-saved-count">0</b>
+          <span>saved in this browser</span>
+        </li>
+      </ul>
+
+      <div class="ress-columns">
+        <div class="ress-column">
+          <h3>
+            Next deadlines
+            <span class="ress-metric-badge" id="ress-metric-deadlines">{{ dated[:5] | length }}</span>
+          </h3>
+          <ul class="ress-list" id="ress-overview-deadlines">
+            {% for record in dated[:5] %}
+            {{ static_row(record) }}
+            {% endfor %}
+          </ul>
+          {% if not dated %}
+          <p class="ress-empty">No upcoming deadlines have been published for the records in this dataset.</p>
+          {% endif %}
+        </div>
+
+        <div class="ress-column">
+          <h3>
+            High-relevance picks
+            <span class="ress-metric-badge" id="ress-metric-picks">{{ picks[:4] | length }}</span>
+          </h3>
+          <ul class="ress-list" id="ress-overview-picks">
+            {% for record in picks[:4] %}
+            {{ static_row(record) }}
+            {% endfor %}
+          </ul>
+          {% if not picks %}
+          <p class="ress-empty">No high-relevance records in this dataset.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <p class="ress-hint">
+        "High relevance" is my own judgement for a student who likes building
+        hardware: hands-on work with a real deliverable, close to aerospace,
+        robotics or research practice.
+      </p>
+
+      <div class="ress-columns">
+        <div class="ress-column">
+          <h3>
+            Recently added
+            <span class="ress-metric-badge" id="ress-metric-added">{{ added[:4] | length }}</span>
+          </h3>
+          <ul class="ress-list" id="ress-overview-added">
+            {% for record in added[:4] %}
+            {{ static_row(record) }}
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="ress-column">
+          <h3>
+            Materially updated
+            <span class="ress-metric-badge" id="ress-metric-changed">{{ changed[:4] | length }}</span>
+          </h3>
+          <ul class="ress-list" id="ress-overview-changed">
+            {% for record in changed[:4] %}
+            {{ static_row(record) }}
+            {% endfor %}
+          </ul>
+          <p class="ress-empty" id="ress-overview-changed-empty" {% if changed %}hidden{% endif %}>
+            No material changes have been recorded since this dataset was assembled.
+            Re-checking a source does not count as a change.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {# ── Explore ──────────────────────────────────────────────────────────── #}
+    <section class="ress-view" id="ress-explore" data-view="explore" aria-labelledby="ress-tab-explore">
+      <h2 class="ress-view-title">Explore</h2>
+
+      <p class="ress-hint">
+        Default view prioritises internships and research. Filters and sorting need
+        JavaScript; the full list below is always readable without it.
+      </p>
+
+      <details class="ress-filters" id="ress-filters">
+        <summary>Filters and sorting</summary>
+        <form class="ress-filter-grid" id="ress-filter-form" onsubmit="return false">
+          <div class="ress-field">
+            <label for="ress-filter-search">Search</label>
+            <input type="search" id="ress-filter-search" placeholder="Robotics, NASA, Illinois…" autocomplete="off" />
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-category">Category</label>
+            <select id="ress-filter-category">
+              <option value="">All categories</option>
+              {% for key, label in CATEGORY_LABELS.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-discipline">Discipline</label>
+            <select id="ress-filter-discipline">
+              <option value="">All disciplines</option>
+              <option value="aerospace">Aerospace</option>
+              <option value="rocketry_propulsion">Rocketry &amp; propulsion</option>
+              <option value="mechanical">Mechanical</option>
+              <option value="robotics">Robotics</option>
+              <option value="embedded_avionics">Embedded &amp; avionics</option>
+              <option value="electronics">Electronics</option>
+              <option value="cad_simulation">CAD &amp; simulation</option>
+              <option value="prototyping">Prototyping</option>
+              <option value="manufacturing_testing">Manufacturing &amp; testing</option>
+              <option value="lab_research">Lab research</option>
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-availability">Availability</label>
+            <select id="ress-filter-availability">
+              <option value="">Any availability</option>
+              {% for key, label in AVAILABILITY_LABELS.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-relevance">Relevance</label>
+            <select id="ress-filter-relevance">
+              <option value="">Any relevance</option>
+              {% for key, label in RELEVANCE_LABELS.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-format">Format</label>
+            <select id="ress-filter-format">
+              <option value="">Any format</option>
+              <option value="in_person">In person</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="remote">Remote</option>
+              <option value="unknown">Not stated</option>
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-region">Region</label>
+            <select id="ress-filter-region">
+              <option value="">Anywhere</option>
+              {% for region in regions %}
+              <option value="{{ region }}">{{ region }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-grade">My grade</label>
+            <select id="ress-filter-grade">
+              <option value="">Any grade</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-age">My age</label>
+            <select id="ress-filter-age">
+              <option value="">Any age</option>
+              {% for age in range(13, 20) %}
+              <option value="{{ age }}">{{ age }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-cost">Cost</label>
+            <select id="ress-filter-cost">
+              <option value="">Any cost</option>
+              <option value="free">Free</option>
+              <option value="stipend">Stipend or paid</option>
+              <option value="paid">Has a fee</option>
+              <option value="unknown">Not stated</option>
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-deadline">Deadline</label>
+            <select id="ress-filter-deadline">
+              <option value="">Any deadline</option>
+              <option value="30">Within 30 days</option>
+              <option value="90">Within 90 days</option>
+              <option value="dated">Has a published date</option>
+              <option value="none">No published date</option>
+            </select>
+          </div>
+          <div class="ress-field">
+            <label for="ress-filter-sort">Sort by</label>
+            <select id="ress-filter-sort">
+              <option value="relevance">Relevance</option>
+              <option value="deadline">Soonest deadline</option>
+              <option value="cost">Lowest cost</option>
+              <option value="recent">Recently added</option>
+              <option value="updated">Recently changed</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+        </form>
+      </details>
+
+      <div class="ress-toolbar">
+        <p class="ress-count" id="ress-count" role="status" aria-live="polite">
+          {{ records | length }} opportunities
+        </p>
+        <button class="ress-view-toggle" type="button" id="ress-view-toggle" aria-pressed="false">
+          List view
+        </button>
+      </div>
+
+      {# Server-rendered, grouped, and complete: this is the no-JavaScript view.
+         The script removes it only after the interactive grid renders. #}
+      <div class="ress-static" id="ress-static">
+        {% for category, group in records | groupby("category") %}
+        <section class="ress-group">
+          <h3>{{ CATEGORY_LABELS.get(category, category) }}</h3>
+          <ul class="ress-list">
+            {% for record in group | sort(attribute="title") %}
+            {{ static_row(record) }}
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+
+      <ul class="ress-grid" id="ress-grid" hidden></ul>
+      <p class="ress-empty" id="ress-grid-empty" hidden>
+        No opportunities match those filters.
+        <button class="text-link" type="button" id="ress-clear-filters">Clear filters</button>
+      </p>
+    </section>
+
+    {# ── My tracker ───────────────────────────────────────────────────────── #}
+    <section class="ress-view" id="ress-tracker" data-view="tracker" aria-labelledby="ress-tab-tracker">
+      <h2 class="ress-view-title">My tracker</h2>
+
+      <p class="ress-hint">
+        Saved items, application status, notes, next actions and reminder dates are
+        stored in this browser only. They are never published and never sync between
+        devices. Reminders are shown here; nothing is emailed or pushed.
+      </p>
+
+      <div id="ress-tracker-body">
+        <p class="ress-empty" id="ress-tracker-empty">
+          Nothing tracked yet. Save an opportunity or set a status and it will appear
+          here with notes, a next action and a reminder date.
+        </p>
+      </div>
+
+      <div class="ress-actions">
+        <button class="button secondary" type="button" id="ress-export-personal">
+          Export my tracker
+        </button>
+        <span class="ress-file">
+          <label for="ress-import-personal">Import my tracker backup</label>
+          <input type="file" id="ress-import-personal" accept="application/json,.json" />
+        </span>
+        <button class="button secondary" type="button" id="ress-clear-personal">
+          Delete my tracker data
+        </button>
+      </div>
+
+      <div class="ress-subsection">
+        <h3>Research data</h3>
+        <p class="ress-hint">
+          Separate from your tracker. Importing research data never overwrites your
+          saved items, notes or statuses; restoring a tracker backup never changes the
+          published dataset.
+        </p>
+        <div class="ress-actions">
+          <span class="ress-file">
+            <label for="ress-import-dataset">Import opportunity data</label>
+            <input type="file" id="ress-import-dataset" accept="application/json,.json" />
+          </span>
+          <button class="button secondary" type="button" id="ress-reset-dataset">
+            Restore published dataset
+          </button>
+        </div>
+      </div>
+
+      <p class="ress-message" id="ress-message" role="status" aria-live="polite"></p>
+    </section>
+
+    {# ── Watchlist ────────────────────────────────────────────────────────── #}
+    <section class="ress-view" id="ress-watchlist" data-view="watchlist" aria-labelledby="ress-tab-watchlist">
+      <h2 class="ress-view-title">Watchlist</h2>
+
+      <div class="ress-subsection">
+        <h3>Expected or unconfirmed openings</h3>
+        <ul class="ress-list" id="ress-watchlist-expected">
+          {% for record in expected %}
+          {{ static_row(record) }}
+          {% endfor %}
+        </ul>
+        {% if not expected %}
+        <p class="ress-empty">No upcoming openings recorded for this cycle.</p>
+        {% endif %}
+      </div>
+
+      <div class="ress-subsection">
+        <h3>Closed — kept for the next cycle</h3>
+        <ul class="ress-list" id="ress-watchlist-closed">
+          {% for record in closed %}
+          {{ static_row(record) }}
+          {% endfor %}
+        </ul>
+        {% if not closed %}
+        <p class="ress-empty">No closed opportunities recorded for this cycle.</p>
+        {% endif %}
+      </div>
+
+      <div class="ress-subsection">
+        <h3>Direct outreach — not applications</h3>
+        <p class="ress-hint">
+          These are organisations to contact rather than programmes accepting
+          applications. They are listed separately on purpose.
+        </p>
+        <ul class="ress-list" id="ress-watchlist-outreach">
+          {% for record in outreach | sort(attribute="title") %}
+          {{ static_row(record) }}
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <footer class="ress-footer">
+      <p class="ress-hint">
+        This page is unlisted and excluded from search indexing, but it is not
+        private: anyone with the address can read it. Please do not treat it as a
+        confidential list.
+      </p>
+    </footer>
+
+  </div>
+</section>
+
+<script type="application/json" id="ress-dataset">{{ dataset_json | safe }}</script>
+{% endblock %}

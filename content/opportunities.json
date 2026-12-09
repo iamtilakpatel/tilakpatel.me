@@ -1,0 +1,3982 @@
+{
+  "cycle_focus": "2026-2027",
+  "generated_at": "2026-12-09T02:25:00Z",
+  "kind": "snapshot",
+  "records": [
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "watch",
+      "category": "employment_internship",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Compensation is site-specific.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "aeop-research-internships-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Openings vary by host site; no eligible opening was verified.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Eligibility varies by host site and was not established.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://aeopinternships-fellowships.org/search-openings/",
+      "organization": "Army Educational Outreach Program",
+      "program_id": "aeop-research-internships",
+      "record_type": "internship",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Funded lab research in principle, but no verified opening was found."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in a laboratory as a funded intern, depending on the host site."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A searchable set of funded laboratory research internships; no eligible opening had been verified when the source material was reviewed.",
+      "tags": [
+        "internship",
+        "research",
+        "funded"
+      ],
+      "title": "AEOP research internships",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "rolling",
+      "category": "community_organization",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Membership cost was not reviewed.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "aiaa-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": true
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Student membership eligibility was not confirmed.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.aiaa.org/",
+      "organization": "American Institute of Aeronautics and Astronautics",
+      "program_id": "aiaa",
+      "record_type": "club_organization",
+      "relevance": {
+        "level": "low",
+        "rationale": "Useful for people and events, but not a programme with a project deliverable."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Join as a student member and take part in society activities."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A professional aerospace society with student membership pathways; student eligibility was not confirmed.",
+      "tags": [
+        "society",
+        "aerospace",
+        "membership"
+      ],
+      "title": "AIAA",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "closed",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported at $195 per team plus materials.",
+        "stipend": null,
+        "tuition_max": 195,
+        "tuition_min": 195
+      },
+      "cycle": "2026",
+      "cycle_id": "american-rocketry-challenge-2026",
+      "dates": {
+        "deadline": "2026-12-06",
+        "deadline_confidence": "reported",
+        "notes": "Registration closed on December 6, 2026.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A competition rocket and flight results."
+      ],
+      "disciplines": [
+        "rocketry_propulsion",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Team and age requirements were not reviewed in detail.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.rocketrychallenge.org/",
+      "organization": "Aerospace Industries Association",
+      "program_id": "american-rocketry-challenge",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Direct rocket design and testing, and the closest match to this site's own rocketry work."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Design, build, and test a model rocket as a team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A model-rocketry design and flight competition whose registration closed on December 6, 2026; kept in the dataset as a next-cycle reference.",
+      "tags": [
+        "competition",
+        "rocketry",
+        "closed"
+      ],
+      "title": "American Rocketry Challenge",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "rolling",
+      "category": "community_organization",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Local squadron costs vary.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "civil-air-patrol-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": true
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Cadet age requirements were not reviewed; check with a local squadron.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.gocivilairpatrol.com/programs/cadets",
+      "organization": "Civil Air Patrol",
+      "program_id": "civil-air-patrol",
+      "record_type": "club_organization",
+      "relevance": {
+        "level": "low",
+        "rationale": "Leadership and aviation exposure, but not an engineering project."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Join a local squadron and take part in cadet activities."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A cadet programme run through local squadrons covering aviation and leadership; cost and requirements depend on the squadron.",
+      "tags": [
+        "cadets",
+        "aviation",
+        "local"
+      ],
+      "title": "Civil Air Patrol",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "collins-aerospace-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "embedded_avionics"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No published high-school programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Rockford",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://careers.rtx.com/",
+      "organization": "Collins Aerospace",
+      "program_id": "collins-aerospace",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Local avionics work worth a conversation, though no student programme is advertised."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Contact the company about supervised project or shadowing options."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target rather than a listed student programme: a Rockford avionics employer to ask about supervised projects.",
+      "tags": [
+        "outreach",
+        "avionics",
+        "rockford"
+      ],
+      "title": "Collins Aerospace",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "unknown",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported at $1,350-$1,700.",
+        "stipend": null,
+        "tuition_max": 1700,
+        "tuition_min": 1350
+      },
+      "cycle": "2027",
+      "cycle_id": "eaa-explore-aviation-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Seat availability was reported as something to check; no date was published.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Fabrication work completed during the camp."
+      ],
+      "disciplines": [
+        "aerospace",
+        "manufacturing_testing"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": 17,
+        "min_age": 14,
+        "notes": "Ages 14-17 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Oshkosh",
+        "country": "US",
+        "notes": null,
+        "region": "Wisconsin",
+        "remote": false
+      },
+      "official_url": "https://www.eaa.org/education/eaa-air-academy/overnight_camps",
+      "organization": "Experimental Aircraft Association",
+      "program_id": "eaa-explore-aviation",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Aircraft fabrication is unusually hands-on for a high-school camp."
+      },
+      "residential": {
+        "available": true,
+        "notes": "An overnight camp (reported)."
+      },
+      "responsibilities": [
+        "Take part in aircraft fabrication activities."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "An overnight aviation camp reported to include aircraft fabrication work; seat availability was unconfirmed.",
+      "tags": [
+        "camp",
+        "aviation",
+        "residential"
+      ],
+      "title": "EAA Explore Aviation",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "rolling",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported free; local event scheduling applies.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "ongoing",
+      "cycle_id": "eaa-young-eagles-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Scheduled through local chapters and events.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": true
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": 17,
+        "min_age": 8,
+        "notes": "Ages 8-17 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.eaa.org/eaa/youth/free-ye-flights",
+      "organization": "Experimental Aircraft Association",
+      "program_id": "eaa-young-eagles",
+      "record_type": "experiential_program",
+      "relevance": {
+        "level": "low",
+        "rationale": "A single introductory flight: inspiring, but not sustained engineering practice."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A free introductory flight programme for young people, run through local EAA chapters and events.",
+      "tags": [
+        "flight",
+        "introductory",
+        "local"
+      ],
+      "title": "EAA Young Eagles",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "watch",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported free.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "fermilab-saturday-morning-physics-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Session criteria and dates were not published in the reviewed material.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Session eligibility criteria were not reviewed.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Batavia",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://education.fnal.gov/program/saturday-morning-physics/",
+      "organization": "Fermi National Accelerator Laboratory",
+      "program_id": "fermilab-saturday-morning-physics",
+      "record_type": "workshop_series",
+      "relevance": {
+        "level": "low",
+        "rationale": "Free physics exposure nearby, but not engineering-practice experience."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A free Saturday physics series at Fermilab; session criteria were reported as needing a check.",
+      "tags": [
+        "workshop",
+        "physics",
+        "illinois"
+      ],
+      "title": "Fermilab Saturday Morning Physics",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported free.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "fermilab-saturday-morning-quantum-2027",
+      "dates": {
+        "deadline": "2027-01-08",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Grades 9-12 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Chicago",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://education.fnal.gov/program/saturday-morning-quantum-in-chicago/",
+      "organization": "Fermi National Accelerator Laboratory",
+      "program_id": "fermilab-saturday-morning-quantum",
+      "record_type": "workshop_series",
+      "relevance": {
+        "level": "low",
+        "rationale": "Free research exposure, but a lecture series rather than a build."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A free quantum-research series in Chicago for grades 9-12, reported with a January 8, 2027 deadline.",
+      "tags": [
+        "workshop",
+        "quantum",
+        "chicago"
+      ],
+      "title": "Fermilab Saturday Morning Quantum",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "A free curriculum was reported.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2026",
+      "cycle_id": "gama-aviation-design-challenge-2026",
+      "dates": {
+        "deadline": "2026-12-18",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A simulation-based aircraft design entry."
+      ],
+      "disciplines": [
+        "aerospace",
+        "cad_simulation"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Participation is reported through a school team.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://gama.aero/opportunities-in-ga/aviation-challenge/",
+      "organization": "General Aviation Manufacturers Association",
+      "program_id": "gama-aviation-design-challenge",
+      "record_type": "competition",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Aircraft design practice, but the entry runs through a school team."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work through the provided curriculum as a school team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A school-team aircraft design competition built around a free flight-simulation curriculum, reported with a December 18, 2026 deadline.",
+      "tags": [
+        "competition",
+        "aviation",
+        "school-team"
+      ],
+      "title": "GAMA Aviation Design Challenge",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "No minimum GPA or transcript required at application stage.",
+        "recommended": [],
+        "required": []
+      },
+      "application_url": "https://science.gmu.edu/assip/how-apply",
+      "availability": "open_verified",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": 25,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "Need-based application and tuition waivers available; contact program.",
+        "notes": "Official how-to-apply page lists $1,299 tuition plus $25 application fee; earlier report lists $1,344 tuition. Confirm 2027 tuition before payment.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "gmu-assip-2027",
+      "dates": {
+        "deadline": "2027-02-12",
+        "deadline_confidence": "confirmed",
+        "notes": "Deadline described as midnight Eastern on February 12; submit early.",
+        "opens": null,
+        "program_end": "2027-08-11",
+        "program_start": "2027-06-17",
+        "rolling": false
+      },
+      "deliverables": [
+        "Final research poster"
+      ],
+      "disciplines": [
+        "robotics",
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Full-time; mentor-specific hours.",
+        "weeks_max": 8,
+        "weeks_min": 8
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "Age 15 by June 17 for remote or computer lab placements; age 16 for wet labs. Confirm mentor-specific requirements.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "hybrid",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": "Virginia",
+        "remote": true
+      },
+      "official_url": "https://science.gmu.edu/assip",
+      "organization": "George Mason University",
+      "program_id": "gmu-assip",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Mentored research close to the robotics and modelling work already on this site."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in a research group under a faculty mentor."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://science.gmu.edu/assip",
+        "https://science.gmu.edu/assip/faqs",
+        "https://science.gmu.edu/assip/how-apply",
+        "https://science.gmu.edu/assip/prospective-2027-assip-mentors"
+      ],
+      "summary": "Eight-week full-time faculty-mentored original research; mentor determines project and format.",
+      "tags": [
+        "research",
+        "robotics",
+        "virginia"
+      ],
+      "title": "George Mason ASSIP",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-09",
+        "last_verified": "2026-12-08",
+        "material_change": "Confirmed open status, program dates and age rules; tuition discrepancy flagged.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "iowa-state-aerospace-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No formal high-school placement programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Ames",
+        "country": "US",
+        "notes": null,
+        "region": "Iowa",
+        "remote": false
+      },
+      "official_url": "https://www.aere.iastate.edu/",
+      "organization": "Iowa State University",
+      "program_id": "iowa-state-aerospace",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "An aerospace department out of state, so practical mainly for remote mentoring."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Identify a faculty mentor and ask about supervised research."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target: a university aerospace engineering department to approach about mentor-supervised research.",
+      "tags": [
+        "outreach",
+        "aerospace",
+        "iowa"
+      ],
+      "title": "Iowa State Aerospace",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "employment_internship",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Pay was not stated; multiple states were reported.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "lockheed-martin-space-2027",
+      "dates": {
+        "deadline": "2027-01-03",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": 16,
+        "notes": "16 or older by the start date, and enrolled at a local school (reported).",
+        "residency": {
+          "notes": "A local school requirement was reported.",
+          "requirement": "local",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": "Multiple states",
+        "remote": false
+      },
+      "official_url": "https://sustainability.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html",
+      "organization": "Lockheed Martin",
+      "program_id": "lockheed-martin-space",
+      "record_type": "internship",
+      "relevance": {
+        "level": "high",
+        "rationale": "Direct aerospace industry experience, with eligibility conditions that decide fit."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work as a high-school intern within a company team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A high-school internship pathway into an aerospace company, reported to require applicants to be 16 by the start date and enrolled at a local school.",
+      "tags": [
+        "internship",
+        "aerospace",
+        "industry"
+      ],
+      "title": "Lockheed Martin Space",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported unpaid.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "lsu-engineering-research-2027",
+      "dates": {
+        "deadline": "2027-02-05",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "15 and older, with a local-student restriction (reported).",
+        "residency": {
+          "notes": "A local-student restriction was reported.",
+          "requirement": "local",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Baton Rouge",
+        "country": "US",
+        "notes": null,
+        "region": "Louisiana",
+        "remote": false
+      },
+      "official_url": "https://lsu.edu/eng/future/summer-camps/hssrprogram.php",
+      "organization": "Louisiana State University",
+      "program_id": "lsu-engineering-research",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Genuine lab research, though the reported local-student restriction limits who it fits."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in an engineering lab alongside university researchers."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "An unpaid engineering research placement reported as restricted to local students, with a February deadline.",
+      "tags": [
+        "research",
+        "louisiana",
+        "local"
+      ],
+      "title": "LSU Engineering Research",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "michigan-aerospace-robotics-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace",
+        "robotics"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No formal high-school placement programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Ann Arbor",
+        "country": "US",
+        "notes": null,
+        "region": "Michigan",
+        "remote": false
+      },
+      "official_url": "https://aero.engin.umich.edu/",
+      "organization": "University of Michigan",
+      "program_id": "michigan-aerospace-robotics",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Covers both aerospace and robotics, but no advertised student route."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Identify a faculty mentor and ask about supervised research."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://robotics.umich.edu/"
+      ],
+      "summary": "A direct outreach target: a university aerospace and robotics department to approach about mentor-supervised research.",
+      "tags": [
+        "outreach",
+        "aerospace",
+        "robotics",
+        "michigan"
+      ],
+      "title": "Michigan Aerospace / Robotics",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "reported"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported free.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2026",
+      "cycle_id": "mit-zero-robotics-2026",
+      "dates": {
+        "deadline": "2026-12-16",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Competition code submitted for ISS testing."
+      ],
+      "disciplines": [
+        "robotics",
+        "embedded_avionics"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "High-school team participation was reported.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "remote",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": true
+      },
+      "official_url": "https://zerorobotics.mit.edu/forms/5/public",
+      "organization": "Massachusetts Institute of Technology",
+      "program_id": "mit-zero-robotics",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Autonomous robotics with an ISS testing pathway."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Write autonomous control code as part of a high-school team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A team competition that runs student code on robots aboard the International Space Station; the reviewed link is the public team form. Reported with a December 16, 2026 deadline.",
+      "tags": [
+        "competition",
+        "robotics",
+        "iss"
+      ],
+      "title": "MIT Zero Robotics",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "rolling",
+      "category": "community_organization",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Membership and club costs vary.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "nar-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": true
+      },
+      "deliverables": [],
+      "disciplines": [
+        "rocketry_propulsion"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Membership requirements were not reviewed.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.nar.org/",
+      "organization": "National Association of Rocketry",
+      "program_id": "nar",
+      "record_type": "club_organization",
+      "relevance": {
+        "level": "low",
+        "rationale": "A route to local rocketry mentorship, not a structured programme."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A model-rocketry association with local clubs; membership and club options vary by location.",
+      "tags": [
+        "rocketry",
+        "club",
+        "membership"
+      ],
+      "title": "National Association of Rocketry",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "No entry fee was identified in the reviewed material.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2026",
+      "cycle_id": "nasa-dream-with-us-2026",
+      "dates": {
+        "deadline": "2026-12-08",
+        "deadline_confidence": "reported",
+        "notes": "A cutoff check was recommended. The deadline falls on the day this dataset was imported.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A design submission built in OpenVSP."
+      ],
+      "disciplines": [
+        "aerospace",
+        "cad_simulation"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Grades 9-12 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "remote",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": true
+      },
+      "official_url": "https://www.nasa.gov/directorates/armd/dream-with-us-high-school-design-challenge/",
+      "organization": "NASA",
+      "program_id": "nasa-dream-with-us",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Aerospace design work with a concrete deliverable and a public brief."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Design an aircraft concept against the challenge brief."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A NASA high-school aircraft design challenge using OpenVSP, reported with a December 8, 2026 deadline.",
+      "tags": [
+        "competition",
+        "aerospace",
+        "nasa"
+      ],
+      "title": "NASA Dream With Us",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "northrop-grumman-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "embedded_avionics"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Age-eligible options were reported as unresolved.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Rolling Meadows",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://www.northropgrumman.com/careers",
+      "organization": "Northrop Grumman",
+      "program_id": "northrop-grumman",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Sensors and avionics are relevant, but age eligibility for anything hands-on is unresolved."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Ask about options that are open to someone under 18."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target: a Rolling Meadows sensors and avionics employer to ask about age-eligible options.",
+      "tags": [
+        "outreach",
+        "avionics",
+        "illinois"
+      ],
+      "title": "Northrop Grumman",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "northwestern-robotics-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "robotics"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No formal high-school placement programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Evanston",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://robotics.northwestern.edu/",
+      "organization": "Northwestern University",
+      "program_id": "northwestern-robotics",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Robotics research close to the arm project, but no advertised student route."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Identify a faculty mentor and ask about supervised research."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target: a university robotics group to approach about mentor-supervised research.",
+      "tags": [
+        "outreach",
+        "robotics",
+        "illinois"
+      ],
+      "title": "Northwestern Robotics",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "purdue-aerospace-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No formal high-school placement programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "West Lafayette",
+        "country": "US",
+        "notes": null,
+        "region": "Indiana",
+        "remote": false
+      },
+      "official_url": "https://engineering.purdue.edu/AAE",
+      "organization": "Purdue University",
+      "program_id": "purdue-aerospace",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "A strong aerospace department, but no formal high-school route is advertised."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Identify a faculty mentor and ask about supervised research."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target: a university aerospace department to approach about mentor-supervised research.",
+      "tags": [
+        "outreach",
+        "aerospace",
+        "indiana"
+      ],
+      "title": "Purdue Aerospace",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "unknown",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Cost was not stated in the reviewed material.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "purdue-canepa-lab-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Direct inquiry; no application window was published in the reviewed material.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Faculty approval and age were both reported as conditions of joining.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "West Lafayette",
+        "country": "US",
+        "notes": null,
+        "region": "Indiana",
+        "remote": false
+      },
+      "official_url": "https://caneparesearch.org/misc/join/",
+      "organization": "Purdue University",
+      "program_id": "purdue-canepa-lab",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Real faculty lab with a computational focus, but no published student application process."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Contribute to computational materials research under faculty supervision."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A computational materials research group that describes joining by direct inquiry rather than through a posted application window.",
+      "tags": [
+        "research",
+        "materials",
+        "indiana"
+      ],
+      "title": "Purdue Canepa Lab",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "watch",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Cost was not stated in the reviewed material.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "sch-lunar-expedition-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "The next offering was not published in the reviewed material.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": null,
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Houston",
+        "country": "US",
+        "notes": null,
+        "region": "Texas",
+        "remote": false
+      },
+      "official_url": "https://spacecenter.org/",
+      "organization": "Space Center Houston",
+      "program_id": "sch-lunar-expedition",
+      "record_type": "experiential_program",
+      "relevance": {
+        "level": "low",
+        "rationale": "Space-themed activities rather than an engineering build."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A lunar-mission activity programme at Space Center Houston; the next offering was reported as needing a check. Shares its official website with a separate Space Center Houston competition.",
+      "tags": [
+        "space",
+        "houston",
+        "activity"
+      ],
+      "title": "Space Center Houston Lunar Expedition",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "watch",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Cost was not stated in the reviewed material.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "sch-mission-innovation-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "The next cycle was not confirmed.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": null,
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Houston",
+        "country": "US",
+        "notes": null,
+        "region": "Texas",
+        "remote": false
+      },
+      "official_url": "https://spacecenter.org/",
+      "organization": "Space Center Houston",
+      "program_id": "sch-mission-innovation",
+      "record_type": "competition",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Space-systems design work, but no confirmed next cycle."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Take part in a space-systems design challenge."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A space-systems design challenge at Space Center Houston; the next cycle was not confirmed in the reviewed material. Shares its official website with a separate Space Center Houston programme.",
+      "tags": [
+        "competition",
+        "space",
+        "texas"
+      ],
+      "title": "Space Center Houston Mission Innovation",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "unknown",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "$100 was reported.",
+        "stipend": null,
+        "tuition_max": 100,
+        "tuition_min": 100
+      },
+      "cycle": "2027",
+      "cycle_id": "tennessee-evol10-2027",
+      "dates": {
+        "deadline": "2027-02-09",
+        "deadline_confidence": "reported",
+        "notes": "Whether the 2027 application was actually open at review time was unconfirmed.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "mechanical",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 10,
+        "grade_min": 10,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising sophomore (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Knoxville",
+        "country": "US",
+        "notes": null,
+        "region": "Tennessee",
+        "remote": false
+      },
+      "official_url": "https://tickle.utk.edu/pre-college/evol10/",
+      "organization": "University of Tennessee",
+      "program_id": "tennessee-evol10",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "low",
+        "rationale": "General engineering exposure at a distance, with unresolved eligibility and availability."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work on guided engineering projects."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "An engineering summer programme reported for rising sophomores, with a February 9, 2027 deadline that still needed verification.",
+      "tags": [
+        "camp",
+        "tennessee"
+      ],
+      "title": "Tennessee eVOL10",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported at $995-$1,495 per team.",
+        "stipend": null,
+        "tuition_max": 1495,
+        "tuition_min": 995
+      },
+      "cycle": "2027",
+      "cycle_id": "uas4stem-2027",
+      "dates": {
+        "deadline": "2027-01-12",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A working autonomous drone and competition flights."
+      ],
+      "disciplines": [
+        "robotics",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": 19,
+        "min_age": 11,
+        "notes": "Ages 11-19 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://amablog.modelaircraft.org/uas4stem/",
+      "organization": "Academy of Model Aeronautics",
+      "program_id": "uas4stem",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Hands-on autonomous flight engineering that extends the robotics work on this site."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Build and fly an autonomous drone as a team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "An autonomous drone engineering competition for teams, reported with a January 12, 2027 deadline and a per-team cost.",
+      "tags": [
+        "competition",
+        "drones",
+        "team"
+      ],
+      "title": "UAS4STEM",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "Prior research not required.",
+        "recommended": [
+          "Programming familiarity",
+          "Relevant computer science, statistics or mathematics coursework"
+        ],
+        "required": []
+      },
+      "application_url": "https://datascience.uchicago.edu/education/internships/application/",
+      "availability": "open_verified",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "stipend",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Published 2027 stipend: $5,600.",
+        "stipend": 5600,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "uchicago-dsi-summer-lab-2027",
+      "dates": {
+        "deadline": "2027-01-11",
+        "deadline_confidence": "confirmed",
+        "notes": "Deadline 11:59 pm Central on January 11; information session December 9, 2026 at 4 pm Central. FAQ contains a conflicting recommendation-letter date; use application page deadline.",
+        "opens": null,
+        "program_end": "2027-08-06",
+        "program_start": "2027-06-14",
+        "rolling": false
+      },
+      "deliverables": [
+        "Research project and final poster"
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Full-time, 9 am to 5 pm.",
+        "weeks_max": 8,
+        "weeks_min": 8
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "High school applicants must attend school and live year-round in the Chicago area and be able to commute. No explicit minimum age published; confirm eligibility at age 15.",
+        "residency": {
+          "notes": "Chicago area year-round residence and school attendance.",
+          "requirement": "local",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": "US work authorization and documentation required for stipend.",
+          "required": true
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Chicago",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://datascience.uchicago.edu/education/summerlab/",
+      "organization": "University of Chicago Data Science Institute",
+      "program_id": "uchicago-dsi-summer-lab",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Paid computational research with a published deadline and a defined programme."
+      },
+      "residential": {
+        "available": false,
+        "notes": "Housing not provided for high school students."
+      },
+      "responsibilities": [
+        "Carry out a supervised computational research project."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://datascience.uchicago.edu/education/summerlab/",
+        "https://datascience.uchicago.edu/education/summerlab/faq/",
+        "https://datascience.uchicago.edu/education/summerlab/program-details/",
+        "https://datascience.uchicago.edu/education/internships/application/"
+      ],
+      "summary": "Eight-week paid, in-person interdisciplinary computational research with a research mentor.",
+      "tags": [
+        "research",
+        "data-science",
+        "stipend",
+        "chicago"
+      ],
+      "title": "UChicago DSI Summer Lab",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-09",
+        "last_verified": "2026-12-08",
+        "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported at $3,500-$4,000.",
+        "stipend": null,
+        "tuition_max": 4000,
+        "tuition_min": 3500
+      },
+      "cycle": "2027",
+      "cycle_id": "uconn-explore-engineering-2027",
+      "dates": {
+        "deadline": "2027-04-15",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": "2027-02-01",
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "mechanical"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 11,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grades 9-11 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": "Connecticut",
+        "remote": false
+      },
+      "official_url": "https://vergnano.institute.uconn.edu/programs-opportunities/k-12-programs/explore-engineering/",
+      "organization": "University of Connecticut",
+      "program_id": "uconn-explore-engineering",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "low",
+        "rationale": "Broad engineering labs with no aerospace focus and a high reported cost."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in engineering labs during the session."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "An engineering lab experience for rising grades 9-11 reported with an application window from February 1 to April 15, 2027.",
+      "tags": [
+        "camp",
+        "connecticut"
+      ],
+      "title": "UConn Explore Engineering",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Cost was not stated in the reviewed material.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "uic-impact-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "expected",
+        "notes": "Applications were expected around mid-January 2027.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A design or prototype produced during the programme."
+      ],
+      "disciplines": [
+        "cad_simulation",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "The 2027 grade criteria were reported as needing confirmation.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Chicago",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://engineering.uic.edu/about/summer-special-programs/impact-summer-engineering-experience/",
+      "organization": "University of Illinois Chicago",
+      "program_id": "uic-impact",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "CAD and prototyping practice close to home, but eligibility for 2027 is unconfirmed."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Take part in supervised CAD and prototyping sessions."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A summer engineering experience at UIC built around CAD and prototyping; the 2027 grade criteria were reported as needing confirmation.",
+      "tags": [
+        "camp",
+        "cad",
+        "chicago"
+      ],
+      "title": "UIC IMPACT",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "uiuc-aerospace-mechanical-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No formal high-school placement programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Urbana",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://aerospace.illinois.edu/",
+      "organization": "University of Illinois Urbana-Champaign",
+      "program_id": "uiuc-aerospace-mechanical",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "The nearest aerospace department, and a plausible route to a mentor."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Identify a faculty mentor and ask about supervised research."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://mechse.illinois.edu/"
+      ],
+      "summary": "A direct outreach target: a university aerospace and mechanical department to approach about mentor-supervised research.",
+      "tags": [
+        "outreach",
+        "aerospace",
+        "illinois"
+      ],
+      "title": "UIUC Aerospace / Mechanical",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "reported"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Reported free, including housing and an award; not verified.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "uiuc-young-scholars-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "expected",
+        "notes": "Applications were expected to open around January-February 2027 (reported); no exact date was published.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Present a research poster."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": 10,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grade 10 per the reviewed material.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Urbana",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research",
+      "organization": "University of Illinois Urbana-Champaign",
+      "program_id": "uiuc-young-scholars",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Faculty-mentored research, reported as free, and aimed a year below the usual applicant pool."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Join a faculty research group as a high-school participant."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research/young-scholars-faqs"
+      ],
+      "summary": "A summer research placement in a UIUC engineering lab aimed at rising 10th graders, reported to include housing and an award.",
+      "tags": [
+        "research",
+        "illinois",
+        "summer"
+      ],
+      "title": "UIUC Young Scholars",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "reported"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": [
+          "Good academic standing"
+        ]
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Confirm current program cost and any stipend with provider.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "upmc-hillman-academy-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Official application page says early December opening; live form not confirmed.",
+        "opens": null,
+        "program_end": "2027-07-30",
+        "program_start": "2027-06-14",
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": 7,
+        "weeks_min": 7
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "Age 15 for computational sites; age 16 for wet labs. Good academic standing required.",
+        "residency": {
+          "notes": "Out-of-region students arrange own housing.",
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": "Pittsburgh",
+        "country": "US",
+        "notes": "Some CoSBBI projects offer remote or hybrid formats.",
+        "region": "Pennsylvania",
+        "remote": true
+      },
+      "official_url": "https://hillmanacademy.upmc.com/apply-now/",
+      "organization": "UPMC Hillman Cancer Center / University of Pittsburgh",
+      "program_id": "upmc-hillman-academy",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Transferable computational research skills; biomedical focus, not aerospace."
+      },
+      "residential": {
+        "available": false,
+        "notes": "No program housing."
+      },
+      "responsibilities": [
+        "Conduct mentored research at an assigned research site."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://hillmanacademy.upmc.com/apply-now/",
+        "https://hillmanacademy.upmc.com/faq/"
+      ],
+      "summary": "Mentored biomedical and computational research; computational placements are accessible to younger high school students.",
+      "tags": [
+        "computational research",
+        "biomedical",
+        "remote"
+      ],
+      "title": "UPMC Hillman Academy",
+      "verification": {
+        "first_discovered": "2026-12-08",
+        "imported_at": "2026-12-09",
+        "last_updated": "2026-12-08",
+        "last_verified": "2026-12-08",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "$750 was reported.",
+        "stipend": null,
+        "tuition_max": 750,
+        "tuition_min": 750
+      },
+      "cycle": "2027",
+      "cycle_id": "usna-summer-stem-2027",
+      "dates": {
+        "deadline": "2027-03-31",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": "2027-01-05",
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Design and testing exercises completed during the session."
+      ],
+      "disciplines": [
+        "mechanical",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 11,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grades 9-11 (reported).",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Annapolis",
+        "country": "US",
+        "notes": null,
+        "region": "Maryland",
+        "remote": false
+      },
+      "official_url": "https://www.usna.edu/Admissions/Programs/STEM.php",
+      "organization": "United States Naval Academy",
+      "program_id": "usna-summer-stem",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Structured design-and-test work, though not specifically aerospace."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Complete hands-on design and testing activities."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A summer STEM programme at the Naval Academy reported for rising grades 9-11, with an application window from January 5 to March 31, 2027.",
+      "tags": [
+        "camp",
+        "stem",
+        "maryland"
+      ],
+      "title": "USNA Summer STEM",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "uw-madison-mechanical-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "mechanical"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No formal high-school placement programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Madison",
+        "country": "US",
+        "notes": null,
+        "region": "Wisconsin",
+        "remote": false
+      },
+      "official_url": "https://engineering.wisc.edu/departments/mechanical-engineering/",
+      "organization": "University of Wisconsin-Madison",
+      "program_id": "uw-madison-mechanical",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Mechanical engineering contacts, but no advertised student route."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Identify a faculty mentor and ask about supervised research."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target: a university mechanical engineering department to approach about mentor-supervised research.",
+      "tags": [
+        "outreach",
+        "mechanical",
+        "wisconsin"
+      ],
+      "title": "UW-Madison Mechanical",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "open_reported",
+      "category": "mentored_research_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "Financial aid was reported as possible; terms not reviewed.",
+        "notes": "$6,500 tuition was reported.",
+        "stipend": null,
+        "tuition_max": 6500,
+        "tuition_min": 6500
+      },
+      "cycle": "2027",
+      "cycle_id": "wolfram-summer-research-2027",
+      "dates": {
+        "deadline": "2027-03-15",
+        "deadline_confidence": "reported",
+        "notes": "An earlier 18 January deadline was reported as the early round; 15 March is the regular round.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "An individual project write-up or presentation was reported."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": 17,
+        "min_age": 14,
+        "notes": "Ages 14-17 were reported.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": "Massachusetts",
+        "remote": false
+      },
+      "official_url": "https://education.wolfram.com/summer-research-high-school/",
+      "organization": "Wolfram Research",
+      "program_id": "wolfram-summer-research",
+      "record_type": "summer_research_program",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Mentored individual research, but self-funded and not specifically aerospace."
+      },
+      "residential": {
+        "available": true,
+        "notes": "A residential programme in Massachusetts was reported."
+      },
+      "responsibilities": [
+        "Design and complete an individual computational research project."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application"
+      ],
+      "summary": "A paid, residential computational research programme where each student completes an individual project with mentorship.",
+      "tags": [
+        "research",
+        "computational",
+        "residential"
+      ],
+      "title": "Wolfram Summer Research",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "reported"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "not_applicable",
+      "category": "outreach_target",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": null,
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "ongoing",
+      "cycle_id": "woodward-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "rocketry_propulsion"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "No published high-school programme was identified.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Rockford",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://www.woodward.com/careers/",
+      "organization": "Woodward",
+      "program_id": "woodward",
+      "record_type": "outreach_contact",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Propulsion controls sit close to rocketry interests, but no student programme is advertised."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Contact recruiting about student or project opportunities."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A direct outreach target: a Rockford propulsion-controls employer whose recruiting team could describe student options.",
+      "tags": [
+        "outreach",
+        "propulsion",
+        "rockford"
+      ],
+      "title": "Woodward",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Cost was not stated in the reviewed material.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "wpi-launch-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "expected",
+        "notes": "A January 2027 opening was expected; the 2027 offering itself was not confirmed.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": null,
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Worcester",
+        "country": "US",
+        "notes": null,
+        "region": "Massachusetts",
+        "remote": false
+      },
+      "official_url": "https://www.wpi.edu/academics/pre-collegiate/summer-programs",
+      "organization": "Worcester Polytechnic Institute",
+      "program_id": "wpi-launch",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Aerospace fundamentals in a project-based setting, if the 2027 offering runs."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Take part in aerospace fundamentals coursework."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A pre-collegiate aerospace programme at WPI; the 2027 offering was reported as unconfirmed.",
+      "tags": [
+        "camp",
+        "aerospace",
+        "massachusetts"
+      ],
+      "title": "WPI Launch",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    }
+  ],
+  "schema_version": "2.0"
+}

@@ -279,4 +279,70 @@ Do not claim visual approval, an actual deployment, real-device verification, or
 
 ---
 
+## 9. Student Resources Hub (`/resources/`)
+
+A resource for **fellow high-school students**, not a showcase of Tilak's achievements. The page is **unlisted but public**: `noindex, nofollow`, deliberately absent from the global navigation, no `/resources.html` alias, and no sitemap entry. It is not private and must never be described as confidential.
+
+### Files
+
+| Path | Role |
+| --- | --- |
+| `content/opportunities.json` | **Canonical complete snapshot.** The single source of truth for the page. |
+| `schemas/opportunities.schema.json` | Enums and the field allowlist. The validator reads enums from here, so change the schema first. |
+| `tools/validate_opportunities.py` | Dependency-free validator; exit `0` only when publishable. |
+| `tools/merge_opportunities.py` | Merges a research update into the snapshot; serialized with a local advisory lock; exit `2` on rejection and leaves the canonical file untouched. |
+| `tools/migrate_legacy_opportunities.py` | One explicit classification block per migrated legacy row. Audit trail — do not regenerate it casually. |
+| `tools/test_opportunities.py` | Data-layer tests (validation, merge freshness, locking, privacy, canonical dataset, build gate). |
+| `tools/test_build_recovery.py` | Isolated tests for staged build generation and directory replacement. |
+| `tools/test_resources_data.js` | Browser data-rule tests: schema validation, timestamp-aware merges, personal backups. Run with `node --test`. |
+| `tools/test_resources_render.py` | Server-rendering tests: autoescaping, URL safety, verification labels, upcoming-deadline filtering. |
+| `templates/resources.html` | Four views, server-rendered fallback with expandable details, embedded dataset. |
+| `assets/css/resources.css` | `.ress-` scoped styles using existing tokens only. |
+| `assets/js/resources-data.js` | Pure browser data rules: validation, freshness-aware merge, verification labels, URL safety. |
+| `assets/js/resources.js` | Progressive enhancement: tabs, filters, detail views, tracker, imports. |
+| `docs/opportunities-data-contract.md` | **Version-controlled operational contract**: Schema 2.0 fields, enums, validation, merge semantics, provenance/freshness rules and concurrency safeguards. Read this before changing the dataset or wiring external research publishing. |
+
+### Non-negotiables
+
+- The canonical dataset is **always a complete snapshot**. Incremental updates are separate inputs merged in; merge by `cycle_id` only, never by URL.
+- **An absent record is not a deletion.** Closed opportunities are kept with `availability: "closed"`.
+- **URL is not identity.** Distinct programs and distinct cycles may share an official website.
+- **Availability ≠ eligibility ≠ relevance ≠ personal progress.** Never derive one from another.
+- **Personal application data** (saved items, statuses, notes, next actions, reminder dates) lives only in browser storage under `tpr.resources.v1.*`. It must never appear in `content/opportunities.json`, `content/data.json`, fixtures, documentation, migration scripts or generated output. Use **synthetic** values in tests.
+- **Routine re-verification is not a material change.** Only program facts move `last_updated` / `material_change`.
+- **An older record never overwrites a newer one.** Both the Python merge and the browser merge compare record-level provenance (`last_updated`, `imported_at`, then the envelope timestamp). Equal-freshness conflicts are rejected on import; a refresh keeps the existing record.
+- **Local merges are serialized.** `tools/merge_opportunities.py` takes an advisory lock around read-merge-write, so two local processes cannot silently lose one update. A future remote publisher must additionally enforce a repository revision check.
+- **Externally sourced text is untrusted.** `templates/resources.html` is rendered with Jinja autoescaping, and only absolute http(s) URLs may become links. Never reintroduce unescaped opportunity fields.
+- **Verification is explicit and independent.** Every view labels verified, reported, unverified and stale records separately; a verified record shows its verification date, and a reported record says independent verification is pending.
+- **Upcoming means future.** Past deadlines are excluded from actionable upcoming lists, even when the record is kept for history.
+- The two import workflows (opportunity dataset, personal tracker) must stay separate and must reject each other's files.
+- **No automation exists.** No publishing pipeline, credentials, API keys or scheduled job is configured; never claim one is.
+- Do not invent deadlines, eligibility rules, costs, sources, verification dates or `first_discovered` values.
+
+### Routine research update
+
+Write the update **outside** `content/` so a rejected or synthetic update can never be mistaken for the canonical snapshot.
+
+```bash
+# 1. incremental update: kind "incremental", new generated_at, only changed records
+python3 tools/validate_opportunities.py /tmp/update-YYYY-MM-DD.json
+python3 tools/merge_opportunities.py --update /tmp/update-YYYY-MM-DD.json --dry-run
+python3 tools/merge_opportunities.py --update /tmp/update-YYYY-MM-DD.json
+
+# 2. verify and build
+python3 tools/test_opportunities.py
+python3 tools/test_build_recovery.py
+python3 tools/test_resources_render.py
+node --test tools/test_resources_data.js
+python3 build.py
+```
+
+Review `dist/resources/` over HTTP in both themes at 320–1440 px. Commit source only; publishing still needs separate authorization.
+
+### Build safety
+
+`build.py` validates the dataset **before** touching output, renders into `.build-tmp/`, then swaps the finished tree into `dist/`. `commit_output()` moves the previous `dist/` to `.build-prev/` first, because `os.replace()` cannot atomically replace an existing non-empty directory; if the swap fails the previous build is moved back. A failed build therefore leaves the last valid `dist/` in place. Never edit `dist/` as a source of a fix, and never delete `.build-tmp/`/`.build-prev/` handling.
+
+---
+
 **Working principle:** Tell Tilak's real story accurately, retain the approved site identity, make the smallest maintainable change, prove that it works, and never publish without permission.

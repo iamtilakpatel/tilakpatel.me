@@ -6,12 +6,15 @@ Output:  dist/  ← static HTML + assets, ready for GitHub Pages
 """
 
 import json
+import os
 import shutil
+import sys
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
+from urllib.parse import urlsplit
 
 try:
-    from jinja2 import Environment, FileSystemLoader
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
 except ImportError:
     raise SystemExit("❌  pip install jinja2")
 
@@ -27,10 +30,72 @@ CONTENT = ROOT / "content"
 POSTS = CONTENT / "posts"
 TEMPLATES = ROOT / "templates"
 ASSETS = ROOT / "assets"
-DIST = ROOT / "dist"
+DIST_PATH = ROOT / "dist"
+# Every page is written here first and swapped into place only after the whole
+# build succeeds, so a failed or invalid build never deletes the last working
+# output in dist/.
+STAGE = ROOT / ".build-tmp"
+# Rebound to STAGE while building; see use_output().
+DIST = DIST_PATH
+
+sys.path.insert(0, str(ROOT / "tools"))
+from validate_opportunities import validate_dataset  # noqa: E402
 
 
 # ── helpers ──
+def use_output(path):
+    """Point every writer at `path` (staging first, then the real dist/)."""
+    global DIST
+    DIST = path
+
+
+def build_into_stage(data, posts, dataset):
+    """Render the whole site into .build-tmp, leaving dist/ untouched.
+
+    On any failure the partial staging tree is removed and dist/ is never opened
+    for writing, so the previously published local build survives.
+    """
+    use_output(STAGE)
+    try:
+        clean_dist()
+        render_site(data, posts, dataset)
+        copy_assets()
+    except BaseException:
+        shutil.rmtree(STAGE, ignore_errors=True)
+        raise
+    finally:
+        use_output(DIST_PATH)
+
+
+def commit_output():
+    """Swap the finished staging tree into place, preserving dist/ on failure.
+
+    os.replace() cannot move a directory onto an existing non-empty directory
+    (ENOTEMPTY on POSIX, EACCES on Windows), so dist/ cannot be replaced in one
+    call. The previous build is moved aside first, then the staging tree is
+    moved in; if that second step fails the previous build is moved back and the
+    original exception is re-raised.
+    """
+    backup = ROOT / ".build-prev"
+    if backup.exists():
+        shutil.rmtree(backup)
+
+    had_previous = DIST_PATH.exists()
+    if had_previous:
+        os.replace(DIST_PATH, backup)
+
+    try:
+        os.replace(STAGE, DIST_PATH)
+    except BaseException:
+        if backup.exists():
+            shutil.rmtree(DIST_PATH, ignore_errors=True)
+            os.replace(backup, DIST_PATH)
+        raise
+
+    if backup.exists():
+        shutil.rmtree(backup)
+
+
 def clean_dist():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -155,6 +220,38 @@ def copy_assets():
             shutil.copy2(src, dst)
 
 
+def load_opportunities():
+    """Load and validate content/opportunities.json.
+
+    Validation runs before the previous build is touched: invalid data stops the
+    build instead of publishing a broken dataset, and dist/ keeps the last known
+    good site.
+    """
+    path = CONTENT / "opportunities.json"
+
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            dataset = json.load(f)
+    except FileNotFoundError:
+        raise SystemExit(f"❌  missing dataset: {path}")
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"❌  {path.name} is not valid JSON: {exc}")
+
+    errors, warnings = validate_dataset(dataset)
+    for warning in warnings:
+        print(f"  ! {warning}")
+
+    if errors:
+        print(f"❌  {path.name} failed validation ({len(errors)} problem(s)):", file=sys.stderr)
+        for error in errors[:25]:
+            print(f"    - {error}", file=sys.stderr)
+        if len(errors) > 25:
+            print(f"    … and {len(errors) - 25} more", file=sys.stderr)
+        raise SystemExit(1)
+
+    return dataset
+
+
 def guard_private_repo_links(html: str, data: dict) -> str:
     """De-link any anchor that points to a non-public project repository.
 
@@ -180,19 +277,68 @@ def guard_private_repo_links(html: str, data: dict) -> str:
     return html
 
 
-def render_site(data, posts):
-    env = Environment(
+def make_env(autoescape=False):
+    """Jinja environment used by the build.
+
+    The portfolio pages keep their existing (non-autoescaped) behaviour so that
+    approved rich-text content is not altered. The Resources Hub opts in to
+    autoescaping because every opportunity field is externally sourced.
+    """
+    return Environment(
         loader=FileSystemLoader(TEMPLATES),
         trim_blocks=True,
         lstrip_blocks=True,
+        autoescape=select_autoescape(["html", "xml"]) if autoescape else False,
     )
 
+
+def http_url(value):
+    """Return `value` only when it is an absolute http(s) URL.
+
+    The dataset validator already enforces this, but the template is the last
+    line of defence: a malformed or hand-edited record must never become a
+    `javascript:` href.
+    """
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        return None
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
+    return value
+
+
+def render_resources_html(env, ctx):
+    """Render templates/resources.html with a context prepared by the build."""
+    tmpl = env.get_template("resources.html")
+    return tmpl.render(**ctx, page="resources")
+
+
+def render_site(data, posts, dataset):
+    env = make_env()
+
     project_items = collect_projects(data)
+
+    # Serialised once here (not in the template) so the embedded copy is escaped
+    # for a <script> context and can never break out of it.
+    dataset_json = (
+        json.dumps(dataset, ensure_ascii=False, sort_keys=True, indent=2)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
 
     ctx = {
         **data,
         "posts": posts,
         "project_items": project_items,
+        "dataset": dataset,
+        "dataset_json": dataset_json,
+        # Used by the server-rendered fallback so an expired deadline is never
+        # presented as an actionable upcoming date.
+        "today": date.today().isoformat(),
     }
 
     # ── standard static pages ──
@@ -285,24 +431,49 @@ def render_site(data, posts):
 
         print(f"  ✓ {post['slug']}.html")
 
+    # ── student resources hub ──
+    # /resources/ is unlisted (noindex, not in the global nav) but it is NOT
+    # private: the page, its CSS/JS and the JSON below are all public.
+    #
+    # This page is the one place where autoescaping is enabled: every
+    # opportunity field is externally sourced research data. The `safe_url`
+    # filter additionally refuses anything that is not an absolute http(s) URL.
+    resources_env = make_env(autoescape=True)
+    resources_env.filters["safe_url"] = http_url
+    resources_html = render_resources_html(resources_env, ctx)
+    resources_html = guard_private_repo_links(resources_html, data)
+
+    resources_dir = DIST / "resources"
+    resources_dir.mkdir(parents=True, exist_ok=True)
+    (resources_dir / "index.html").write_text(resources_html, encoding="utf-8")
+    print("  ✓ resources/index.html")
+
+    (resources_dir / "opportunities.json").write_text(
+        json.dumps(dataset, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print("  ✓ resources/opportunities.json")
+
 
 # ── main ──
 def main():
     print("🔧  Building TILAK.DEV…")
 
-    clean_dist()
-
     data = load_data()
     posts = collect_posts()
     project_items = collect_projects(data)
 
+    # Validate the opportunity dataset before the previous build is touched.
+    dataset = load_opportunities()
+
     print(f"📄  Found {len(posts)} blog post(s)")
     print(f"🤖  Found {len(project_items)} project(s)")
+    print(f"🎓  Found {len(dataset['records'])} opportunity record(s)")
 
-    render_site(data, posts)
-    copy_assets()
+    build_into_stage(data, posts, dataset)
+    commit_output()
 
-    print(f"\n🚀  Done. Output in: {DIST}/")
+    print(f"\n🚀  Done. Output in: {DIST_PATH}/")
     print("    →  Deploy the 'dist/' folder to GitHub Pages.")
 
 

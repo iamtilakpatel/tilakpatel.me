@@ -1,0 +1,885 @@
+/* ==========================================================================
+   Student Resources Hub — page-scoped styles
+   Loaded only by templates/resources.html. Every value comes from an existing
+   token in style.css (--bg, --surface, --text, --muted, --line, --accent,
+   --display/--body/--mono), so light and dark themes need no extra rules and
+   nothing here can drift from the approved design system.
+   ========================================================================== */
+
+.ress-section {
+  padding-top: 8px;
+}
+
+/* ── page header ─────────────────────────────────────────────────────────────
+   resources.css is loaded only by templates/resources.html, so these tighten
+   the shared header for this page alone. The title, kicker and subtitle keep
+   their existing type scale; only the vertical rhythm is compressed. */
+
+.page-header {
+  padding: 38px 0 26px;
+}
+
+.ress-intro {
+  max-width: 62ch;
+  margin-top: 16px;
+}
+
+.ress-intro p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.ress-intro strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── dataset meta line ────────────────────────────────────────────────────── */
+
+.ress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ress-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-freshness {
+  flex: 1 1 100%;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+.ress-freshness:empty {
+  display: none;
+}
+
+/* ── view tabs (anchors; upgraded to tabs by resources.js) ────────────────── */
+
+.ress-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 26px 0 4px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ress-tab {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.ress-tab:hover,
+.ress-tab:focus-visible {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.ress-tab[aria-selected="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ress-view {
+  padding-top: 26px;
+  scroll-margin-top: calc(var(--nav-h) + 18px);
+}
+
+.ress-view[hidden] {
+  display: none;
+}
+
+.ress-view-title {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  letter-spacing: -0.01em;
+}
+
+.ress-subsection {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.ress-subsection h3,
+.ress-column h3,
+.ress-group h3 {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── metrics ─────────────────────────────────────────────────────────────── */
+
+.ress-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.ress-metrics li {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ress-metrics b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.ress-metrics span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── two-column overview ─────────────────────────────────────────────────── */
+
+.ress-columns {
+  display: grid;
+  gap: 34px;
+}
+
+@media (min-width: 980px) {
+  .ress-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+}
+
+/* ── shared row / list ───────────────────────────────────────────────────── */
+
+.ress-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ress-row {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ress-row:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.ress-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.ress-row-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+
+.ress-row-title a,
+.ress-card-title a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.ress-row-title a:hover,
+.ress-row-title a:focus-visible,
+.ress-card-title a:hover,
+.ress-card-title a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+
+.ress-row-org {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ress-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ress-mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.ress-row-summary {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 74ch;
+}
+
+.ress-row-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.ress-row-verify {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-relevance {
+  color: var(--accent);
+  margin-right: 10px;
+}
+
+/* ── availability chips ──────────────────────────────────────────────────── */
+
+.ress-chip {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ress-chip--open_verified,
+.ress-chip--open_reported {
+  color: var(--accent);
+  border-color: var(--line-strong);
+}
+
+.ress-chip--expected,
+.ress-chip--watch,
+.ress-chip--conditional {
+  color: var(--text);
+  border-style: dashed;
+}
+
+.ress-chip--closed {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.ress-chip--not_applicable {
+  border-style: dotted;
+}
+
+/* ── explore: filters ────────────────────────────────────────────────────── */
+
+.ress-filters {
+  margin: 0 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+}
+
+.ress-filters summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px 16px;
+  margin-top: 16px;
+}
+
+.ress-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ress-field label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-field input,
+.ress-field select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 0.9rem;
+}
+
+.ress-field input:focus-visible,
+.ress-field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ress-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.ress-count {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-view-toggle {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ress-view-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--line-strong);
+}
+
+.ress-view-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── explore: grid of cards ──────────────────────────────────────────────── */
+
+.ress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ress-grid[data-mode="list"] {
+  grid-template-columns: 1fr;
+}
+
+.ress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.ress-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.ress-card-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ress-card-org {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.ress-card-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.ress-card-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.ress-card-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.ress-card-facts dt {
+  flex: 0 0 auto;
+  min-width: 84px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-card-facts dd {
+  flex: 1 1 140px;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.ress-urgent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ress-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.ress-save,
+.ress-expand {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ress-save[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--line-strong);
+}
+
+.ress-save:focus-visible,
+.ress-expand:focus-visible,
+.ress-file input:focus-visible + span,
+.ress-file label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ress-detail {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.ress-detail[hidden] {
+  display: none;
+}
+
+/* ── expanded research detail (client cards and no-JS fallback) ──────────── */
+
+.ress-detail-content {
+  display: grid;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.ress-detail-section {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.ress-detail-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ress-detail-section h4 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-detail-facts {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.ress-detail-fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+
+.ress-detail-fact dt {
+  flex: 0 0 auto;
+  min-width: 128px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-detail-fact dd {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ress-detail-fact a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.ress-detail-fact a:hover,
+.ress-detail-fact a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+.ress-detail-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.ress-detail-list li + li {
+  margin-top: 3px;
+}
+
+.ress-detail-flag {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.ress-static-detail {
+  margin-top: 12px;
+}
+
+.ress-static-detail summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ress-static-detail summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ress-verify {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-verify--verified {
+  color: var(--accent);
+}
+
+.ress-verify--reported,
+.ress-verify--stale {
+  color: var(--text);
+}
+
+.ress-metric-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.ress-detail label {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-detail input,
+.ress-detail select,
+.ress-detail textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 0.86rem;
+}
+
+.ress-detail textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.ress-detail input:focus-visible,
+.ress-detail select:focus-visible,
+.ress-detail textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── tracker actions ─────────────────────────────────────────────────────── */
+
+.ress-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.ress-file {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ress-file input {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  color: var(--text);
+  max-width: 240px;
+}
+
+.ress-message {
+  min-height: 1.2em;
+  margin: 16px 0 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.ress-message:empty {
+  display: none;
+}
+
+/* ── empty states, hints, footer ─────────────────────────────────────────── */
+
+.ress-empty {
+  margin: 12px 0 0;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.ress-empty[hidden] {
+  display: none;
+}
+
+.ress-hint {
+  margin: 16px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.ress-static[hidden] {
+  display: none;
+}
+
+.ress-group + .ress-group {
+  margin-top: 28px;
+}
+
+.ress-footer {
+  margin-top: 46px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ── narrow screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .page-header {
+    padding: 26px 0 20px;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.8rem, 7.5vw, 2.25rem);
+    margin-bottom: 8px;
+  }
+
+  .page-header .subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .ress-intro p {
+    font-size: 0.95rem;
+    line-height: 1.62;
+    margin-bottom: 10px;
+  }
+
+  /* Four pills do not fit on a 320 px screen, so keep every view visible as a
+     2×2 grid instead of hiding the last tab behind a horizontal scroll. */
+  .ress-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .ress-tab {
+    padding: 10px 12px;
+    text-align: center;
+  }
+}
+
+/* ── motion ──────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ress-tab,
+  .ress-card,
+  .ress-save,
+  .ress-expand {
+    transition: none;
+  }
+}
+
+/* ── print ───────────────────────────────────────────────────────────────── */
+
+@media print {
+  .ress-tabs,
+  .ress-filters,
+  .ress-actions,
+  .ress-view-toggle,
+  .ress-card-actions {
+    display: none;
+  }
+
+  .ress-view[hidden] {
+    display: block;
+  }
+
+  .ress-card {
+    break-inside: avoid;
+  }
+}
