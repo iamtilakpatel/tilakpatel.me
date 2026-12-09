@@ -1,0 +1,5 @@
+{
+  "kind": "connection_test",
+  "purpose": "Verify authorized GitHub connector write and read access",
+  "production_data": false
+}
