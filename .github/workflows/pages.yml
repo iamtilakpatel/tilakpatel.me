@@ -4,12 +4,33 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Called by the automated research publisher. GitHub does not trigger `push`
+  # workflows for commits created with GITHUB_TOKEN, so publishing calls this
+  # workflow explicitly instead of duplicating the build and deploy steps.
+  # The caller's run ref stays `main`, which is what the `github-pages`
+  # environment's deployment branch policy allows.
+  workflow_call:
+    inputs:
+      checkout_ref:
+        description: Commit to build and deploy (defaults to the triggering commit)
+        required: false
+        type: string
+        default: ""
+    outputs:
+      page_url:
+        description: The deployed Pages URL
+        value: ${{ jobs.deploy.outputs.page_url }}
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Serializes whole top-level runs (push / workflow_dispatch). This group is
+# deliberately NOT declared by any job that calls this workflow: a caller
+# claiming the same group as a reusable workflow is the configuration that can
+# make a call queue behind its own workflow run. Deployment serialization that
+# must hold across *both* invocation modes lives on the `deploy` job below.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -17,12 +38,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
 
@@ -32,8 +56,19 @@ jobs:
       - name: Build site
         run: python build.py
 
+      - name: Validate the opportunity dataset
+        run: python3 tools/validate_opportunities.py
+
+      # Release gate for every deployment path: human push to main, manual
+      # workflow_dispatch, and the automated research publisher (which calls
+      # this workflow through `workflow_call`). One shared implementation, run
+      # against the actual generated output before it can become an artifact.
+      # A non-zero exit fails the build job, so nothing is uploaded or deployed.
+      - name: Privacy and dataset release gate
+        run: python3 tools/check_privacy.py --dist dist
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: ./dist
 
@@ -42,8 +77,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    # Authoritative deployment serialization. Job-level concurrency is
+    # evaluated when the job starts, so it applies to a top-level run and to a
+    # `workflow_call` invocation alike: a human deployment and an automated one
+    # can never overlap, and neither can cancel the other. The workflow-level
+    # `pages` group above only covers whole top-level runs. Whether GitHub also
+    # applies a reusable workflow's own workflow-level concurrency is not
+    # assumed here; this job-level group is what the design relies on.
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

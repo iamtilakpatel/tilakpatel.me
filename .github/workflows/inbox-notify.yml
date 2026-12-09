@@ -1,0 +1,28 @@
+name: Research inbox notify
+
+# Unprivileged transport only.
+#
+# ChatGPT pushes research-updates/incoming.json to automation/opportunities-inbox.
+# For `push` events GitHub runs the workflow file *from the pushed commit*, so
+# this file must never hold a token with write access, read a secret, check out
+# the branch or run any submitted code. It only records that a submission
+# arrived; the privileged work happens in update-opportunities.yml, which runs
+# from trusted code on main through `workflow_run`.
+#
+# Keep this workflow name stable: update-opportunities.yml matches it.
+
+on:
+  push:
+    branches: [automation/opportunities-inbox]
+    paths: [research-updates/incoming.json]
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Submission received
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acknowledge
+        run: echo "Research submission received. Publication is handled from main."

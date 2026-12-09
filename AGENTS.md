@@ -38,7 +38,7 @@ This is a **Python/Jinja2 static site**, not a React/Next.js application. Follow
 | `templates/projects.html`, `templates/about.html`, `templates/blog.html`, `templates/post.html` | Projects, Journey, Build Log index, and article pages. |
 | `templates/project.html` | Older project template; check whether it is still used before changing/removing it. |
 | `assets/css/style.css`, `assets/js/`, `assets/` | Existing visual system, interaction code, and site media. |
-| `.github/workflows/pages.yml` | GitHub Pages build/deployment workflow. |
+| `.github/workflows/pages.yml` | The only deployment workflow: GitHub Pages build/deploy, also reusable via `workflow_call`. Validates the dataset and runs the privacy gate before uploading the artifact, so every deployment path is gated. |
 | `tools/` | Local validation/browser utilities; inspect usage before running. |
 | `dist/` | **Generated output**; ordinarily ignored by Git and rebuilt by the Pages workflow. |
 | `design-reference/` | Local mockups/review screenshots when available; some items are Git-ignored and may not exist in a clean checkout. **Never depend on them for production builds.** |
@@ -296,6 +296,12 @@ A resource for **fellow high-school students**, not a showcase of Tilak's achiev
 | `tools/test_build_recovery.py` | Isolated tests for staged build generation and directory replacement. |
 | `tools/test_resources_data.js` | Browser data-rule tests: schema validation, timestamp-aware merges, personal backups. Run with `node --test`. |
 | `tools/test_resources_render.py` | Server-rendering tests: autoescaping, URL safety, verification labels, upcoming-deadline filtering. |
+| `tools/check_privacy.py` | Shared publication guard: rejects the private repository URL, credential patterns and personal tracker keys in the dataset and in `dist/`. Enforced by `pages.yml` before every deployment and by the automated publisher before commit. Exit `1` on a leak. |
+| `tools/publish_opportunities.py` | Trusted reconciliation engine for the unattended pipeline: `prepare` / `publish` / `verify` / `report`. Reads inbox submissions as data only. |
+| `tools/test_publish_workflow.py` | Isolated publishing tests in throwaway Git repos, plus static guards on the workflow files (permissions, action pins, step order). |
+| `.github/workflows/inbox-notify.yml` | **Untrusted** notifier for the research inbox branch. Zero permissions, no checkout, no secrets. |
+| `.github/workflows/update-opportunities.yml` | **Trusted** publisher: validates, merges, tests, builds, commits, deploys and verifies. Runs from `main` code only. |
+| `research-updates/README.md` | Short submission instructions for the external research process. |
 | `templates/resources.html` | Four views, server-rendered fallback with expandable details, embedded dataset. |
 | `assets/css/resources.css` | `.ress-` scoped styles using existing tokens only. |
 | `assets/js/resources-data.js` | Pure browser data rules: validation, freshness-aware merge, verification labels, URL safety. |
@@ -311,12 +317,15 @@ A resource for **fellow high-school students**, not a showcase of Tilak's achiev
 - **Personal application data** (saved items, statuses, notes, next actions, reminder dates) lives only in browser storage under `tpr.resources.v1.*`. It must never appear in `content/opportunities.json`, `content/data.json`, fixtures, documentation, migration scripts or generated output. Use **synthetic** values in tests.
 - **Routine re-verification is not a material change.** Only program facts move `last_updated` / `material_change`.
 - **An older record never overwrites a newer one.** Both the Python merge and the browser merge compare record-level provenance (`last_updated`, `imported_at`, then the envelope timestamp). Equal-freshness conflicts are rejected on import; a refresh keeps the existing record.
-- **Local merges are serialized.** `tools/merge_opportunities.py` takes an advisory lock around read-merge-write, so two local processes cannot silently lose one update. A future remote publisher must additionally enforce a repository revision check.
+- **Local merges are serialized.** `tools/merge_opportunities.py` takes an advisory lock around read-merge-write, so two local processes cannot silently lose one update. The remote publisher in §15 uses the equivalent repository-revision check instead, because a file lock cannot span machines.
 - **Externally sourced text is untrusted.** `templates/resources.html` is rendered with Jinja autoescaping, and only absolute http(s) URLs may become links. Never reintroduce unescaped opportunity fields.
 - **Verification is explicit and independent.** Every view labels verified, reported, unverified and stale records separately; a verified record shows its verification date, and a reported record says independent verification is pending.
 - **Upcoming means future.** Past deadlines are excluded from actionable upcoming lists, even when the record is kept for history.
 - The two import workflows (opportunity dataset, personal tracker) must stay separate and must reject each other's files.
-- **No automation exists.** No publishing pipeline, credentials, API keys or scheduled job is configured; never claim one is.
+- **Automation is limited to the guarded pipeline** in §15: one inbox branch, one submission path, one trusted publisher, no schedule, no third-party credential, no API key. Never widen it into a general write path, and never claim a run was published before the live endpoint was verified.
+- **Nothing from the inbox branch is ever executed.** Do not check it out, import it, build it, cache it, or add a step that runs submitted files. It is read as one JSON blob and nothing else.
+- **Every deployment passes the same gate.** `pages.yml` is shared by human pushes, manual dispatch and the automated publisher; it validates the dataset and runs `tools/check_privacy.py` against the generated `dist/` before the artifact is uploaded. Never move those checks after the upload, duplicate them, or route a deployment around that workflow.
+- **No job that calls a reusable workflow declares its own concurrency group.** Deployment serialization lives on the `deploy` job inside `pages.yml`; nesting a caller-side group is what can make a call wait on its own run.
 - Do not invent deadlines, eligibility rules, costs, sources, verification dates or `first_discovered` values.
 
 ### Routine research update
