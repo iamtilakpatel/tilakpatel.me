@@ -1,0 +1,114 @@
+{
+  "cycle_focus": "2026-2027",
+  "generated_at": "2026-12-09T04:51:52Z",
+  "kind": "incremental",
+  "records": [
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "watch",
+      "category": "employment_internship",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "Compensation is site-specific.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "aeop-research-internships-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Openings vary by host site; no eligible opening was verified.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Eligibility varies by host site and was not established.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://aeopinternships-fellowships.org/search-openings/",
+      "organization": "Army Educational Outreach Program",
+      "program_id": "aeop-research-internships",
+      "record_type": "internship",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Funded lab research in principle, but no verified opening was found."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in a laboratory as a funded intern, depending on the host site."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [],
+      "summary": "A searchable set of funded laboratory research internships; no eligible opening had been verified when the source material was reviewed.",
+      "tags": [
+        "internship",
+        "research",
+        "funded"
+      ],
+      "title": "AEOP research internships",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
+      }
+    }
+  ],
+  "schema_version": "2.0"
+}
