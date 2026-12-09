@@ -1,0 +1,5 @@
+{
+  "kind": "scheduled_connection_test",
+  "production_data": false,
+  "purpose": "Verify unattended scheduled GitHub write access"
+}
