@@ -1,8 +1,124 @@
 {
-  "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-10T16:29:37Z",
+  "schema_version": "2.0",
   "kind": "incremental",
+  "generated_at": "2026-12-10T22:39:57Z",
+  "cycle_focus": "2026-2027",
   "records": [
+    {
+      "academic_prerequisites": {
+        "notes": "No minimum GPA or transcript required at application stage.",
+        "recommended": [],
+        "required": []
+      },
+      "application_url": "https://science.gmu.edu/assip/how-apply",
+      "availability": "open_verified",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": 25,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "Need-based application and tuition waivers available; contact program.",
+        "notes": "Current 2027 program and tuition pages confirm $1,344 for three undergraduate credits plus $25 application fee. Older how-to-apply page still lists $1,299; confirm before payment.",
+        "stipend": null,
+        "tuition_max": 1344,
+        "tuition_min": 1344
+      },
+      "cycle": "2027",
+      "cycle_id": "gmu-assip-2027",
+      "dates": {
+        "deadline": "2027-02-12",
+        "deadline_confidence": "confirmed",
+        "notes": "Deadline described as midnight Eastern on February 12; submit early.",
+        "opens": null,
+        "program_end": "2027-08-11",
+        "program_start": "2027-06-17",
+        "rolling": false
+      },
+      "deliverables": [
+        "Final research poster"
+      ],
+      "disciplines": [
+        "robotics",
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Full-time; mentor-specific hours.",
+        "weeks_max": 8,
+        "weeks_min": 8
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "Age 15 by June 17 for remote or computer lab placements; age 16 for wet labs. Confirm mentor-specific requirements.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "hybrid",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": "Virginia",
+        "remote": true
+      },
+      "official_url": "https://science.gmu.edu/assip",
+      "organization": "George Mason University",
+      "program_id": "gmu-assip",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Mentored research close to the robotics and modelling work already on this site."
+      },
+      "residential": {
+        "available": false,
+        "notes": "Not a residential program; housing and travel not included."
+      },
+      "responsibilities": [
+        "Work in a research group under a faculty mentor. Remote or flexible projects include satellite imagery and infrastructure or satellite network modeling; specific mentor placement is not guaranteed."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://science.gmu.edu/assip",
+        "https://science.gmu.edu/assip/faqs",
+        "https://science.gmu.edu/assip/how-apply",
+        "https://science.gmu.edu/assip/prospective-2027-assip-mentors",
+        "https://science.gmu.edu/assip/tuition-and-fees"
+      ],
+      "summary": "Eight-week full-time faculty-mentored original research; mentor determines project and format.",
+      "tags": [
+        "research",
+        "robotics",
+        "virginia"
+      ],
+      "title": "George Mason ASSIP",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": "Current tuition page confirms $1,344 tuition for three credits; remote research options and nonresidential format confirmed.",
+        "status": "verified"
+      }
+    },
     {
       "academic_prerequisites": {
         "notes": null,
@@ -10,33 +126,37 @@
         "required": []
       },
       "application_url": null,
-      "availability": "open_reported",
-      "category": "educational_program",
+      "availability": "closed",
+      "category": "competition",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported free.",
+        "notes": "No entry fee was identified in the reviewed material.",
         "stipend": null,
         "tuition_max": null,
-        "tuition_min": 0
+        "tuition_min": null
       },
-      "cycle": "2027",
-      "cycle_id": "fermilab-saturday-morning-quantum-2027",
+      "cycle": "2026",
+      "cycle_id": "nasa-dream-with-us-2026",
       "dates": {
-        "deadline": "2027-01-08",
-        "deadline_confidence": "reported",
-        "notes": null,
-        "opens": null,
+        "deadline": "2026-12-08",
+        "deadline_confidence": "confirmed",
+        "notes": "Registration closed December 8, 2026. Registered teams submit January 25, 2027; finalists announced March 19 and present April 2.",
+        "opens": "2026-09-25",
         "program_end": null,
         "program_start": null,
         "rolling": false
       },
-      "deliverables": [],
+      "deliverables": [
+        "Aircraft fuselage design using OpenVSP",
+        "Engineering design notebook"
+      ],
       "disciplines": [
-        "lab_research"
+        "aerospace",
+        "cad_simulation"
       ],
       "duration": {
         "notes": null,
@@ -65,21 +185,129 @@
           "required": null
         }
       },
+      "format": "remote",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": true
+      },
+      "official_url": "https://www.nasa.gov/directorates/armd/dream-with-us-high-school-design-challenge/",
+      "organization": "NASA",
+      "program_id": "nasa-dream-with-us",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Aerospace design work with a concrete deliverable and a public brief."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Design an aircraft concept against the challenge brief."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.nasa.gov/dream-with-us/"
+      ],
+      "summary": "NASA high-school aircraft fuselage design challenge using OpenVSP and an engineering notebook; registration deadline has passed.",
+      "tags": [
+        "competition",
+        "aerospace",
+        "nasa"
+      ],
+      "title": "NASA Dream With Us",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": "Official registration deadline passed; closed to new registrations, with submission deadline January 25, 2027.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "Application statement and teacher recommendation required; no scientific background required.",
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "closed",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Officially free.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "fermilab-saturday-morning-physics-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Spring 2027 applications closed; notification December 18. Next fall program announcement generally in May. No session March 27.",
+        "opens": null,
+        "program_end": "2027-04-10",
+        "program_start": "2027-01-23",
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Open to high school students including home-schooled students with high-school standing; no science background required. Other restrictions not established.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
       "format": "in_person",
       "location": {
-        "city": "Chicago",
+        "city": "Batavia",
         "country": "US",
         "notes": null,
         "region": "Illinois",
         "remote": false
       },
-      "official_url": "https://education.fnal.gov/program/saturday-morning-quantum-in-chicago/",
+      "official_url": "https://education.fnal.gov/program/saturdaymorningphysics/",
       "organization": "Fermi National Accelerator Laboratory",
-      "program_id": "fermilab-saturday-morning-quantum",
+      "program_id": "fermilab-saturday-morning-physics",
       "record_type": "workshop_series",
       "relevance": {
         "level": "low",
-        "rationale": "Free research exposure, but a lecture series rather than a build."
+        "rationale": "Free physics exposure nearby, but not engineering-practice experience."
       },
       "residential": {
         "available": null,
@@ -90,23 +318,258 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A free quantum-research series in Chicago for grades 9-12, reported with a January 8, 2027 deadline.",
+      "sources": [
+        "https://education.fnal.gov/program/saturdaymorningphysics/"
+      ],
+      "summary": "Free in-person Saturday physics lectures, tours and activities for high school students; spring 2027 application closed.",
       "tags": [
         "workshop",
-        "quantum",
-        "chicago"
+        "physics",
+        "illinois"
       ],
-      "title": "Fermilab Saturday Morning Quantum",
+      "title": "Fermilab Saturday Morning Physics",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": "Official spring 2027 application closed; January 23–April 10 session and free participation confirmed.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official program overview describes no participation cost apart from transportation, housing, meals and monetary award provided; 2027 award amount unannounced.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "uiuc-young-scholars-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "expected",
+        "notes": "Official page plans applications in January or February 2027; priority deadline not announced. Published 2026 program dates are not 2027 dates.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Present a research poster."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "weeks_min": 6,
+        "weeks_max": 6,
+        "notes": "Program overview describes six weeks and 30–35 hours per week; 2027 calendar not yet announced."
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 10,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grade 10 per the reviewed material.",
+        "residency": {
+          "requirement": "state",
+          "states": [
+            "Illinois",
+            "Indiana",
+            "Kentucky",
+            "Michigan",
+            "Missouri",
+            "Iowa",
+            "Wisconsin"
+          ],
+          "notes": "Rising grades 10–12 from listed Midwest states per official program page."
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Urbana",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research",
+      "organization": "University of Illinois Urbana-Champaign",
+      "program_id": "uiuc-young-scholars",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Faculty-mentored research, reported as free, and aimed a year below the usual applicant pool."
+      },
+      "residential": {
+        "available": true,
+        "notes": "Housing provided per official program overview; 2027 logistics subject to confirmation."
+      },
+      "responsibilities": [
+        "Join a faculty research group as a high-school participant."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research/young-scholars-faqs",
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research"
+      ],
+      "summary": "Six-week mentored STEMM research program for rising grades 10–12 from eligible Midwest states; applications planned for January or February 2027.",
+      "tags": [
+        "research",
+        "illinois",
+        "summer"
+      ],
+      "title": "UIUC Young Scholars",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": "Confirmed planned 2027 application opening and published program overview (grades, eligible states, research duration and housing).",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": [
+          "Good academic standing"
+        ]
+      },
+      "application_url": "https://hillmanacademy.smapply.io/",
+      "availability": "open_reported",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Participation free; stipends available only to qualified students from underrepresented backgrounds in biomedicine; no housing.",
+        "stipend": null,
+        "tuition_max": 0,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "upmc-hillman-academy-2027",
+      "dates": {
+        "deadline": "2027-02-14",
+        "deadline_confidence": "confirmed",
+        "notes": "Official 2027 application page says apply now; portal identifies current cycle, but active form not visible without further access.",
+        "opens": "2026-12-03",
+        "program_end": "2027-07-30",
+        "program_start": "2027-06-14",
+        "rolling": false
+      },
+      "deliverables": [
+        "CoSBBI scholars are encouraged to submit a research abstract to a professional meeting; specific deliverables depend on site."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Full-time, approximately 30–35 research hours per week.",
+        "weeks_max": 7,
+        "weeks_min": 7
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "Age 15 by June 14 for computational sites; age 16 for other specified sites. Good academic standing required. Remote CoSBBI projects possible; citizenship and work authorization not established.",
+        "residency": {
+          "notes": "Out-of-region students arrange own housing.",
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": "Pittsburgh",
+        "country": "US",
+        "notes": "Some CoSBBI projects offer remote or hybrid formats.",
+        "region": "Pennsylvania",
+        "remote": true
+      },
+      "official_url": "https://hillmanacademy.upmc.com/apply-now/",
+      "organization": "UPMC Hillman Cancer Center / University of Pittsburgh",
+      "program_id": "upmc-hillman-academy",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Transferable computational research skills; biomedical focus, not aerospace."
+      },
+      "residential": {
+        "available": false,
+        "notes": "No program housing."
+      },
+      "responsibilities": [
+        "Conduct research with a faculty mentor on an ongoing project; computational placements may involve biomedical data analysis, machine learning, or simulation."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://hillmanacademy.upmc.com/apply-now/",
+        "https://hillmanacademy.upmc.com/faq/",
+        "https://hillmanacademy.smapply.io/",
+        "https://hillmanacademy.upmc.com/about-us/our-research-sites/"
+      ],
+      "summary": "Mentored biomedical and computational research; computational placements are accessible to younger high school students.",
+      "tags": [
+        "computational research",
+        "biomedical",
+        "remote"
+      ],
+      "title": "UPMC Hillman Academy",
+      "verification": {
+        "first_discovered": "2026-12-08",
+        "imported_at": "2026-12-09",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": "Official 2027 application window and free participation confirmed; portal form not independently visible.",
+        "status": "verified"
       }
     }
-  ],
-  "schema_version": "2.0"
+  ]
 }
