@@ -406,7 +406,7 @@ Not stated
 </details>
 {% endmacro %}
 
-{% macro static_row(record) %}
+{% macro static_row(record, flags=none) %}
 <li class="ress-row" data-cycle-id="{{ record.cycle_id }}">
   <div class="ress-row-head">
     <h4 class="ress-row-title">
@@ -429,6 +429,11 @@ Not stated
     <span class="ress-mono">{{ grade_text(record.eligibility) }}</span>
     {% endif %}
   </p>
+  {% if flags %}
+  <p class="ress-row-flags">
+    {% for flag in flags %}<span class="ress-flag">{{ flag }}</span>{% endfor %}
+  </p>
+  {% endif %}
   <p class="ress-row-summary">{{ record.summary }}</p>
   {% if record.dates.notes %}
   <p class="ress-row-note">{{ record.dates.notes }}</p>
@@ -454,18 +459,63 @@ Not stated
 {% set high_count = records | selectattr("relevance.level", "equalto", "high") | rejectattr("availability", "equalto", "closed") | list | length %}
 {% set open_count = records | selectattr("availability", "in", ["open_verified", "open_reported"]) | list | length %}
 {% set upcoming_count = records | selectattr("availability", "in", ["expected", "watch", "unknown", "conditional", "rolling"]) | list | length %}
-{# Closed records keep their past deadline but must not lead an "upcoming" list. #}
-{% set dated = records | selectattr("dates.deadline") | rejectattr("availability", "equalto", "closed") | selectattr("dates.deadline", "ge", today) | list | sort(attribute="dates.deadline") %}
+{# ── Overview selection ───────────────────────────────────────────────────── #}
+{# Each opportunity appears at most once in the Overview. A card is claimed by
+   the first section it qualifies for, in priority order: next deadlines, then
+   high-relevance picks, then material updates, then recently added. The other
+   classifications a card also matches become compact labels on that card
+   instead of a repeated second copy. #}
+
+{# Priority 1: upcoming deadlines. A closed record keeps its past deadline but
+   must not lead an "upcoming" list. Title breaks deadline ties deterministically,
+   so the script-rendered view sorts to the same order. #}
+{% set dated = records | selectattr("dates.deadline") | rejectattr("availability", "equalto", "closed") | selectattr("dates.deadline", "ge", today) | list | sort(attribute="title") | sort(attribute="dates.deadline") %}
 {% set deadline_ids = dated[:5] | map(attribute="cycle_id") | list %}
-{# Picks exclude anything already listed above, so the two columns do not repeat. #}
-{# A closed programme is kept in the dataset, but it is not a current pick. #}
-{% set picks = records | selectattr("relevance.level", "equalto", "high") | rejectattr("cycle_id", "in", deadline_ids) | rejectattr("availability", "equalto", "closed") | list %}
+
+{# Priority 2: high-relevance picks, excluding the records already listed above.
+   A closed programme is kept in the dataset, but it is not a current pick. #}
+{% set picks = records | selectattr("relevance.level", "equalto", "high") | rejectattr("cycle_id", "in", deadline_ids) | rejectattr("availability", "equalto", "closed") | list | sort(attribute="title") %}
+{% set pick_ids = picks[:4] | map(attribute="cycle_id") | list %}
+
+{# Provenance windows are measured back from this dataset revision's own date,
+   not the visitor's clock: an older revision empties out instead of treating old
+   records as new, and the server-rendered fallback agrees with the script. #}
+{% set recent_cutoff = dataset.generated_at | offset_date(-30) %}
+{% set provenance = namespace(added=[], changed=[]) %}
+{% for record in records %}
+{% set imported = record.verification.imported_at or "" %}
+{% if imported and imported >= recent_cutoff %}{% set _ = provenance.added.append(record) %}{% endif %}
+{% set updated = record.verification.last_updated or "" %}
+{% if record.verification.material_change and updated and updated >= recent_cutoff %}{% set _ = provenance.changed.append(record) %}{% endif %}
+{% endfor %}
+{% set added_recent = provenance.added | sort(attribute="title") | sort(attribute="verification.imported_at", reverse=True) %}
+{% set changed_recent = provenance.changed | sort(attribute="title") | sort(attribute="verification.last_updated", reverse=True) %}
+{% set recently_added_ids = added_recent | map(attribute="cycle_id") | list %}
+{% set materially_updated_ids = changed_recent | map(attribute="cycle_id") | list %}
+
+{# Priority 3: material updates, then priority 4: recently added. #}
+{% set changed = changed_recent | rejectattr("cycle_id", "in", deadline_ids + pick_ids) | list %}
+{% set changed_ids = changed[:4] | map(attribute="cycle_id") | list %}
+{% set added = added_recent | rejectattr("cycle_id", "in", deadline_ids + pick_ids + changed_ids) | list %}
+
 {% set expected = records | selectattr("availability", "in", ["expected", "watch"]) | list | sort(attribute="title") %}
-{% set closed = records | selectattr("availability", "equalto", "closed") | list %}
-{% set outreach = records | selectattr("category", "equalto", "outreach_target") | list %}
-{# Provenance views: what entered the dataset recently, and what actually changed. #}
-{% set added = records | sort(attribute="verification.imported_at", reverse=True) %}
-{% set changed = records | selectattr("verification.material_change") | list %}
+{% set closed = records | selectattr("availability", "equalto", "closed") | list | sort(attribute="title") %}
+{# The Watchlist claims records the same way the Overview does: a direct-outreach
+   organisation that is also an expected or closed opening is listed once, in the
+   availability subsection, and keeps "Direct outreach" as a compact label. #}
+{% set expected_ids = expected | map(attribute="cycle_id") | list %}
+{% set closed_ids = closed | map(attribute="cycle_id") | list %}
+{% set outreach_all = records | selectattr("category", "equalto", "outreach_target") | list %}
+{% set outreach_claimed = outreach_all | selectattr("cycle_id", "in", expected_ids + closed_ids) | map(attribute="cycle_id") | list %}
+{% set outreach = outreach_all | rejectattr("cycle_id", "in", expected_ids + closed_ids) | list | sort(attribute="title") %}
+
+{# A card keeps the classifications its own column does not already state. #}
+{% macro overview_row(record, section) %}
+{%- set labels = [] -%}
+{%- if section != "added" and record.cycle_id in recently_added_ids -%}{%- set _ = labels.append("Recently added") -%}{%- endif -%}
+{%- if section != "changed" and record.cycle_id in materially_updated_ids -%}{%- set _ = labels.append("Materially updated") -%}{%- endif -%}
+{{ static_row(record, labels) }}
+{% endmacro %}
 {% set regions = records | map(attribute="location.region") | select | unique | list | sort %}
 
 {% block content %}
@@ -576,12 +626,12 @@ Not stated
           </h3>
           <ul class="ress-list" id="ress-overview-deadlines">
             {% for record in dated[:5] %}
-            {{ static_row(record) }}
+            {{ overview_row(record, "deadlines") }}
             {% endfor %}
           </ul>
-          {% if not dated %}
-          <p class="ress-empty">No upcoming deadlines have been published for the records in this dataset.</p>
-          {% endif %}
+          <p class="ress-empty" id="ress-overview-deadlines-empty"{% if dated %} hidden{% endif %}>
+            No upcoming deadlines have been published for the records in this dataset.
+          </p>
         </div>
 
         <div class="ress-column">
@@ -591,12 +641,12 @@ Not stated
           </h3>
           <ul class="ress-list" id="ress-overview-picks">
             {% for record in picks[:4] %}
-            {{ static_row(record) }}
+            {{ overview_row(record, "picks") }}
             {% endfor %}
           </ul>
-          {% if not picks %}
-          <p class="ress-empty">No high-relevance records in this dataset.</p>
-          {% endif %}
+          <p class="ress-empty" id="ress-overview-picks-empty"{% if picks %} hidden{% endif %}>
+            No high-relevance records are still open in this dataset.
+          </p>
         </div>
       </div>
 
@@ -614,9 +664,13 @@ Not stated
           </h3>
           <ul class="ress-list" id="ress-overview-added">
             {% for record in added[:4] %}
-            {{ static_row(record) }}
+            {{ overview_row(record, "added") }}
             {% endfor %}
           </ul>
+          <p class="ress-empty" id="ress-overview-added-empty"{% if added %} hidden{% endif %}>
+            Nothing else was added in the 30 days before this dataset revision —
+            a new record is labelled on the card that already shows it.
+          </p>
         </div>
 
         <div class="ress-column">
@@ -626,15 +680,25 @@ Not stated
           </h3>
           <ul class="ress-list" id="ress-overview-changed">
             {% for record in changed[:4] %}
-            {{ static_row(record) }}
+            {{ overview_row(record, "changed") }}
             {% endfor %}
           </ul>
-          <p class="ress-empty" id="ress-overview-changed-empty" {% if changed %}hidden{% endif %}>
-            No material changes have been recorded since this dataset was assembled.
-            Re-checking a source does not count as a change.
+          <p class="ress-empty" id="ress-overview-changed-empty"{% if changed %} hidden{% endif %}>
+            Nothing else changed in the 30 days before this dataset revision — a
+            material update is labelled on the card that already shows it, and
+            re-checking a source is not a change.
           </p>
         </div>
       </div>
+
+      <p class="ress-hint">
+        Every opportunity is listed once: a card that also matches another
+        classification carries it as a compact label instead of appearing again.
+        "Recently added" and "materially updated" cover only the 30 days before
+        this dataset revision was generated
+        ({{ dataset.generated_at[:10] }}), not the last 30 days you visited, so both
+        windows move with the revision and the columns empty out as it ages.
+      </p>
     </section>
 
     {# ── Explore ──────────────────────────────────────────────────────────── #}
@@ -858,7 +922,7 @@ Not stated
         <h3>Expected or unconfirmed openings</h3>
         <ul class="ress-list" id="ress-watchlist-expected">
           {% for record in expected %}
-          {{ static_row(record) }}
+          {{ static_row(record, ["Direct outreach"] if record.cycle_id in outreach_claimed else none) }}
           {% endfor %}
         </ul>
         {% if not expected %}
@@ -870,7 +934,7 @@ Not stated
         <h3>Closed — kept for the next cycle</h3>
         <ul class="ress-list" id="ress-watchlist-closed">
           {% for record in closed %}
-          {{ static_row(record) }}
+          {{ static_row(record, ["Direct outreach"] if record.cycle_id in outreach_claimed else none) }}
           {% endfor %}
         </ul>
         {% if not closed %}
@@ -885,10 +949,15 @@ Not stated
           applications. They are listed separately on purpose.
         </p>
         <ul class="ress-list" id="ress-watchlist-outreach">
-          {% for record in outreach | sort(attribute="title") %}
+          {% for record in outreach %}
           {{ static_row(record) }}
           {% endfor %}
         </ul>
+        {% if not outreach %}
+        <p class="ress-empty" id="ress-watchlist-outreach-empty">
+          No other direct-outreach organisations recorded for this cycle.
+        </p>
+        {% endif %}
       </div>
     </section>
 

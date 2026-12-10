@@ -10,7 +10,7 @@ import os
 import shutil
 import sys
 from pathlib import Path
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import urlsplit
 
 try:
@@ -377,6 +377,37 @@ def http_url(value):
     return value
 
 
+def offset_date(value, days):
+    """Shift an ISO date or timestamp by whole days; unusable input becomes "".
+
+    The Resources Overview expresses "the last N days" relative to the
+    snapshot's own `generated_at` date rather than the visitor's clock, so the
+    server-rendered and script-rendered views use the same window and a card's
+    classification ages with the dataset instead of claiming to be new forever.
+    """
+    if not isinstance(value, str) or len(value) < 10:
+        return ""
+    try:
+        base = date.fromisoformat(value[:10])
+        return (base + timedelta(days=int(days))).isoformat()
+    except (TypeError, ValueError, OverflowError):
+        return ""
+
+
+def make_resources_env():
+    """Jinja environment for the Resources pages.
+
+    Autoescaping is on because every opportunity and scholarship field is
+    externally sourced research text. Two filters carry the presentation rules:
+    `safe_url` (absolute http(s) only) and `offset_date` (whole-day shifting for
+    the Overview's time windows).
+    """
+    env = make_env(autoescape=True)
+    env.filters["safe_url"] = http_url
+    env.filters["offset_date"] = offset_date
+    return env
+
+
 def render_resources_html(env, ctx):
     """Render templates/resources.html with a context prepared by the build."""
     tmpl = env.get_template("resources.html")
@@ -505,8 +536,7 @@ def render_site(data, posts, dataset, scholarships):
     # This page is the one place where autoescaping is enabled: every
     # opportunity field is externally sourced research data. The `safe_url`
     # filter additionally refuses anything that is not an absolute http(s) URL.
-    resources_env = make_env(autoescape=True)
-    resources_env.filters["safe_url"] = http_url
+    resources_env = make_resources_env()
     resources_html = render_resources_html(resources_env, ctx)
     resources_html = guard_private_repo_links(resources_html, data)
 

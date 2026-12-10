@@ -604,7 +604,8 @@
     return line;
   }
 
-  function compactRow(record) {
+  /** `flags` are the compact classification labels the Overview adds. */
+  function compactRow(record, flags) {
     var item = el('li', 'ress-row');
     item.setAttribute('data-cycle-id', record.cycle_id);
 
@@ -622,6 +623,14 @@
     var deadline = deadlineInfo(record);
     meta.appendChild(el('span', 'ress-mono' + (deadline.urgent ? ' ress-urgent' : ''), deadline.text));
     item.appendChild(meta);
+
+    if (flags && flags.length) {
+      var flagLine = el('p', 'ress-row-flags');
+      flags.forEach(function (label) {
+        flagLine.appendChild(el('span', 'ress-flag', label));
+      });
+      item.appendChild(flagLine);
+    }
 
     item.appendChild(el('p', 'ress-row-summary', record.summary));
 
@@ -1383,6 +1392,153 @@
     if (node) node.hidden = !isEmpty;
   }
 
+  // ── overview selection ────────────────────────────────────────────────────
+
+  // The Overview shows one card per opportunity. These windows are measured
+  // back from this dataset revision's own generated_at date rather than the
+  // clock, so the server-rendered fallback and this script agree, and an older
+  // revision simply empties out instead of calling old records new.
+  var RECENT_WINDOW_DAYS = 30;
+
+  function datePart(value) {
+    var text = String(value || '');
+    return text.length >= 10 ? text.slice(0, 10) : text;
+  }
+
+  function isoDaysBefore(value, days) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ''));
+    if (!match) return '';
+    var stamp = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    var shifted = new Date(stamp - days * 86400000);
+    if (isNaN(shifted.getTime())) return '';
+    var pad = function (number) {
+      return (number < 10 ? '0' : '') + number;
+    };
+    return (
+      shifted.getUTCFullYear() +
+      '-' +
+      pad(shifted.getUTCMonth() + 1) +
+      '-' +
+      pad(shifted.getUTCDate())
+    );
+  }
+
+  function withinWindow(value, cutoff) {
+    var part = datePart(value);
+    return Boolean(part && cutoff && part >= cutoff);
+  }
+
+  // Codepoint order on lowercased titles, matching the server-side sort, so both
+  // views break ties the same way.
+  function byTitle(a, b) {
+    var ta = String(a.title || '').toLowerCase();
+    var tb = String(b.title || '').toLowerCase();
+    if (ta === tb) return 0;
+    return ta < tb ? -1 : 1;
+  }
+
+  // Array.prototype.sort is stable, so sorting by title first and by the
+  // timestamp second gives a deterministic date-descending order.
+  function byRecentStamp(key) {
+    return function (a, b) {
+      var ia = (a.verification && a.verification[key]) || '';
+      var ib = (b.verification && b.verification[key]) || '';
+      if (ia === ib) return 0;
+      return ia < ib ? 1 : -1;
+    };
+  }
+
+  function indexById(records) {
+    var index = {};
+    records.forEach(function (record) {
+      index[record.cycle_id] = true;
+    });
+    return index;
+  }
+
+  function overviewPlan(records) {
+    var cutoff = isoDaysBefore(state.dataset.generated_at, RECENT_WINDOW_DAYS);
+    var claimed = {};
+
+    var take = function (candidates, limit) {
+      var taken = [];
+      candidates.forEach(function (record) {
+        if (taken.length >= limit || claimed[record.cycle_id]) return;
+        claimed[record.cycle_id] = true;
+        taken.push(record);
+      });
+      return taken;
+    };
+
+    // Priority 1: only deadlines still ahead; a closed record keeps its past
+    // date but belongs under Watchlist instead.
+    var dated = records
+      .filter(function (record) {
+        if (record.availability === 'closed') return false;
+        if (!record.dates || !record.dates.deadline) return false;
+        var days = daysUntil(record.dates.deadline);
+        return days !== null && days >= 0;
+      })
+      .sort(function (a, b) {
+        if (a.dates.deadline !== b.dates.deadline) {
+          return a.dates.deadline < b.dates.deadline ? -1 : 1;
+        }
+        return byTitle(a, b);
+      });
+    var deadlines = take(dated, 5);
+
+    // Priority 2: high-relevance picks that are still open this cycle.
+    var picks = take(
+      records
+        .filter(function (record) {
+          return record.relevance.level === 'high' && record.availability !== 'closed';
+        })
+        .sort(byTitle),
+      4
+    );
+
+    // Provenance windows, relative to the snapshot date.
+    var changedAll = records
+      .filter(function (record) {
+        var verification = record.verification || {};
+        return (
+          Boolean(verification.material_change) &&
+          withinWindow(verification.last_updated, cutoff)
+        );
+      })
+      .sort(byTitle)
+      .sort(byRecentStamp('last_updated'));
+
+    var addedAll = records
+      .filter(function (record) {
+        return withinWindow(record.verification && record.verification.imported_at, cutoff);
+      })
+      .sort(byTitle)
+      .sort(byRecentStamp('imported_at'));
+
+    // Priority 3: material updates, then priority 4: recently added.
+    var changed = take(changedAll, 4);
+    var added = take(addedAll, 4);
+
+    return {
+      deadlines: deadlines,
+      picks: picks,
+      changed: changed,
+      added: added,
+      addedIds: indexById(addedAll),
+      changedIds: indexById(changedAll)
+    };
+  }
+
+  function overviewFlags(record, section, plan) {
+    var labels = [];
+    if (section !== 'added' && plan.addedIds[record.cycle_id]) labels.push('Recently added');
+    if (section !== 'changed' && plan.changedIds[record.cycle_id]) {
+      labels.push('Materially updated');
+    }
+    return labels;
+  }
+
   function renderOverview() {
     if (!state.dataset) return;
     var records = state.dataset.records;
@@ -1415,76 +1571,36 @@
     );
     renderSavedCount();
 
-    // Only deadlines that are still ahead belong in an "upcoming" list; a closed
-    // record keeps its past date but is shown under Watchlist instead.
-    var dated = records
-      .filter(function (record) {
-        if (record.availability === 'closed') return false;
-        if (!record.dates || !record.dates.deadline) return false;
-        var days = daysUntil(record.dates.deadline);
-        return days !== null && days >= 0;
-      })
-      .sort(function (a, b) {
-        return a.dates.deadline < b.dates.deadline ? -1 : 1;
-      });
+    // One card per opportunity: the sections claim records in priority order and
+    // anything a card also matches becomes a compact label on that card.
+    var plan = overviewPlan(records);
 
-    var upcoming = dated.slice(0, 5);
-    var listed = {};
-    upcoming.forEach(function (record) {
-      listed[record.cycle_id] = true;
+    renderListInto('ress-overview-deadlines', plan.deadlines, function (record) {
+      return compactRow(record, overviewFlags(record, 'deadlines', plan));
+    });
+    renderListInto('ress-overview-picks', plan.picks, function (record) {
+      return compactRow(record, overviewFlags(record, 'picks', plan));
+    });
+    renderListInto('ress-overview-added', plan.added, function (record) {
+      return compactRow(record, overviewFlags(record, 'added', plan));
+    });
+    renderListInto('ress-overview-changed', plan.changed, function (record) {
+      return compactRow(record, overviewFlags(record, 'changed', plan));
     });
 
-    var picks = records
-      .filter(function (record) {
-        return (
-          record.relevance.level === 'high' &&
-          record.availability !== 'closed' &&
-          !listed[record.cycle_id]
-        );
-      })
-      .sort(sorter('relevance'));
-
-    renderListInto('ress-overview-deadlines', upcoming, compactRow);
-    renderListInto('ress-overview-picks', picks.slice(0, 4), compactRow);
-    setText('ress-metric-deadlines', upcoming.length);
-    setText('ress-metric-picks', Math.min(picks.length, 4));
-    setEmpty('ress-overview-deadlines-empty', upcoming.length === 0);
-    setEmpty('ress-overview-picks-empty', picks.length === 0);
-
-    // What is new in the dataset, and what actually changed. A routine re-check
-    // is not a change, so only material_change records are listed here.
-    var added = records.slice().sort(function (a, b) {
-      var ia = a.verification.imported_at || '';
-      var ib = b.verification.imported_at || '';
-      if (ia !== ib) return ia < ib ? 1 : -1;
-      return a.title.localeCompare(b.title);
-    });
-
-    var changed = records
-      .filter(function (record) {
-        return Boolean(record.verification.material_change);
-      })
-      .sort(function (a, b) {
-        var ua = a.verification.last_updated || '';
-        var ub = b.verification.last_updated || '';
-        if (ua !== ub) return ua < ub ? 1 : -1;
-        return a.title.localeCompare(b.title);
-      });
-
-    renderListInto('ress-overview-added', added.slice(0, 4), compactRow);
-    renderListInto('ress-overview-changed', changed.slice(0, 4), compactRow);
-    setText('ress-metric-added', Math.min(added.length, 4));
-    setText('ress-metric-changed', Math.min(changed.length, 4));
-    setEmpty('ress-overview-added-empty', added.length === 0);
-    setEmpty('ress-overview-changed-empty', changed.length === 0);
+    setText('ress-metric-deadlines', plan.deadlines.length);
+    setText('ress-metric-picks', plan.picks.length);
+    setText('ress-metric-added', plan.added.length);
+    setText('ress-metric-changed', plan.changed.length);
+    setEmpty('ress-overview-deadlines-empty', plan.deadlines.length === 0);
+    setEmpty('ress-overview-picks-empty', plan.picks.length === 0);
+    setEmpty('ress-overview-added-empty', plan.added.length === 0);
+    setEmpty('ress-overview-changed-empty', plan.changed.length === 0);
   }
 
   function renderWatchlist() {
     if (!state.dataset) return;
     var records = state.dataset.records;
-    var byTitle = function (a, b) {
-      return a.title.localeCompare(b.title);
-    };
 
     var expected = records
       .filter(function (record) {
@@ -1496,14 +1612,29 @@
         return record.availability === 'closed';
       })
       .sort(byTitle);
+
+    // Same claim rule as the server template: availability subsections claim a
+    // record first, and a claimed direct-outreach organisation keeps its
+    // classification as a compact label instead of appearing a second time.
+    var outreachAll = indexById(
+      records.filter(function (record) {
+        return record.category === 'outreach_target';
+      })
+    );
+    var claimed = indexById(expected.concat(closed));
+
+    var availabilityRow = function (record) {
+      return compactRow(record, outreachAll[record.cycle_id] ? ['Direct outreach'] : []);
+    };
+
     var outreach = records
       .filter(function (record) {
-        return record.category === 'outreach_target';
+        return record.category === 'outreach_target' && !claimed[record.cycle_id];
       })
       .sort(byTitle);
 
-    renderListInto('ress-watchlist-expected', expected, compactRow);
-    renderListInto('ress-watchlist-closed', closed, compactRow);
+    renderListInto('ress-watchlist-expected', expected, availabilityRow);
+    renderListInto('ress-watchlist-closed', closed, availabilityRow);
     renderListInto('ress-watchlist-outreach', outreach, compactRow);
     setEmpty('ress-watchlist-expected-empty', expected.length === 0);
     setEmpty('ress-watchlist-closed-empty', closed.length === 0);
