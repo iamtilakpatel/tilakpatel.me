@@ -1227,3 +1227,43 @@ files / 2 datasets / 0 leaks, plus the default privacy invocation at 1 dataset).
 
 Remote acceptance (dry run, engineering no-op replay, deployment protections, live
 endpoint integrity) is recorded in §25 once executed.
+
+## 25. Release B remote acceptance (executed on production)
+
+Release B is activated and the controlled remote acceptance sequence has run. Every
+statement below is taken from an actual workflow run, not from a local simulation.
+
+| Step | Evidence | Result |
+| --- | --- | --- |
+| Release B activation | `1aad5e9` (parent `59f1013`), 13 paths, +5,661 / −123 | pushed fast-forward `59f1013..1aad5e9` |
+| Activation deployment | Pages run 48582098432 | `build` and `deploy` both `success` |
+| Workflow inventory | 4 active: `Research inbox notify`, `Deploy to GitHub Pages`, `Publish research updates`, `Scholarship inbox notify` | `update-opportunities.yml` returns 404 on `main` |
+| Scholarship inbox | branch tip `1aad5e9` | notifier present, `research-updates/scholarships-incoming.json` absent (no payload) |
+| First dry run | run 48582380203 | **failed closed** in pre-publish tests; no commit, no deployment |
+| Report-step defect + fix | `060c7b1` | report command indexed `GITHUB_REPOSITORY` whenever `GITHUB_RUN_ID` was exported; both report builders now require the whole triple, with a regression test |
+| Fix deployment | Pages run 48592713571 | `success`; guard logged `✓ deploying 060c7b146310: it is the current production revision` |
+| Remote dry run | run 48592970550, `datasets: all`, `dry_run: true` | `validated_only`; engineering merge identical to canonical, scholarship unchanged; deploy/verify skipped; `main` unchanged |
+| Engineering no-op replay | inbox commit `544ee91`, one file, byte-identical `fermilab-saturday-morning-quantum-2027` record, fresh `generated_at` | notifier 48593415769 `success`; publisher auto-triggered as 48593449117 `workflow_run` |
+| Publisher outcome | run 48593449117 | `no_change` with `opportunities=no_change`, `scholarships=no_change`; deploy and verify skipped; no canonical commit; no new Pages run |
+| Dataset integrity | `/resources/opportunities.json` 37 records, `2026-12-10T15:13:34Z`, sha256 `53e44600…`; `/resources/scholarships.json` 0 records | both byte/semantically equal to canonical at `060c7b1`; blobs `d1bf80df…`, `7944f032…` |
+| Deployment protections | `github-pages` environment branch policy lists only `main`; revision check runs inside `pages-deploy` before the deploy action | confirmed remotely by inspection, settings unchanged |
+
+Gate results actually executed on the released tree: Release B gate 18/18
+(preflight, both validators, ten suites, build, three node rule suites, dual-dataset
+privacy at 40 files / 2 datasets / 0 leaks, default privacy at 1 dataset);
+`test_publish_datasets.py` 63 tests green in three environment shapes (partial
+`GITHUB_RUN_ID`, full production triple, sanitized); `test_publish_workflow.py` and
+`test_opportunities.py` green.
+
+Rollback: `git revert 060c7b1` then `git revert 1aad5e9` (or a single revert of the
+two commits) restores the engineering publisher and removes the unified one. The
+rollback boundary was rehearsed locally on the activation commit: the revert kept
+`pages.yml`, every Release A file and both datasets byte-identical, and the Release A
+gate still passed 16/16. Datasets are never reverted.
+
+Remaining limitations: no genuine scholarship publication has occurred (the canonical
+scholarship dataset is still an empty snapshot); no deployment of a non-`main`
+revision was attempted (the environment policy that would refuse it was inspected, not
+exercised); the engineering no-op replay exercises the automatic path but not a
+material change; `pages.yml` still pins actions that target Node.js 20, which Actions
+reports as a deprecation warning.
