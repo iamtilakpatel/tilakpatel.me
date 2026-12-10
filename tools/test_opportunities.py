@@ -727,8 +727,10 @@ class CanonicalDatasetTests(unittest.TestCase):
     def test_all_legacy_records_survived(self):
         dataset = json.loads(CANONICAL.read_text(encoding="utf-8"))
         ids = {item["cycle_id"] for item in dataset["records"]}
-        self.assertEqual(len(dataset["records"]), 37)
-        self.assertEqual(len(ids), 37)
+        # A research merge may only add records, so the snapshot grows. Assert the
+        # legacy rows survive and identities stay unique — never a fixed total,
+        # which would fail as soon as a genuine update is published.
+        self.assertEqual(len(ids), len(dataset["records"]))
         # The 36 migrated reference rows are the audit baseline: a research merge
         # may add records, but it must never drop one of them.
         legacy_ids = {item["cycle_id"] for item in LEGACY_RECORDS}

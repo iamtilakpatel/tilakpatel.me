@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -48,9 +49,26 @@ COPIED = [
     "tools/check_privacy.py",
 ]
 
-BASE_STAMP = "2026-12-10T02:00:00Z"
-NEXT_STAMP = "2026-12-11T02:00:00Z"
-LATER_STAMP = "2026-12-12T02:00:00Z"
+# Publishing fixtures are anchored to the *committed* canonical dataset, not to a
+# calendar date. Freshness is relative, so a hard-coded stamp silently becomes
+# "stale" the moment a genuine publication moves the snapshot forward; deriving the
+# offsets keeps the suite meaningful without editing source on every publication.
+CANONICAL_STAMP = str(
+    json.loads((ROOT / "content" / "opportunities.json").read_text(encoding="utf-8"))[
+        "generated_at"
+    ]
+)
+_BASELINE = pub.parse_stamp(CANONICAL_STAMP)
+
+
+def _offset_stamp(days: int) -> str:
+    return (_BASELINE + timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+BASE_STAMP = _offset_stamp(1)
+NEXT_STAMP = _offset_stamp(2)
+LATER_STAMP = _offset_stamp(3)
+STALE_STAMP = _offset_stamp(-1)
 
 
 def git(*args: str, cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
@@ -346,7 +364,7 @@ class PublisherTestCase(unittest.TestCase):
     def test_live_drift_triggers_deployment_repair_without_a_commit(self) -> None:
         before = self.sandbox.commit_count()
         stale_live = copy.deepcopy(self.sandbox.canonical())
-        stale_live["generated_at"] = "2020-01-01T00:00:00Z"
+        stale_live["generated_at"] = STALE_STAMP
         plan = self.prepare(live_file=self.live_file(stale_live))
         self.assertEqual(plan.outcome, "repaired_deployment")
         self.assertFalse(plan.has_changes)
@@ -373,7 +391,7 @@ class PublisherTestCase(unittest.TestCase):
         self.assertIn("schema", plan.detail.lower())
 
     def test_stale_submission_is_rejected(self) -> None:
-        self.sandbox.submit(self.payloads.identical("2026-01-01T00:00:00Z"))
+        self.sandbox.submit(self.payloads.identical(STALE_STAMP))
         plan = self.prepare()
         self.assertEqual(plan.outcome, "stale_or_conflict")
         self.assertFalse(plan.has_changes)
@@ -497,7 +515,7 @@ class MergeChainTests(unittest.TestCase):
         payloads = Payloads(canonical)
         good = payloads.material()
         bad = payloads.material()
-        bad["generated_at"] = "2020-01-01T00:00:00Z"
+        bad["generated_at"] = STALE_STAMP
 
         good_sub = pub.Submission(
             sha="a" * 40, payload=good, generated_at=pub.parse_stamp(good["generated_at"])
@@ -722,7 +740,7 @@ class CliTests(unittest.TestCase):
 
     def test_verify_cli_reports_failure(self) -> None:
         live = self.base / "stale-live.json"
-        live.write_text(json.dumps({"schema_version": "2.0", "generated_at": "2020-01-01T00:00:00Z", "records": []}), encoding="utf-8")
+        live.write_text(json.dumps({"schema_version": "2.0", "generated_at": STALE_STAMP, "records": []}), encoding="utf-8")
         report = self.base / "verify.json"
         result = self._cli(
             "verify", "--live-file", str(live), "--attempts", "1", "--interval", "0",
