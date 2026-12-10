@@ -1223,10 +1223,15 @@ def cmd_report(args: argparse.Namespace) -> int:
         "outcome": outcome,
         "generated_at": utc_now(),
         "repository": os.environ.get("GITHUB_REPOSITORY", ""),
+        # Same guard as the unified publisher: never index a missing GitHub
+        # variable just because one of the triple happens to be exported.
         "run_url": (
             f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/"
             f"{os.environ['GITHUB_RUN_ID']}"
-            if os.environ.get("GITHUB_RUN_ID")
+            if all(
+                os.environ.get(name)
+                for name in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")
+            )
             else ""
         ),
         "stages": {

@@ -373,12 +373,13 @@ class PublishCase(unittest.TestCase):
         self._tmp.cleanup()
 
     # -- helpers --------------------------------------------------------
-    def cli(self, *args: str) -> subprocess.CompletedProcess:
+    def cli(self, *args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
         return subprocess.run(
             [sys.executable, str(self.sandbox.work / "tools" / "publish_datasets.py"), *args],
             capture_output=True,
             text=True,
             cwd=self.sandbox.work,
+            env={**os.environ, **(env or {})},
         )
 
     def prepare(
@@ -1400,6 +1401,37 @@ class ReportCliTests(PublishCase):
         payload = json.loads(report.read_text("utf-8"))
         self.assertEqual(payload["outcome"], "deployment_deferred")
         self.assertFalse(payload["stages"]["deployment"]["deployed"])
+
+    def test_the_report_cli_survives_a_partial_github_environment(self) -> None:
+        # Some harnesses export only part of the GitHub triple. The report step
+        # runs after the publication has already happened, so it must never turn
+        # a successful run into `internal_error` by indexing a missing variable.
+        report = self.base / "partial.json"
+        result = self.cli(
+            "report",
+            "--prepare-outcome",
+            "ready",
+            "--publish-outcome",
+            "committed",
+            "--publish-result",
+            "success",
+            "--deploy-result",
+            "skipped",
+            "--verify-result",
+            "skipped",
+            "--deferred-to",
+            "a" * 40,
+            "--dataset-outcome",
+            "opportunities=ready",
+            "--report",
+            str(report),
+            env={"GITHUB_RUN_ID": "123456"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        payload = json.loads(report.read_text("utf-8"))
+        self.assertEqual(payload["outcome"], "deployment_deferred")
+        self.assertEqual(payload["run_url"], "")
+        self.assertEqual(payload["repository"], os.environ.get("GITHUB_REPOSITORY", ""))
 
 
 if __name__ == "__main__":

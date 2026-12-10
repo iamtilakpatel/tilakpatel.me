@@ -1620,10 +1620,16 @@ def cmd_report(args: argparse.Namespace) -> int:
         "outcome": outcome,
         "generated_at": _utc_now(),
         "repository": os.environ.get("GITHUB_REPOSITORY", ""),
+        # Only emit a run URL when the runner supplied the whole triple. A
+        # partial environment (a bare GITHUB_RUN_ID, as some harnesses export)
+        # must not turn a successful publication into an `internal_error`.
         "run_url": (
             f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/"
             f"{os.environ['GITHUB_RUN_ID']}"
-            if os.environ.get("GITHUB_RUN_ID")
+            if all(
+                os.environ.get(name)
+                for name in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")
+            )
             else ""
         ),
         "datasets": dataset_states,
