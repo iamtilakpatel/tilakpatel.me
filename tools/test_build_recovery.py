@@ -61,7 +61,7 @@ class BuildRecoveryTests(unittest.TestCase):
         (self.dist / "CNAME").write_text("example.org\n", encoding="utf-8")
 
     @staticmethod
-    def fake_render(data, posts, dataset, text=NEW):
+    def fake_render(data, posts, dataset, scholarships=None, text=NEW):
         """Stand in for render_site, writing into whatever DIST currently is."""
         (build.DIST / "index.html").write_text(text, encoding="utf-8")
 
@@ -80,7 +80,7 @@ class BuildRecoveryTests(unittest.TestCase):
 
         with mock.patch.object(build, "render_site", explode):
             with self.assertRaises(RuntimeError):
-                build.build_into_stage({}, [], {"records": []})
+                build.build_into_stage({}, [], {"records": []}, {"records": []})
 
         self.assertTrue(self.dist.is_dir(), "dist/ must still exist")
         self.assertEqual(self.snapshot(self.dist), before, "dist/ must be byte-identical")
@@ -93,7 +93,7 @@ class BuildRecoveryTests(unittest.TestCase):
         with mock.patch.object(build, "render_site", self.fake_render):
             with mock.patch.object(build, "copy_assets", side_effect=OSError("disk full")):
                 with self.assertRaises(OSError):
-                    build.build_into_stage({}, [], {"records": []})
+                    build.build_into_stage({}, [], {"records": []}, {"records": []})
 
         self.assertEqual(self.snapshot(self.dist), before)
         self.assertFalse(self.stage.exists())
@@ -101,7 +101,7 @@ class BuildRecoveryTests(unittest.TestCase):
     def test_failed_swap_restores_the_previous_build(self):
         before = self.snapshot(self.dist)
         with mock.patch.object(build, "render_site", self.fake_render):
-            build.build_into_stage({}, [], {"records": []})
+            build.build_into_stage({}, [], {"records": []}, {"records": []})
 
         real_replace = os.replace
 
@@ -123,7 +123,7 @@ class BuildRecoveryTests(unittest.TestCase):
     def test_failed_first_swap_does_not_leave_a_half_written_dist(self):
         shutil.rmtree(self.dist)
         with mock.patch.object(build, "render_site", self.fake_render):
-            build.build_into_stage({}, [], {"records": []})
+            build.build_into_stage({}, [], {"records": []}, {"records": []})
 
         real_replace = os.replace
 
@@ -140,7 +140,7 @@ class BuildRecoveryTests(unittest.TestCase):
 
     def test_successful_swap_replaces_the_build_and_cleans_up(self):
         with mock.patch.object(build, "render_site", self.fake_render):
-            build.build_into_stage({}, [], {"records": []})
+            build.build_into_stage({}, [], {"records": []}, {"records": []})
             build.commit_output()
 
         self.assertEqual(
@@ -156,7 +156,7 @@ class BuildRecoveryTests(unittest.TestCase):
         (self.backup / "index.html").write_text("stale", encoding="utf-8")
 
         with mock.patch.object(build, "render_site", self.fake_render):
-            build.build_into_stage({}, [], {"records": []})
+            build.build_into_stage({}, [], {"records": []}, {"records": []})
             build.commit_output()
 
         self.assertEqual((self.dist / "index.html").read_text(encoding="utf-8"), NEW)

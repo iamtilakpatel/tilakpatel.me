@@ -40,6 +40,7 @@ DIST = DIST_PATH
 
 sys.path.insert(0, str(ROOT / "tools"))
 from validate_opportunities import validate_dataset  # noqa: E402
+from validate_scholarships import validate_dataset as validate_scholarship_dataset  # noqa: E402
 
 
 # ── helpers ──
@@ -49,7 +50,7 @@ def use_output(path):
     DIST = path
 
 
-def build_into_stage(data, posts, dataset):
+def build_into_stage(data, posts, dataset, scholarships):
     """Render the whole site into .build-tmp, leaving dist/ untouched.
 
     On any failure the partial staging tree is removed and dist/ is never opened
@@ -58,7 +59,7 @@ def build_into_stage(data, posts, dataset):
     use_output(STAGE)
     try:
         clean_dist()
-        render_site(data, posts, dataset)
+        render_site(data, posts, dataset, scholarships)
         copy_assets()
     except BaseException:
         shutil.rmtree(STAGE, ignore_errors=True)
@@ -252,6 +253,20 @@ def load_opportunities():
     return dataset
 
 
+def json_for_script(value) -> str:
+    """Serialise a dataset for a <script type="application/json"> payload.
+
+    `<`, `>` and `&` are escaped so a record can never close the tag early, and
+    the payload is emitted once by the build rather than assembled in a template.
+    """
+    return (
+        json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+
+
 def guard_private_repo_links(html: str, data: dict) -> str:
     """De-link any anchor that points to a non-public project repository.
 
@@ -275,6 +290,58 @@ def guard_private_repo_links(html: str, data: dict) -> str:
             html,
         )
     return html
+
+
+def load_scholarships():
+    """Load and validate content/scholarships.json before any output is written.
+
+    Validation sits in front of the staged build for the same reason as the
+    engineering dataset: an invalid or fictional record must stop the build while
+    dist/ still holds the last valid site. An empty snapshot is valid — the page
+    then renders its honest empty state.
+    """
+    path = CONTENT / "scholarships.json"
+
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            dataset = json.load(f)
+    except FileNotFoundError:
+        raise SystemExit(f"❌  missing dataset: {path}")
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"❌  {path.name} is not valid JSON: {exc}")
+
+    errors, warnings = validate_scholarship_dataset(dataset)
+    for warning in warnings:
+        print(f"  ! {warning}")
+
+    if errors:
+        print(f"❌  {path.name} failed validation ({len(errors)} problem(s)):", file=sys.stderr)
+        for error in errors[:25]:
+            print(f"    - {error}", file=sys.stderr)
+        if len(errors) > 25:
+            print(f"    … and {len(errors) - 25} more", file=sys.stderr)
+        raise SystemExit(1)
+
+    # Test and prototype records are never publishable, even if one were added to
+    # the canonical file by mistake. The ids, tags and titles in tools/ are all
+    # marked this way, so the guard is exact rather than heuristic.
+    markers = ("fixture", "fictional", "prototype")
+    for record in dataset.get("records", []):
+        identifier = str(record.get("scholarship_id", "")).lower()
+        title = str(record.get("title", "")).lower()
+        tags = [str(tag).lower() for tag in record.get("tags", [])]
+        if (
+            identifier.startswith("fixture-")
+            or any(m in title for m in ("fixture", "fictional"))
+            or any(marker in tag for tag in tags for marker in markers)
+        ):
+            print(
+                f"❌  fictional/test record in {path.name}: {record.get('scholarship_id')!r}",
+                file=sys.stderr,
+            )
+            raise SystemExit(1)
+
+    return dataset
 
 
 def make_env(autoescape=False):
@@ -316,7 +383,7 @@ def render_resources_html(env, ctx):
     return tmpl.render(**ctx, page="resources")
 
 
-def render_site(data, posts, dataset):
+def render_site(data, posts, dataset, scholarships):
     env = make_env()
 
     project_items = collect_projects(data)
@@ -454,6 +521,51 @@ def render_site(data, posts, dataset):
     )
     print("  ✓ resources/opportunities.json")
 
+    # ── scholarships (sibling page of the hub) ──
+    # /resources/scholarships/ is unlisted and noindex, like the hub itself, but
+    # it is not private. It is rendered from the canonical scholarship snapshot
+    # only: the prototype records in prototype/ are never loaded here.
+    #
+    # Autoescaping is enabled for the same reason as the hub: every record field
+    # is externally sourced research text, and the `safe_url` filter refuses
+    # anything that is not an absolute http(s) URL.
+    scholarship_ctx = {
+        **ctx,
+        "scholarships": scholarships,
+        "scholarships_json": json_for_script(scholarships),
+    }
+    scholarships_html = resources_env.get_template("resources-scholarships.html").render(
+        **scholarship_ctx,
+        page="resources",
+    )
+    scholarships_html = guard_private_repo_links(scholarships_html, data)
+
+    scholarships_dir = resources_dir / "scholarships"
+    scholarships_dir.mkdir(parents=True, exist_ok=True)
+    (scholarships_dir / "index.html").write_text(scholarships_html, encoding="utf-8")
+    print("  ✓ resources/scholarships/index.html")
+
+    (resources_dir / "scholarships.json").write_text(
+        json.dumps(scholarships, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print("  ✓ resources/scholarships.json")
+
+    # ── unified personal tracker ──
+    # A third sibling page. It embeds the same two public datasets only so it can
+    # label saved records; personal data is read from localStorage in the
+    # browser and is never rendered into the page or written to dist/.
+    tracker_html = resources_env.get_template("resources-tracker.html").render(
+        **scholarship_ctx,
+        page="resources",
+    )
+    tracker_html = guard_private_repo_links(tracker_html, data)
+
+    tracker_dir = resources_dir / "tracker"
+    tracker_dir.mkdir(parents=True, exist_ok=True)
+    (tracker_dir / "index.html").write_text(tracker_html, encoding="utf-8")
+    print("  ✓ resources/tracker/index.html")
+
 
 # ── main ──
 def main():
@@ -463,14 +575,16 @@ def main():
     posts = collect_posts()
     project_items = collect_projects(data)
 
-    # Validate the opportunity dataset before the previous build is touched.
+    # Validate both datasets before the previous build is touched.
     dataset = load_opportunities()
+    scholarships = load_scholarships()
 
     print(f"📄  Found {len(posts)} blog post(s)")
     print(f"🤖  Found {len(project_items)} project(s)")
     print(f"🎓  Found {len(dataset['records'])} opportunity record(s)")
+    print(f"💰  Found {len(scholarships['records'])} scholarship record(s)")
 
-    build_into_stage(data, posts, dataset)
+    build_into_stage(data, posts, dataset, scholarships)
     commit_output()
 
     print(f"\n🚀  Done. Output in: {DIST_PATH}/")

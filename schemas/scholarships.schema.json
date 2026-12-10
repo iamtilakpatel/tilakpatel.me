@@ -1,0 +1,612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tilakpatel.me/schemas/scholarships.schema.json",
+  "title": "Student Resources Hub — Scholarship dataset",
+  "description": "Canonical snapshot of scholarships for high-school students, or an incremental research update merged into one. This file is the source of truth for every allowed enum value and for the field allowlist; tools/validate_scholarships.py reads its enums directly so the two cannot drift.",
+  "type": "object",
+  "required": ["schema_version", "kind", "generated_at", "cycle_focus", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "description": "Dataset schema version. Bumped only for breaking shape changes."
+    },
+    "kind": {
+      "enum": ["snapshot", "incremental"],
+      "description": "The canonical file is always a 'snapshot'. Research updates may be either; both are merged by cycle_id and never delete records. An empty snapshot is valid; an empty incremental update is rejected."
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "ISO-8601 UTC timestamp. Must not be older than the canonical dataset it replaces."
+    },
+    "cycle_focus": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-facing context for this dataset revision, e.g. '2026-2027'. Not identity: record.cycle is authoritative for an individual award."
+    },
+    "records": {
+      "type": "array",
+      "minItems": 0,
+      "description": "One record per scholarship per application cycle. May be empty: the page ships with an honest empty state rather than a placeholder record.",
+      "items": { "$ref": "#/$defs/record" }
+    }
+  },
+
+  "$defs": {
+    "date": {
+      "anyOf": [
+        { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        { "type": "null" }
+      ]
+    },
+    "time": {
+      "description": "Local wall-clock deadline time, 24-hour HH:MM. Always paired with deadline_timezone.",
+      "anyOf": [
+        { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        { "type": "null" }
+      ]
+    },
+    "timezone": {
+      "description": "IANA time-zone name such as 'America/Chicago'. Never a UTC offset: offsets change with daylight saving.",
+      "anyOf": [
+        { "type": "string", "pattern": "^(UTC|[A-Za-z][A-Za-z0-9_+\\-]*(\\/[A-Za-z0-9_+\\-]+)*)$" },
+        { "type": "null" }
+      ]
+    },
+    "url": {
+      "anyOf": [
+        { "type": "string", "pattern": "^https?://\\S+$" },
+        { "type": "null" }
+      ]
+    },
+    "text": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "money": {
+      "anyOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }]
+    },
+    "currency": {
+      "description": "ISO-4217 code, uppercase. null when no monetary amount is published.",
+      "anyOf": [
+        { "type": "string", "pattern": "^[A-Z]{3}$" },
+        { "type": "null" }
+      ]
+    },
+
+    "category": {
+      "description": "Coarse, student-facing grouping. Deliberately keeps need-based aid, merit aid, deferred college funding, programme financial aid and non-tuition awards apart, because conflating them misleads a reader about what the money is for.",
+      "enum": [
+        "academic_merit",
+        "aerospace_aviation",
+        "stem_engineering",
+        "robotics_research",
+        "innovation_entrepreneurship",
+        "leadership",
+        "community_service",
+        "essay_based",
+        "local_community",
+        "educational_grant",
+        "need_based_aid",
+        "college_tuition",
+        "deferred_funding",
+        "summer_research_funding",
+        "program_financial_aid",
+        "technical_training",
+        "other_monetary_award"
+      ]
+    },
+    "discipline": {
+      "description": "'any_field' is a factual description of a programme open to every field of study — not a guess.",
+      "enum": [
+        "aerospace",
+        "aviation",
+        "rocketry_propulsion",
+        "mechanical",
+        "robotics",
+        "embedded_avionics",
+        "electronics",
+        "cad_simulation",
+        "prototyping",
+        "manufacturing_testing",
+        "lab_research",
+        "computer_science",
+        "mathematics",
+        "physics",
+        "chemistry",
+        "biology",
+        "environmental_science",
+        "general_stem",
+        "any_field"
+      ]
+    },
+    "availability": {
+      "description": "Whether an application exists and is open RIGHT NOW. Independent of eligibility and of the student's personal progress: an open senior-only programme is still open, even when a younger student cannot apply. 'open_verified' = the reviewed official source confirmed the application is open; 'open_reported' = a third party reports it open; 'expected' = the programme officially announced the cycle but it is not open yet. 'Apply now' is never stored: it is a browser-computed discovery view over this field plus a published deadline. 'Future eligibility' is likewise computed from the published requirements, never stored and never an eligibility verdict.",
+      "enum": [
+        "open_verified",
+        "open_reported",
+        "expected",
+        "conditional",
+        "rolling",
+        "closed",
+        "unknown",
+        "watch"
+      ]
+    },
+    "award_basis": {
+      "description": "How often the advertised money is awarded. Deliberately independent of WHEN it is paid: a renewable award may also defer payment until college enrollment. 'unknown' when the source did not say; never assume renewal.",
+      "enum": ["one_time", "renewable", "unknown"]
+    },
+    "disbursement_timing": {
+      "description": "WHEN the advertised money reaches the student, independent of award_basis. 'deferred' means it is held for college enrollment (a college-savings-style award), not cash in hand now. 'reimbursement' means the student pays first and is paid back. 'mixed' when the published terms combine these. 'unknown' when the source did not say.",
+      "enum": ["immediate", "deferred", "reimbursement", "mixed", "unknown"]
+    },
+    "verification_status": {
+      "description": "'reported' = a source was read but not re-checked this cycle. 'verified' = re-checked, and requires sources plus last_verified. 'unverified' = no source reviewed. 'stale' = previously verified but past its review window.",
+      "enum": ["reported", "verified", "unverified", "stale"]
+    },
+    "relevance_level": { "enum": ["high", "moderate", "exploratory", "low"] },
+    "eligibility_status": {
+      "description": "How completely the published eligibility requirements are understood — never a verdict on a particular student.",
+      "enum": ["stated", "conditional", "unknown"]
+    },
+    "age_reference": {
+      "description": "The date a published age requirement is measured against. 'unknown' when the source did not say; never assumed.",
+      "enum": ["program_start", "application_deadline", "enrollment", "unknown"]
+    },
+    "citizenship_requirement": {
+      "enum": ["any", "us_citizen", "us_person", "permanent_resident", "visa_holder", "unknown"]
+    },
+    "residency_requirement": { "enum": ["any", "national", "state", "local", "unknown"] },
+    "deadline_confidence": { "enum": ["confirmed", "reported", "expected", "unknown"] },
+
+    "award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "min_per_recipient",
+        "max_per_recipient",
+        "recipients",
+        "total_program_funding",
+        "basis",
+        "annual_renewal_amount",
+        "renewal_years",
+        "max_lifetime_amount",
+        "renewal_requirements",
+        "permitted_uses",
+        "disbursement_timing",
+        "disbursement_restrictions"
+      ],
+      "description": "Advertised award terms exactly as published. Never an expected or received amount, and never a computed lifetime total.",
+      "properties": {
+        "currency": { "$ref": "#/$defs/currency" },
+        "min_per_recipient": {
+          "$ref": "#/$defs/money",
+          "description": "Smallest advertised award per recipient. null when only a maximum is published."
+        },
+        "max_per_recipient": {
+          "$ref": "#/$defs/money",
+          "description": "Largest advertised award per recipient. null when only a minimum is published."
+        },
+        "recipients": {
+          "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }],
+          "description": "Number of recipients, only when documented."
+        },
+        "total_program_funding": {
+          "$ref": "#/$defs/money",
+          "description": "Total programme funding, only when documented. Never multiplied out from an award guess."
+        },
+        "basis": { "$ref": "#/$defs/award_basis" },
+        "annual_renewal_amount": { "$ref": "#/$defs/money" },
+        "renewal_years": {
+          "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 20 }, { "type": "null" }],
+          "description": "Maximum published renewal duration in years."
+        },
+        "max_lifetime_amount": {
+          "$ref": "#/$defs/money",
+          "description": "Documented maximum lifetime award. Only when the published terms state a lifetime total; never calculated from annual amount x years."
+        },
+        "renewal_requirements": {
+          "$ref": "#/$defs/text",
+          "description": "Published conditions for renewal. Only valid for a renewable award."
+        },
+        "permitted_uses": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Published permitted uses, e.g. tuition, books, equipment. Empty when unstated."
+        },
+        "disbursement_timing": { "$ref": "#/$defs/disbursement_timing" },
+        "disbursement_restrictions": {
+          "$ref": "#/$defs/text",
+          "description": "Published disbursement conditions (paid to the institution, released at enrollment, reimbursed after purchase, etc.)."
+        }
+      }
+    },
+
+    "costs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "application_fee", "other_costs", "notes"],
+      "description": "What applying or participating costs the student. The application fee lives here only — no other record field duplicates it.",
+      "properties": {
+        "currency": { "$ref": "#/$defs/currency" },
+        "application_fee": { "$ref": "#/$defs/money" },
+        "other_costs": {
+          "$ref": "#/$defs/money",
+          "description": "Published additional required cost, such as a transcript or materials fee."
+        },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "min_age",
+        "max_age",
+        "age_reference",
+        "age_rule",
+        "min_grade",
+        "max_grade",
+        "graduation_years",
+        "gpa_requirement",
+        "coursework",
+        "residency",
+        "citizenship",
+        "financial_need",
+        "membership",
+        "nomination",
+        "academic_interests",
+        "other",
+        "exceptions",
+        "notes"
+      ],
+      "description": "Published requirements only. This is not a personal eligibility verdict and must never be presented as universal.",
+      "properties": {
+        "status": { "$ref": "#/$defs/eligibility_status" },
+        "min_age": { "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 99 }, { "type": "null" }] },
+        "max_age": { "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 99 }, { "type": "null" }] },
+        "age_reference": { "$ref": "#/$defs/age_reference" },
+        "age_rule": {
+          "$ref": "#/$defs/text",
+          "description": "Published age rule as written, e.g. 'must be under 18 on the application deadline'. For rules that do not fit min_age/max_age."
+        },
+        "min_grade": { "anyOf": [{ "type": "integer", "minimum": 6, "maximum": 13 }, { "type": "null" }] },
+        "max_grade": { "anyOf": [{ "type": "integer", "minimum": 6, "maximum": 13 }, { "type": "null" }] },
+        "graduation_years": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+          "description": "Eligible high-school graduation years, when the programme publishes a year list. Empty when it publishes a grade range instead."
+        },
+        "gpa_requirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "scale", "notes"],
+          "description": "One quantitative GPA rule only. A programme with a more complex GPA rule is described in coursework/other/notes instead of being flattened into a number.",
+          "properties": {
+            "min": { "$ref": "#/$defs/money" },
+            "scale": { "$ref": "#/$defs/money" },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "coursework": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Published required or expected coursework. Empty when unstated."
+        },
+        "residency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requirement", "states", "countries", "notes"],
+          "properties": {
+            "requirement": { "$ref": "#/$defs/residency_requirement" },
+            "states": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "description": "US state names or postal codes named by the source. Empty unless the source lists them."
+            },
+            "countries": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[A-Z]{2}$" },
+              "description": "ISO-3166-1 alpha-2 countries named by the source."
+            },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "citizenship": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requirement", "notes"],
+          "description": "A published programme requirement. Never a statement about any student's own citizenship.",
+          "properties": {
+            "requirement": { "$ref": "#/$defs/citizenship_requirement" },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "financial_need": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "notes"],
+          "description": "Whether the programme requires demonstrated financial need. Not a claim about any student's finances.",
+          "properties": {
+            "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "membership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "notes"],
+          "properties": {
+            "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "nomination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "notes"],
+          "properties": {
+            "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "academic_interests": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Fields the programme names as preferred or required. Empty when unstated."
+        },
+        "other": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Other published criteria that fit no structured field."
+        },
+        "exceptions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Published alternatives or exceptions, e.g. 'GPA requirement waived with a nomination'."
+        },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "availability",
+        "opens",
+        "deadline",
+        "deadline_time",
+        "deadline_timezone",
+        "deadline_confidence",
+        "rolling",
+        "rounds",
+        "process",
+        "requirements",
+        "essays",
+        "recommendations",
+        "transcript",
+        "portfolio",
+        "interviews",
+        "selection_criteria",
+        "notes"
+      ],
+      "properties": {
+        "availability": { "$ref": "#/$defs/availability" },
+        "opens": { "$ref": "#/$defs/date" },
+        "deadline": { "$ref": "#/$defs/date" },
+        "deadline_time": { "$ref": "#/$defs/time" },
+        "deadline_timezone": { "$ref": "#/$defs/timezone" },
+        "deadline_confidence": { "$ref": "#/$defs/deadline_confidence" },
+        "rolling": { "type": "boolean" },
+        "rounds": {
+          "type": "array",
+          "description": "Multiple published application rounds. Empty when the programme has a single deadline.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "opens", "deadline", "deadline_time", "deadline_timezone", "notes"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "opens": { "$ref": "#/$defs/date" },
+              "deadline": { "$ref": "#/$defs/date" },
+              "deadline_time": { "$ref": "#/$defs/time" },
+              "deadline_timezone": { "$ref": "#/$defs/timezone" },
+              "notes": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "process": {
+          "$ref": "#/$defs/text",
+          "description": "How the application works, in a sentence or two."
+        },
+        "requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mandatory", "optional"],
+          "properties": {
+            "mandatory": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "optional": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "essays": {
+          "type": "array",
+          "description": "Published essay requirements. Empty when the programme publishes none.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["prompt", "word_limit", "required"],
+            "properties": {
+              "prompt": { "type": "string", "minLength": 1 },
+              "word_limit": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+              "required": { "type": "boolean" }
+            }
+          }
+        },
+        "recommendations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["count", "notes"],
+          "properties": {
+            "count": { "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 10 }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "transcript": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "notes"],
+          "properties": {
+            "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "portfolio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "notes"],
+          "description": "Projects, portfolios or work samples the programme asks for.",
+          "properties": {
+            "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "interviews": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "notes"],
+          "properties": {
+            "required": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "selection_criteria": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Published selection criteria, in the programme's own terms."
+        },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "first_discovered",
+        "imported_at",
+        "last_verified",
+        "last_updated",
+        "material_change"
+      ],
+      "properties": {
+        "status": { "$ref": "#/$defs/verification_status" },
+        "first_discovered": {
+          "$ref": "#/$defs/date",
+          "description": "When the scholarship was genuinely first found. null when that history is unknown — never invented."
+        },
+        "imported_at": {
+          "$ref": "#/$defs/date",
+          "description": "When the record entered this dataset. Distinct from first_discovered."
+        },
+        "last_verified": { "$ref": "#/$defs/date" },
+        "last_updated": {
+          "$ref": "#/$defs/date",
+          "description": "Last MATERIAL change. Routine re-verification must not move this."
+        },
+        "material_change": {
+          "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }],
+          "description": "One-line summary of the last material change. null on first import."
+        }
+      }
+    },
+
+    "relevance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "rationale"],
+      "properties": {
+        "level": { "$ref": "#/$defs/relevance_level" },
+        "rationale": { "type": "string", "minLength": 1 }
+      }
+    },
+
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scholarship_id",
+        "cycle_id",
+        "cycle",
+        "title",
+        "organization",
+        "category",
+        "disciplines",
+        "summary",
+        "tags",
+        "official_url",
+        "application_url",
+        "sources",
+        "award",
+        "costs",
+        "eligibility",
+        "application",
+        "verification",
+        "relevance"
+      ],
+      "properties": {
+        "scholarship_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Stable identity of the scholarship itself, across cycles and across changes to its official URL."
+        },
+        "cycle_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Stable identity of THIS scholarship in THIS cycle. Unique across the dataset. Must be '<scholarship_id>-<cycle>', and is never derived from a URL."
+        },
+        "cycle": {
+          "type": "string",
+          "pattern": "^([0-9]{4}|ongoing)$",
+          "description": "Application cycle year, or 'ongoing' for a continuously open programme."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "organization": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/category" },
+        "disciplines": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/discipline" }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One or two sentences a student can scan. Facts from the source, not marketing copy."
+        },
+        "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "official_url": { "$ref": "#/$defs/url" },
+        "application_url": {
+          "$ref": "#/$defs/url",
+          "description": "Only set when the reviewed material distinguishes a separate application form from the programme page."
+        },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^https?://\\S+$" },
+          "description": "Supporting source URLs preserved from the review. Empty when none were recorded."
+        },
+        "award": { "$ref": "#/$defs/award" },
+        "costs": { "$ref": "#/$defs/costs" },
+        "eligibility": { "$ref": "#/$defs/eligibility" },
+        "application": { "$ref": "#/$defs/application" },
+        "verification": { "$ref": "#/$defs/verification" },
+        "relevance": { "$ref": "#/$defs/relevance" }
+      }
+    }
+  }
+}

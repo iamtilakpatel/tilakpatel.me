@@ -4,6 +4,8 @@
 {% block description %}Discover internships, research programs, competitions and hands-on engineering experiences for high school students.{% endblock %}
 {% block body_page %}resources{% endblock %}
 
+{% set hub_current = "engineering" %}
+
 {% block head %}
 <meta name="robots" content="noindex, nofollow" />
 <link rel="stylesheet" href="/assets/css/resources.css" />
@@ -475,6 +477,7 @@ Not stated
       Discover internships, research programs, competitions and hands-on engineering
       experiences for high school students.
     </p>
+    {% include "partials/resources-nav.html" %}
     <div class="ress-intro">
       <p>
         I built this index while looking for my own next step, and I am sharing it

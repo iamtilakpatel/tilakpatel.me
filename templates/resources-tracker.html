@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}My Tracker — Student Resources Hub — {{ meta.author }}{% endblock %}
+{% block description %}A private, browser-only tracker for saved engineering opportunities and scholarships, with notes, next actions, reminders, status filters and a personal backup.{% endblock %}
+{% block body_page %}tracker{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="/assets/css/resources.css" />
+<link rel="stylesheet" href="/assets/css/tracker.css" />
+<script src="/assets/js/tracker-data.js" defer></script>
+<script src="/assets/js/tracker.js" defer></script>
+{% endblock %}
+
+{% set hub_current = "tracker" %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="figure-label">STUDENT RESOURCES · MY TRACKER</span>
+    <h1>My tracker</h1>
+    <p class="subtitle">
+      Everything you have saved from the engineering hub and the scholarship page,
+      in one private list. Notes, statuses and reminders stay in this browser.
+    </p>
+    {% include "partials/resources-nav.html" %}
+  </div>
+</header>
+
+<section class="section trk-section">
+  <div class="container">
+
+    <div class="trk-intro">
+      <p class="trk-lede">
+        This page reads the two separate trackers — engineering opportunities and
+        scholarships — and shows them together. Their statuses and storage keys
+        stay independent; nothing is merged or sent anywhere.
+      </p>
+    </div>
+
+    <ul class="trk-metrics" aria-label="Tracker summary">
+      <li><b id="trk-metric-saved">0</b><span>saved opportunities</span></li>
+      <li><b id="trk-metric-upcoming">0</b><span>upcoming application deadlines</span></li>
+      <li><b id="trk-metric-submitted">0</b><span>applications submitted</span></li>
+      <li><b id="trk-metric-awards">—</b><span>actual scholarship awards, by currency</span></li>
+    </ul>
+
+    <details class="trk-metric-notes">
+      <summary>What each number counts</summary>
+      <ul>
+        <li><strong>Saved</strong> — every engineering or scholarship record with a bookmark, status, note, next action or reminder. A record is counted once.</li>
+        <li><strong>Upcoming deadlines</strong> — saved or in-progress records with a published deadline on or after today. Submitted, decided and inactive records are excluded so one application is never counted twice.</li>
+        <li><strong>Applications submitted</strong> — engineering <em>applied, interview, waitlisted, accepted, rejected, completed</em>; scholarship <em>applied, interview, finalist, awarded, not selected</em>. Each record is counted once.</li>
+        <li><strong>Actual awards</strong> — only amounts you recorded as received against a scholarship, grouped by currency. Advertised amounts and accepted internships are never counted as income.</li>
+      </ul>
+    </details>
+
+    <section class="trk-controls" aria-labelledby="trk-controls-heading">
+      <h2 id="trk-controls-heading" class="trk-sr-only">Filter and sort saved items</h2>
+      <div class="trk-control-grid">
+        <div class="trk-field trk-field--search">
+          <label for="trk-search">Search</label>
+          <input id="trk-search" type="search" autocomplete="off" placeholder="Name, organisation, note…" />
+        </div>
+        <div class="trk-field">
+          <label for="trk-module">Module</label>
+          <select id="trk-module">
+            <option value="all">All saved items</option>
+            <option value="engineering">Engineering</option>
+            <option value="scholarships">Scholarships</option>
+          </select>
+        </div>
+        <div class="trk-field">
+          <label for="trk-status">Status</label>
+          <select id="trk-status">
+            <option value="all">Any status</option>
+            <option value="saved">Saved</option>
+            <option value="active">In progress</option>
+            <option value="submitted">Submitted</option>
+            <option value="decided">Decision</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="trk-field">
+          <label for="trk-deadline">Deadline</label>
+          <select id="trk-deadline">
+            <option value="all">Any deadline</option>
+            <option value="30">Closing within 30 days</option>
+            <option value="90">Closing within 90 days</option>
+            <option value="past">Deadline passed</option>
+            <option value="none">No published deadline</option>
+          </select>
+        </div>
+        <div class="trk-field">
+          <label for="trk-sort">Sort by</label>
+          <select id="trk-sort">
+            <option value="deadline">Soonest deadline</option>
+            <option value="updated">Recently updated</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <div class="trk-control-actions">
+        <p class="trk-count" id="trk-count" role="status" aria-live="polite">0 saved items</p>
+        <button class="trk-btn" type="button" id="trk-reset">Reset filters</button>
+      </div>
+    </section>
+
+    <div id="trk-list" class="trk-list"></div>
+
+    <div class="trk-empty" id="trk-empty">
+      <p class="trk-empty-title">Nothing saved yet.</p>
+      <p>
+        Save an opportunity on the
+        <a href="/resources/">engineering opportunities hub</a>
+        or bookmark a scholarship on the
+        <a href="/resources/scholarships/">scholarships page</a>.
+        It will appear here with room for a status, notes, a next action and a
+        reminder date.
+      </p>
+      <p class="trk-hint">
+        Everything on this page lives in this browser only. There is no account and
+        nothing is synchronised.
+      </p>
+    </div>
+
+    <p class="trk-message" id="trk-list-message" role="status" aria-live="polite"></p>
+
+    {# ── Backup ──────────────────────────────────────────────────────────── #}
+    <section class="trk-backup" aria-labelledby="trk-backup-heading">
+      <h2 id="trk-backup-heading">Personal backup</h2>
+      <p class="trk-hint">
+        A backup file contains your own notes, application statuses and any award
+        amounts you recorded. Store it somewhere private; it is never uploaded.
+      </p>
+
+      <div class="trk-backup-actions">
+        <button class="trk-btn trk-btn--primary" type="button" id="trk-export">Export combined backup (v2)</button>
+        <span class="trk-file">
+          <label for="trk-import">Restore from a backup file</label>
+          <input type="file" id="trk-import" accept="application/json,.json" />
+        </span>
+      </div>
+
+      <label class="trk-check">
+        <input type="checkbox" id="trk-export-profile" />
+        Include my scholarship profile in the export (off by default)
+      </label>
+
+      <div class="trk-import" id="trk-import-panel" hidden>
+        <h3>Review before restoring</h3>
+        <p id="trk-import-summary"></p>
+        <div class="trk-import-grid">
+          <fieldset class="trk-fieldset">
+            <legend>Restore which modules?</legend>
+            <label class="trk-check"><input type="checkbox" id="trk-module-engineering" checked /> Engineering tracker</label>
+            <label class="trk-check"><input type="checkbox" id="trk-module-scholarships" checked /> Scholarship tracker</label>
+            <label class="trk-check"><input type="checkbox" id="trk-module-profile" /> Scholarship profile (only if the file contains one)</label>
+          </fieldset>
+          <fieldset class="trk-fieldset">
+            <legend>How should it be applied?</legend>
+            <label class="trk-check"><input type="radio" name="trk-mode" value="merge" checked /> Merge — keep existing records unless the backup is newer</label>
+            <label class="trk-check"><input type="radio" name="trk-mode" value="replace" /> Replace — overwrite the selected modules after confirmation</label>
+          </fieldset>
+        </div>
+        <div id="trk-conflicts" class="trk-conflicts"></div>
+        <div class="trk-backup-actions">
+          <button class="trk-btn trk-btn--primary" type="button" id="trk-import-apply">Apply restore</button>
+          <button class="trk-btn" type="button" id="trk-import-cancel">Cancel</button>
+        </div>
+        <p class="trk-message" id="trk-import-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="trk-footnote">
+      <p class="trk-hint">
+        This page is unlisted and excluded from search indexing, but it is not
+        private: the page itself is public, while your tracker data never leaves
+        this browser. Clearing browser data deletes it.
+      </p>
+    </footer>
+  </div>
+</section>
+
+<script type="application/json" id="trk-engineering-dataset">{{ dataset_json | safe }}</script>
+<script type="application/json" id="trk-scholarship-dataset">{{ scholarships_json | safe }}</script>
+{% endblock %}

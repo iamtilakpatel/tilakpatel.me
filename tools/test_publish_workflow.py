@@ -996,13 +996,20 @@ class WorkflowContractTests(unittest.TestCase):
         validate_index = next(
             i for i, run in enumerate(runs) if "validate_opportunities.py" in run
         )
+        scholarship_index = next(
+            i for i, run in enumerate(runs) if "validate_scholarships.py" in run
+        )
         privacy_index = next(i for i, run in enumerate(runs) if "check_privacy.py" in run)
+        privacy_run = next(run for run in runs if "check_privacy.py" in run)
 
-        # The gate must inspect the output that was actually generated, and it
-        # must run before the artifact that Pages deploys is uploaded.
-        self.assertLess(build_index, validate_index)
-        self.assertLess(validate_index, upload_index)
+        # Both datasets are validated before anything is generated, the privacy
+        # gate inspects the output that was actually produced (and both canonical
+        # datasets), and everything must precede the Pages artifact upload.
+        self.assertEqual(validate_index, scholarship_index)
+        self.assertLess(validate_index, build_index)
         self.assertLess(build_index, privacy_index)
+        self.assertIn("content/opportunities.json", privacy_run)
+        self.assertIn("content/scholarships.json", privacy_run)
         self.assertLess(privacy_index, upload_index, "the privacy gate must precede the upload")
 
     def test_trusted_ci_installs_the_test_dependency(self) -> None:

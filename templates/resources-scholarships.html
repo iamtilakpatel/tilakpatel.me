@@ -1,0 +1,578 @@
+{% extends "base.html" %}
+
+{% block title %}Scholarships — Student Resources Hub — {{ meta.author }}{% endblock %}
+{% block description %}Scholarships and monetary awards for high-school students, with published deadlines, award terms, eligibility requirements and a private browser-only tracker.{% endblock %}
+{% block body_page %}scholarships{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="/assets/css/resources.css" />
+<link rel="stylesheet" href="/assets/css/scholarships.css" />
+<script src="/assets/js/scholarships-data.js" defer></script>
+<script src="/assets/js/scholarships.js" defer></script>
+{% endblock %}
+
+{% set hub_current = "scholarships" %}
+
+{# ── labels ──────────────────────────────────────────────────────────────── #}
+{% set CATEGORY_LABELS = {
+  "academic_merit": "Academic merit",
+  "aerospace_aviation": "Aerospace & aviation",
+  "stem_engineering": "STEM & engineering",
+  "robotics_research": "Robotics research",
+  "innovation_entrepreneurship": "Innovation",
+  "leadership": "Leadership",
+  "community_service": "Community service",
+  "essay_based": "Essay-based",
+  "local_community": "Local community",
+  "educational_grant": "Educational grant",
+  "need_based_aid": "Need-based aid",
+  "college_tuition": "College tuition",
+  "deferred_funding": "Deferred college funding",
+  "summer_research_funding": "Summer research funding",
+  "program_financial_aid": "Programme financial aid",
+  "technical_training": "Technical training",
+  "other_monetary_award": "Other award"
+} %}
+
+{% set AVAILABILITY_LABELS = {
+  "open_verified": "Verified open",
+  "open_reported": "Reported open",
+  "expected": "Expected to open",
+  "conditional": "Conditionally open",
+  "rolling": "Rolling",
+  "closed": "Closed",
+  "unknown": "Unconfirmed",
+  "watch": "Watch next cycle"
+} %}
+
+{% set DISCIPLINE_LABELS = {
+  "aerospace": "Aerospace",
+  "aviation": "Aviation",
+  "rocketry_propulsion": "Rocketry & propulsion",
+  "mechanical": "Mechanical",
+  "robotics": "Robotics",
+  "embedded_avionics": "Embedded & avionics",
+  "electronics": "Electronics",
+  "cad_simulation": "CAD & simulation",
+  "prototyping": "Prototyping",
+  "manufacturing_testing": "Manufacturing & testing",
+  "lab_research": "Lab research",
+  "computer_science": "Computer science",
+  "mathematics": "Mathematics",
+  "physics": "Physics",
+  "chemistry": "Chemistry",
+  "biology": "Biology",
+  "environmental_science": "Environmental science",
+  "general_stem": "General STEM",
+  "any_field": "Any field"
+} %}
+
+{% set VERIFICATION_LABELS = {
+  "verified": "Verified",
+  "reported": "Reported",
+  "unverified": "Unverified",
+  "stale": "Stale"
+} %}
+
+{% set BASIS_LABELS = {
+  "one_time": "One-time award",
+  "renewable": "Renewable",
+  "unknown": "Renewal not stated"
+} %}
+
+{% set TIMING_LABELS = {
+  "immediate": "Paid after selection",
+  "deferred": "Deferred until college",
+  "reimbursement": "Reimbursement",
+  "mixed": "Mixed timing",
+  "unknown": "Timing not stated"
+} %}
+
+{% set RESIDENCY_LABELS = {
+  "any": "No geographic restriction stated",
+  "national": "National",
+  "state": "State-specific",
+  "local": "Local area",
+  "unknown": "Geography not stated"
+} %}
+
+{% set CITIZENSHIP_LABELS = {
+  "any": "Any citizenship",
+  "us_citizen": "U.S. citizen",
+  "us_person": "U.S. person",
+  "permanent_resident": "Permanent resident",
+  "visa_holder": "Visa holder",
+  "unknown": "Citizenship not stated"
+} %}
+
+{% set AGE_REFERENCE_LABELS = {
+  "program_start": "At programme start",
+  "application_deadline": "At the application deadline",
+  "enrollment": "At college enrollment",
+  "unknown": "Reference date not stated"
+} %}
+
+{% set CONFIDENCE_LABELS = {
+  "confirmed": "confirmed",
+  "reported": "reported",
+  "expected": "expected",
+  "unknown": "not confirmed"
+} %}
+
+{% set ELIGIBILITY_STATUS_LABELS = {
+  "stated": "Requirements published",
+  "conditional": "Conditional requirements",
+  "unknown": "Requirements not fully published"
+} %}
+
+{# ── formatting ──────────────────────────────────────────────────────────── #}
+
+{% macro money(value, currency) -%}
+{%- if value is none -%}Not stated
+{%- elif not currency -%}{{ "{:,}".format(value) }} (currency not stated)
+{%- elif currency == "USD" -%}${{ "{:,}".format(value) }}
+{%- else -%}{{ currency }} {{ "{:,}".format(value) }}{%- endif -%}
+{%- endmacro %}
+
+{% macro award_text(a) -%}
+{%- if a.min_per_recipient is none and a.max_per_recipient is none -%}Amount not stated
+{%- elif a.min_per_recipient is not none and a.max_per_recipient is not none -%}
+{%- if a.min_per_recipient == a.max_per_recipient -%}{{ money(a.min_per_recipient, a.currency) }}
+{%- else -%}{{ money(a.min_per_recipient, a.currency) }}–{{ money(a.max_per_recipient, a.currency) }}{%- endif -%}
+{%- elif a.max_per_recipient is not none -%}Up to {{ money(a.max_per_recipient, a.currency) }}
+{%- else -%}From {{ money(a.min_per_recipient, a.currency) }}{%- endif -%}
+{%- endmacro %}
+
+{% macro age_text(e) -%}
+{%- if e.min_age is not none and e.max_age is not none -%}
+  {%- if e.min_age == e.max_age -%}Age {{ e.min_age }}{%- else -%}Ages {{ e.min_age }}–{{ e.max_age }}{%- endif -%}
+{%- elif e.min_age is not none -%}Age {{ e.min_age }}+
+{%- elif e.max_age is not none -%}Up to age {{ e.max_age }}
+{%- else -%}Age not stated{%- endif -%}
+{%- endmacro %}
+
+{% macro grade_text(e) -%}
+{%- if e.min_grade is not none and e.max_grade is not none -%}
+  {%- if e.min_grade == e.max_grade -%}Grade {{ e.min_grade }}{%- else -%}Grades {{ e.min_grade }}–{{ e.max_grade }}{%- endif -%}
+{%- elif e.min_grade is not none -%}Grade {{ e.min_grade }}+
+{%- elif e.max_grade is not none -%}Up to grade {{ e.max_grade }}
+{%- else -%}Grade not stated{%- endif -%}
+{%- endmacro %}
+
+{% macro deadline_text(record) -%}
+{%- set app = record.application -%}
+{%- if app.deadline -%}
+{{ app.deadline }}{% if app.deadline_time %} at {{ app.deadline_time }}{% endif %}{% if app.deadline_timezone %} ({{ app.deadline_timezone }}){% endif %}
+{%- elif app.rolling -%}Rolling — no closing date
+{%- elif app.rounds -%}
+  {%- for round in app.rounds -%}
+  {{ round.name }}{% if round.deadline %}: {{ round.deadline }}{% endif %}{% if not loop.last %} · {% endif %}
+  {%- endfor -%}
+{%- elif app.availability == "expected" -%}Not open yet
+{%- else -%}No published deadline
+{%- endif -%}
+{%- endmacro %}
+
+{% macro verification_text(record) -%}
+{%- set v = record.verification -%}
+{%- if v.status == "verified" -%}
+Verified{% if v.last_verified %} {{ v.last_verified }}{% endif %} — re-check details on the official site.
+{%- elif v.status == "reported" -%}
+Reported — independent verification pending; confirm details on the official site.
+{%- elif v.status == "stale" -%}
+Stale{% if v.last_verified %} (last verified {{ v.last_verified }}){% endif %} — re-check before applying.
+{%- else -%}
+Unverified — confirm details on the official site.
+{%- endif -%}
+{%- endmacro %}
+
+{# ── card ────────────────────────────────────────────────────────────────── #}
+
+{% macro eligibility_summary(e) -%}
+{{ grade_text(e) }}{% if e.min_age is not none or e.max_age is not none %} · {{ age_text(e) }}{% endif %}
+{%- endmacro %}
+
+{% macro card(record, index) %}
+<li class="schp-card" data-cycle-id="{{ record.cycle_id }}">
+  <div class="schp-card-top">
+    <p class="schp-card-org">{{ record.organization }}</p>
+    <div class="schp-chips">
+      <span class="schp-chip schp-chip--{{ record.application.availability }}" data-stored-chip>{{ AVAILABILITY_LABELS.get(record.application.availability, record.application.availability) }}</span>
+    </div>
+  </div>
+  <h3 class="schp-card-title">
+    {% set official = record.official_url | safe_url %}
+    {% if official %}
+    <a href="{{ official }}" target="_blank" rel="noopener noreferrer">{{ record.title }}</a>
+    {% else %}
+    {{ record.title }}
+    {% endif %}
+  </h3>
+  <p class="schp-card-summary">{{ record.summary }}</p>
+
+  <dl class="schp-card-facts">
+    <div>
+      <dt>Award</dt>
+      <dd class="schp-amount">{{ award_text(record.award) }}</dd>
+    </div>
+    <div>
+      <dt>Deadline</dt>
+      <dd class="schp-deadline">{{ deadline_text(record) }}</dd>
+    </div>
+    <div>
+      <dt>Eligibility</dt>
+      <dd>{{ eligibility_summary(record.eligibility) }}</dd>
+    </div>
+  </dl>
+
+  <div class="schp-card-actions">
+    <button class="schp-btn schp-btn--bookmark" type="button" data-bookmark="{{ record.cycle_id }}" aria-pressed="false" data-js-only aria-label="Bookmark {{ record.title }}">
+      <span aria-hidden="true">☆</span> <span data-bookmark-label>Bookmark</span>
+    </button>
+    <button class="schp-btn schp-btn--detail" type="button" data-detail="{{ record.cycle_id }}" data-js-only>
+      Details
+    </button>
+  </div>
+
+  <details class="schp-card-more">
+    <summary>Requirements, eligibility and sources</summary>
+    <div class="schp-card-more-body">
+      <p class="schp-card-meta">
+        {{ CATEGORY_LABELS.get(record.category, record.category) }} ·
+        {% for discipline in record.disciplines %}{{ DISCIPLINE_LABELS.get(discipline, discipline) }}{% if not loop.last %}, {% endif %}{% endfor %} ·
+        {{ VERIFICATION_LABELS.get(record.verification.status, "Unverified") }}
+      </p>
+      <dl class="schp-facts">
+        <div><dt>Applications open</dt><dd>{{ record.application.opens or "Not published" }}</dd></div>
+        <div><dt>Deadline</dt><dd>{{ deadline_text(record) }} ({{ CONFIDENCE_LABELS.get(record.application.deadline_confidence, "not confirmed") }})</dd></div>
+        <div><dt>Rolling</dt><dd>{{ "Yes" if record.application.rolling else "No" }}</dd></div>
+        <div><dt>Award basis</dt><dd>{{ BASIS_LABELS.get(record.award.basis, record.award.basis) }}</dd></div>
+        <div><dt>Payment timing</dt><dd>{{ TIMING_LABELS.get(record.award.disbursement_timing, record.award.disbursement_timing) }}</dd></div>
+        <div><dt>Age</dt><dd>{{ age_text(record.eligibility) }} · {{ AGE_REFERENCE_LABELS.get(record.eligibility.age_reference, "Reference date not stated") }}</dd></div>
+        <div><dt>Grades</dt><dd>{{ grade_text(record.eligibility) }}</dd></div>
+        <div><dt>Graduation years</dt><dd>{{ record.eligibility.graduation_years | join(", ") if record.eligibility.graduation_years else "Not restricted by graduation year" }}</dd></div>
+        <div><dt>Residency</dt><dd>{{ RESIDENCY_LABELS.get(record.eligibility.residency.requirement, "Not stated") }}{% if record.eligibility.residency.states %} · {{ record.eligibility.residency.states | join(", ") }}{% endif %}</dd></div>
+        <div><dt>Citizenship</dt><dd>{{ CITIZENSHIP_LABELS.get(record.eligibility.citizenship.requirement, "Not stated") }}</dd></div>
+        <div><dt>Requirements stated</dt><dd>{{ ELIGIBILITY_STATUS_LABELS.get(record.eligibility.status, record.eligibility.status) }}</dd></div>
+      </dl>
+      {% if record.eligibility.exceptions %}
+      <p class="schp-note"><strong>Published exceptions:</strong> {{ record.eligibility.exceptions | join("; ") }}</p>
+      {% endif %}
+      {% if record.eligibility.notes %}
+      <p class="schp-note">{{ record.eligibility.notes }}</p>
+      {% endif %}
+      <p class="schp-verify">{{ verification_text(record) }}</p>
+      {% set app_url = record.application_url | safe_url %}
+      {% if app_url %}
+      <p><a class="schp-link" href="{{ app_url }}" target="_blank" rel="noopener noreferrer">Application page ↗</a></p>
+      {% endif %}
+      {% if record.sources %}
+      <ul class="schp-sources">
+        {% for source in record.sources %}
+        {% set href = source | safe_url %}
+        <li>{% if href %}<a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ href }}</a>{% else %}Invalid source URL{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </details>
+</li>
+{% endmacro %}
+
+{% set records = scholarships.records %}
+{% set categories = records | map(attribute="category") | unique | list %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <span class="figure-label">STUDENT RESOURCES · SCHOLARSHIPS</span>
+    <h1>Scholarships</h1>
+    <p class="subtitle">
+      Monetary awards for high-school students, with the award terms, deadline,
+      eligibility requirements and verification source for each one.
+    </p>
+    {% include "partials/resources-nav.html" %}
+  </div>
+</header>
+
+<section class="section schp-section">
+  <div class="container">
+
+    <div class="ress-meta">
+      <span class="figure-label">DATASET</span>
+      <p class="ress-meta-line">
+        <span>Generated <time datetime="{{ scholarships.generated_at }}">{{ scholarships.generated_at[:10] }}</time></span>
+        <span>{{ records | length }} record{{ "" if records | length == 1 else "s" }}</span>
+        <span>Cycle focus {{ scholarships.cycle_focus }}</span>
+      </p>
+    </div>
+
+    <nav class="schp-tabs" aria-label="Scholarship sections">
+      <a class="schp-tab" href="#schp-panel-discover" data-tab="discover" id="schp-tab-discover">Discover</a>
+      <a class="schp-tab" href="#schp-panel-tracker" data-tab="tracker" id="schp-tab-tracker">My tracker</a>
+      <a class="schp-tab" href="#schp-panel-profile" data-tab="profile" id="schp-tab-profile">My profile</a>
+    </nav>
+
+    {# ── Discover ─────────────────────────────────────────────────────────── #}
+    <section class="schp-panel" id="schp-panel-discover" data-panel="discover" aria-labelledby="schp-tab-discover">
+
+      {% if records %}
+      <form class="schp-controls" id="schp-controls" onsubmit="return false">
+        <div class="schp-field schp-field--search">
+          <label for="schp-search">Search</label>
+          <input id="schp-search" type="search" autocomplete="off" placeholder="Name, sponsor, field…" />
+        </div>
+        <div class="schp-field">
+          <label for="schp-eligibility">Eligibility</label>
+          <select id="schp-eligibility">
+            <option value="all">All records</option>
+            <option value="open_now">Open for applications</option>
+            <option value="compatible">Compatible with my profile</option>
+            <option value="verify">Needs verification</option>
+            <option value="future">Future-cycle only</option>
+            <option value="mismatch">Known mismatch</option>
+          </select>
+        </div>
+        <div class="schp-field">
+          <label for="schp-deadline">Deadline</label>
+          <select id="schp-deadline">
+            <option value="all">Any deadline</option>
+            <option value="30">Closing within 30 days</option>
+            <option value="90">Closing within 90 days</option>
+            <option value="dated">Has a published deadline</option>
+            <option value="rolling">Rolling</option>
+            <option value="passed">Deadline passed</option>
+            <option value="none">No published deadline</option>
+          </select>
+        </div>
+        <details class="schp-more-filters" id="schp-more-filters">
+          <summary>More filters</summary>
+          <div class="schp-filter-grid">
+            <div class="schp-field">
+              <label for="schp-category">Category</label>
+              <select id="schp-category">
+                <option value="">All categories</option>
+                {% for key, label in CATEGORY_LABELS.items() %}
+                <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="schp-field">
+              <label for="schp-availability">Published availability</label>
+              <select id="schp-availability">
+                <option value="">Any availability</option>
+                {% for key, label in AVAILABILITY_LABELS.items() %}
+                <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="schp-field">
+              <label for="schp-award">Advertised maximum</label>
+              <select id="schp-award">
+                <option value="">Any amount</option>
+                <option value="1000">At least 1,000</option>
+                <option value="2500">At least 2,500</option>
+                <option value="5000">At least 5,000</option>
+                <option value="under2000">Under 2,000</option>
+              </select>
+            </div>
+            <div class="schp-field">
+              <label for="schp-currency">Currency</label>
+              <select id="schp-currency">
+                <option value="">Any currency</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="CAD">CAD</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+            <div class="schp-field">
+              <label for="schp-sort">Sort by</label>
+              <select id="schp-sort">
+                <option value="deadline">Soonest deadline</option>
+                <option value="award_max">Largest advertised award</option>
+                <option value="discovered">Recently discovered</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </div>
+            <div class="schp-field schp-check">
+              <input id="schp-my-state" type="checkbox" />
+              <label for="schp-my-state">Open to my state (needs a profile)</label>
+            </div>
+            <div class="schp-field schp-check">
+              <input id="schp-deferred" type="checkbox" />
+              <label for="schp-deferred">Deferred funding only</label>
+            </div>
+            <div class="schp-field schp-check">
+              <input id="schp-saved-only" type="checkbox" />
+              <label for="schp-saved-only">Bookmarked only</label>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <div class="schp-toolbar">
+        <p class="schp-count" id="schp-count" role="status" aria-live="polite">{{ records | length }} scholarship{{ "" if records | length == 1 else "s" }}</p>
+        <div class="schp-toolbar-actions">
+          <p class="schp-view-note" id="schp-view-note"></p>
+          <button class="schp-btn" type="button" id="schp-reset" data-js-only>Reset filters</button>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="schp-empty" id="schp-empty"{% if records %} hidden{% endif %}>
+        {% if records %}
+        <p id="schp-empty-text">No scholarships match those filters.</p>
+        <p class="schp-hint">Try clearing a filter. An unpublished amount or requirement never counts as a match.</p>
+        <button class="schp-btn" type="button" id="schp-empty-reset" data-js-only>Clear filters</button>
+        {% else %}
+        <p class="schp-empty-title">No scholarship records have been published yet.</p>
+        <p>
+          This page is built and ready, but I have not yet added scholarship research
+          that I could verify against an official source, so there is nothing to list.
+          I would rather show an honest empty page than an unverified or invented award.
+        </p>
+        <p class="schp-hint">
+          When records are added, each one will show its award terms, deadline,
+          eligibility requirements, verification date and the official page I checked.
+          In the meantime, the
+          <a href="/resources/">engineering opportunities hub</a>
+          is the active part of this resource.
+        </p>
+        {% endif %}
+      </div>
+
+      <ul class="schp-results" id="schp-results">
+        {% for category, group in records | groupby("category") %}
+        {% for record in group | sort(attribute="title") %}
+        {{ card(record, loop.index) }}
+        {% endfor %}
+        {% endfor %}
+      </ul>
+
+      <noscript>
+        <p class="schp-hint">
+          Search, filtering, eligibility comparison and the private tracker need
+          JavaScript. Every published record, its requirements and its sources are
+          listed above and remain readable without it.
+        </p>
+      </noscript>
+    </section>
+
+    {# ── Tracker ──────────────────────────────────────────────────────────── #}
+    <section class="schp-panel" id="schp-panel-tracker" data-panel="tracker" aria-labelledby="schp-tab-tracker">
+      <h2 class="schp-panel-title">My tracker</h2>
+      <p class="schp-hint">
+        Bookmarks, statuses, notes, next actions and awards you actually received are
+        stored in this browser only. They are never published, never sent anywhere and
+        never mixed with the engineering tracker. Advertised award amounts are not
+        expected funding.
+      </p>
+
+      <ul class="schp-metrics" aria-label="Tracker summary">
+        <li><b id="schp-metric-saved">0</b><span>saved scholarships</span></li>
+        <li><b id="schp-metric-upcoming">0</b><span>upcoming deadlines</span></li>
+        <li><b id="schp-metric-submitted">0</b><span>applications submitted</span></li>
+        <li><b id="schp-metric-awards">—</b><span>awards received, by currency</span></li>
+      </ul>
+
+      <div id="schp-tracker-list"></div>
+      <div class="schp-empty" id="schp-tracker-empty">
+        <p>Nothing tracked yet.</p>
+        <p class="schp-hint">
+          Bookmark a scholarship or open its details to set a status. It will appear
+          here with room for notes, a next action and a reminder date.
+        </p>
+      </div>
+
+      <div class="schp-actions">
+        <button class="schp-btn" type="button" id="schp-clear-tracker" data-js-only>Delete my scholarship data</button>
+      </div>
+      <p class="schp-message" id="schp-tracker-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    {# ── Profile ──────────────────────────────────────────────────────────── #}
+    <section class="schp-panel" id="schp-panel-profile" data-panel="profile" aria-labelledby="schp-tab-profile">
+      <h2 class="schp-panel-title">My profile</h2>
+      <p class="schp-hint">
+        Optional. Used only to compare published requirements with your situation on
+        this page — it is never sent anywhere, never written into a dataset and never
+        put in a URL. Leave anything blank rather than sharing more than you want.
+        There is no date-of-birth field: a current age is enough, and even that is
+        optional.
+      </p>
+
+      <form class="schp-profile-form" id="schp-profile-form" novalidate>
+        <div class="schp-filter-grid">
+          <div class="schp-field">
+            <label for="schp-p-age">Age (years)</label>
+            <input id="schp-p-age" name="age" type="number" inputmode="numeric" min="10" max="30" step="1" />
+          </div>
+          <div class="schp-field">
+            <label for="schp-p-grade">Current grade</label>
+            <select id="schp-p-grade" name="grade">
+              <option value="">Not set</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+            </select>
+          </div>
+          <div class="schp-field">
+            <label for="schp-p-gradyear">Expected graduation year</label>
+            <input id="schp-p-gradyear" name="graduationYear" type="number" inputmode="numeric" min="2000" max="2100" step="1" />
+          </div>
+          <div class="schp-field">
+            <label for="schp-p-state">State of residence</label>
+            <select id="schp-p-state" name="state">
+              <option value="">Not set</option>
+            </select>
+          </div>
+          <div class="schp-field">
+            <label for="schp-p-gpa">GPA (optional)</label>
+            <input id="schp-p-gpa" name="gpa" type="number" inputmode="decimal" min="0" max="100" step="0.01" />
+          </div>
+          <div class="schp-field">
+            <label for="schp-p-gpascale">GPA scale</label>
+            <select id="schp-p-gpascale" name="gpaScale">
+              <option value="">Not set</option>
+              <option value="4">4.0</option>
+              <option value="4.33">4.33</option>
+              <option value="5">5.0</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+        <div class="schp-actions">
+          <button class="schp-btn schp-btn--primary" type="button" id="schp-profile-save">Save profile</button>
+          <button class="schp-btn" type="button" id="schp-profile-clear">Clear profile</button>
+        </div>
+      </form>
+      <p class="schp-message" id="schp-profile-msg" role="status" aria-live="polite"></p>
+      <p class="schp-hint" id="schp-profile-summary"></p>
+    </section>
+
+    <footer class="schp-footnote">
+      <p class="schp-hint">
+        This page is unlisted and excluded from search indexing, but it is not private:
+        anyone with the address can read it. Eligibility comparisons are advisory —
+        always confirm requirements, deadlines and award terms with the programme.
+      </p>
+    </footer>
+  </div>
+</section>
+
+<dialog class="schp-dialog" id="schp-detail" aria-labelledby="schp-detail-title">
+  <div class="schp-dialog-head">
+    <div>
+      <p class="schp-eyebrow" id="schp-detail-org"></p>
+      <h2 class="schp-dialog-title" id="schp-detail-title"></h2>
+    </div>
+    <button class="schp-btn schp-btn--icon" type="button" id="schp-detail-close">Close</button>
+  </div>
+  <div class="schp-dialog-body" id="schp-detail-body"></div>
+</dialog>
+
+<script type="application/json" id="schp-dataset">{{ scholarships_json | safe }}</script>
+{% endblock %}
