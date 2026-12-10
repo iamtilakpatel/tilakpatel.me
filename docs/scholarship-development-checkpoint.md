@@ -1267,3 +1267,88 @@ revision was attempted (the environment policy that would refuse it was inspecte
 exercised); the engineering no-op replay exercises the automatic path but not a
 material change; `pages.yml` still pins actions that target Node.js 20, which Actions
 reports as a deprecation warning.
+
+---
+
+## 26. First genuine scholarship publication (executed on production)
+
+The first real scholarship submission failed inside the trusted publisher because a
+canonical-integrity invariant demanded discovery evidence the schema allows to be
+unknown. The correction was approved, deployed, and the existing submission was then
+reconciled through the unchanged publisher. Scholarship publishing is now live.
+
+### Maintenance correction
+
+| Item | Value |
+| --- | --- |
+| Commit | `ae1282c0271977b1ffdd70d7ca2eca91d8215fcf` — "test: align scholarship provenance and populated dataset regression checks with schema" |
+| Changed files | `tools/test_scholarships.py`, `tools/test_publish_datasets.py` — 2 paths, +105 / −8. Nothing else. |
+| Root cause | `assert_snapshot_integrity()` required a truthy `verification.first_discovered` for `verified`/`reported` records, but the schema types it date-or-null and the contract forbids inventing one, so three genuinely verified records carrying `null` failed during pre-publish tests (run [48596288716](https://github.com/iamtilakpatel/tilakpatel.me/actions/runs/48596288716)). |
+| Correction | `first_discovered` may be null; a populated value must be a real calendar date; `imported_at` stays required and must be a date; `verified` still requires `last_verified` and at least one source. |
+| Adjacent defects found by the required gate | `cycle_focus` was asserted against a year pattern although the schema asks only for a non-empty string, and `test_routine_reverification_moves_no_material_provenance` read `records[0]`, which only held while the dataset was empty. Both now encode the contract, not the dataset's size. |
+| Regression tests added | `test_integrity_invariants_accept_an_unknown_first_discovered`, `test_integrity_invariants_keep_required_verification_evidence` (101 scholarship tests, up from 99). |
+| Gate before push | 18/18 with the real payload merged (3 records) and the scholarship suite green against the empty canonical snapshot. |
+| Push | fast-forward `50afbdc..ae1282c`; no force, no bypass |
+| Deployment | Pages run [48603640739](https://github.com/iamtilakpatel/tilakpatel.me/actions/runs/48603640739) — `build` and `deploy` both `success` |
+
+### Reconciliation of the pending submission
+
+Created no new submission and changed no research field. The existing inbox commit
+`5b30ef46075b1fa4137dbf5f192fde4d7bb6d4b7` (`research-updates/scholarships-incoming.json`,
+blob `a2631245…`) was reconciled by a fresh `workflow_dispatch` of the trusted
+publisher on `main`, not by re-running the failed execution.
+
+| Item | Value |
+| --- | --- |
+| Run | [48604108070](https://github.com/iamtilakpatel/tilakpatel.me/actions/runs/48604108070) — `workflow_dispatch`, `datasets=all`, `dry_run=false`, `update_commit` blank |
+| Jobs | Validate/merge/commit `55s`, deploy build `28s`, deploy `12s`, verify `7s`, report `7s` — all `success` |
+| Prepare | `outcome ready`; opportunities `no_change` (identical to canonical), scholarships `3 added, 0 material, 0 reverified, 0 preserved` |
+| Pre-publish tests | every suite green: 54, 45, 101, 6, 10, 19, 11, 54 Python tests and 3 Node suites |
+| Privacy gate | passed before the commit (dual dataset) |
+| Canonical commit | `768b38f550fd906660fcffc6196f57f5c283f347` — "chore(data): publish scholarships update 2026-12-10T16:42:08Z", changed paths: `content/scholarships.json` only (+471 / −4) |
+| Deployed ref | `768b38f550fd906660fcffc6196f57f5c283f347` — the in-queue guard logged "deploying 768b38f550fd: it is the current production revision" |
+| Endpoint verification | `verified` on the first attempt: both live datasets match their canonical snapshots |
+| Final outcome | `published` (3 applied, 0 rejected, 40 records) |
+
+### State after the publication
+
+- `content/scholarships.json` (blob `cedbae2b…`) holds **3 records**, `generated_at`
+  `2026-12-10T16:42:08Z`: `carson-scholars-2027`, `davidson-fellows-2027`,
+  `mit-think-2027`. All three are `verified` with `last_verified` `2026-12-10`,
+  `imported_at` `2026-12-10`, 1–5 sources, and `first_discovered: null` — the history
+  is unknown and was not invented.
+- `content/opportunities.json` is **byte-identical** to the published engineering
+  snapshot (`d1bf80df…`, 37 records, `generated_at` `2026-12-10T15:13:34Z`); the live
+  endpoint serves exactly those bytes (`sha256 53e44600…`).
+- Inbox revisions are unchanged: `automation/scholarships-inbox` `5b30ef4`,
+  `automation/opportunities-inbox` `544ee91`. Neither submission was resubmitted,
+  edited or re-run.
+- Scholarship inbox history is intact; nothing was checked out, imported or executed
+  from it.
+
+### Live acceptance
+
+Hub pages and endpoints return `200`; `/resources/scholarships.json` serves the three
+records and is semantically identical to the canonical file (the build re-serialises
+sorted keys). The dashboard renders 3 scholarship cards with count "3 scholarships"
+instead of the empty state; the `open_verified` availability filter narrows to 2 and
+resets correctly; detail views show award terms, eligibility, deadline with time zone,
+verification date, "First discovered: Not recorded" and the official links. The unified
+tracker lists a saved scholarship with its published deadline and status (exercised
+with a synthetic, browser-local entry in an isolated profile, then cleared). Both the
+dashboard and detail view were captured at 1440 px and 390 px with zero horizontal
+overflow and no console errors. `<meta name="robots" content="noindex, nofollow">` is
+present and no global navigation entry was introduced.
+
+### Rollback
+
+`git revert 768b38f` restores the empty scholarship snapshot without touching
+`content/opportunities.json` or any tooling. `git revert ae1282c` restores the previous
+test invariants; the two reverts are independent.
+
+### Remaining follow-ups
+
+- Node-20 action pins still emit deprecation warnings on every run.
+- Per-dataset outcome surfacing in the run summary is still a single overall outcome.
+- The CDP browser suites were not part of this acceptance pass; rendering was checked
+  against the live site at two widths only.
