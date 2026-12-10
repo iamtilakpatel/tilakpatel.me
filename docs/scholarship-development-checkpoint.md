@@ -1352,3 +1352,96 @@ test invariants; the two reverts are independent.
 - Per-dataset outcome surfacing in the run summary is still a single overall outcome.
 - The CDP browser suites were not part of this acceptance pass; rendering was checked
   against the live site at two widths only.
+
+## 27. Overview duplicate-presentation correction (accepted and deployed)
+
+Accepted brief: each opportunity appears at most once in the Overview and in the
+Watchlist; the other classifications stay visible; both renderers agree in order.
+
+### Baseline and consolidation
+
+- Production `main` at the start of the release: `97158eec8caf4e0926e5a567cc320cfa9170391c`
+  (the expected previous baseline). Nothing had been published since; no publishing or
+  Pages run was active or pending when the push was made.
+- Inbox tips were unchanged: `automation/opportunities-inbox` `544ee91`,
+  `automation/scholarships-inbox` `5b30ef4`. Nothing was checked out, imported or run
+  from either.
+- The earlier development working tree (`website-redesign` branch, 47 uncommitted
+  draft files) was left untouched; all work happened in an isolated worktree detached
+  at `97158ee`.
+
+### Change (commit `5719b4e`)
+
+`templates/resources.html`, `assets/js/resources.js`, `assets/css/resources.css`,
+`build.py`, `tools/test_resources_render.py` — presentation and regression tests only;
+no dataset, schema, inbox, workflow or repository setting was modified.
+
+- **Claim by `cycle_id`.** The Overview sections claim a record in priority order
+  (upcoming deadlines → high-relevance picks → material updates → recently added); the
+  Watchlist claims expected openings, then closed records, then direct outreach. A
+  claimer renders one card; every other classification the record matches becomes a
+  compact `.ress-flag` label on that card. Nothing is dropped or re-identified.
+- **30-day provenance windows**, measured back from `dataset.generated_at` (the
+  revision's own date), not the visitor's clock, in both the Jinja template
+  (`offset_date(-30)`) and the script (`RECENT_WINDOW_DAYS = 30`). The in-page hint now
+  says the windows move with the revision. `build.make_resources_env()` shares the
+  filter between the build and the render tests.
+- **Deterministic order** on both sides: deadlines ascending with a title tie-break,
+  provenance columns newest first with the same tie-break, Watchlist lists title
+  ordered. The script compares lowercased codepoints, matching Python.
+
+### Verification (actually executed on the released tree)
+
+- Release gate: preflight; `validate_opportunities.py`; `validate_scholarships.py`;
+  `build.py`; `test_opportunities` 54; `test_scholarships` 101;
+  `test_scholarships_merge` 45; `test_scholarships_render` 19; `test_tracker_render` 11;
+  `test_build_recovery` 6; `test_resources_render` 19; `test_publish_workflow` 54;
+  `test_publish_datasets` 63; `node --test` 20 / 33 / 47 all passing; dual-dataset
+  privacy check `40 generated file(s), 2 dataset(s), 0 leaks`; `git diff --check` clean.
+  `test_resources_render.py` gained ordered-sequence assertions and Watchlist coverage,
+  including a direct-outreach record that is also an expected or closed opening.
+- Browser (headless Chrome, live production as "before", local build as "after"):
+  production `before` repeats `fermilab-saturday-morning-quantum-2027`,
+  `gmu-assip-2027` and `uchicago-dsi-summer-lab-2027` (16 cards for 13 records);
+  the corrected build renders 13 cards / 13 unique ids with 12 labels, and the script
+  and server-rendered Overview columns and Watchlist sections are *element-for-element
+  identical in order*. Cached overlapping dataset: 3 refreshes, 17 cards / 23 labels,
+  no duplicates, no console errors. Incremental import accepted ("2 new records"),
+  Explore 37 → 39, still unique. Aged revision: both provenance columns empty with
+  visible empty states and zero labels. Window boundary: +29 days still recent,
+  +53 days outside the 30-day window in both renderers.
+- Responsive: `/resources/`, `/resources/scholarships/`, `/resources/tracker/` at
+  320 / 390 / 600 / 768 / 980 / 1440 px in light and dark — 36/36 OK, zero horizontal
+  overflow, single-line 23 px labels.
+- Sibling dashboards: scholarship dashboard renders 3 unique records; unified tracker
+  renders one card per saved item; no same-class defect found.
+
+### Production acceptance
+
+Pages run 48622843246 (`success`, build + deploy) published `5719b4e`. Live checks:
+`/resources/`, `/resources/opportunities.json`, `/resources/scholarships/`,
+`/resources/scholarships.json`, `/resources/tracker/` all `200`; live opportunity and
+scholarship JSON match the canonical records and revision timestamp
+(`2026-12-10T15:13:34Z`, 37 records; 3 scholarships); Overview and Watchlist have zero
+duplicate `cycle_id`s; Explore still lists all 37; 12 classification labels remain;
+metrics unchanged (28 / 10 / 17 / 7); `noindex, nofollow` present; no horizontal
+overflow at 1440 px and 390 px; no console errors.
+
+### Screenshots
+
+Local, git-excluded: `design-reference/review-screenshots/overview-dedup/` (production
+before, corrected after, mobile, dark, aged-empty, live post-deploy).
+
+### Rollback
+
+`git revert 5719b4e` restores the previous selection logic; it touches only the five
+presentation/test files, so the canonical datasets and publishing pipeline are
+unaffected either way.
+
+### Remaining follow-ups
+
+- Node-20 action pins still emit deprecation warnings on every Pages run.
+- The metric label reads "1 OPPORTUNITIES AND PROGRAMMES" for a single record (no
+  singularisation); pre-existing, left as is.
+- Browser verification used headless Chrome at 1440 px and 390 px for interactions and
+  a 320–1440 px sweep for layout; no real-device or Safari/Firefox pass was run.
