@@ -1,8 +1,7 @@
 {
-  "schema_version": "2.0",
-  "kind": "incremental",
-  "generated_at": "2026-12-10T15:13:34Z",
   "cycle_focus": "2026-2027",
+  "generated_at": "2026-12-10T16:29:37Z",
+  "kind": "incremental",
   "records": [
     {
       "academic_prerequisites": {
@@ -11,7 +10,7 @@
         "required": []
       },
       "application_url": null,
-      "availability": "open_verified",
+      "availability": "open_reported",
       "category": "educational_program",
       "cost": {
         "additional_costs": null,
@@ -19,7 +18,7 @@
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Official program page confirms free participation.",
+        "notes": "Reported free.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": 0
@@ -28,11 +27,11 @@
       "cycle_id": "fermilab-saturday-morning-quantum-2027",
       "dates": {
         "deadline": "2027-01-08",
-        "deadline_confidence": "confirmed",
-        "notes": "Saturday sessions 1–4 p.m. Central; no sessions March 20 or 27. Published schedule is preliminary.",
-        "opens": "2026-12-04",
-        "program_end": "2027-04-24",
-        "program_start": "2027-02-06",
+        "deadline_confidence": "reported",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
         "rolling": false
       },
       "deliverables": [],
@@ -54,7 +53,7 @@
         "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "Open to high school students in grades 9–12; no science prerequisite.",
+        "notes": "Grades 9-12 (reported).",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -70,7 +69,7 @@
       "location": {
         "city": "Chicago",
         "country": "US",
-        "notes": "Olive-Harvey College South Campus, 3055 East 92nd Street, Chicago.",
+        "notes": null,
         "region": "Illinois",
         "remote": false
       },
@@ -86,18 +85,13 @@
         "available": null,
         "notes": null
       },
-      "responsibilities": [
-        "Attend at least eight of the ten sessions to complete the program."
-      ],
+      "responsibilities": [],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [
-        "https://education.fnal.gov/program/saturday-morning-quantum-in-chicago/",
-        "https://education.fnal.gov/smq-spring-schedule/"
-      ],
-      "summary": "Ten-session quantum physics and engineering lecture series led by specialists, with possible laboratory tours.",
+      "sources": [],
+      "summary": "A free quantum-research series in Chicago for grades 9-12, reported with a January 8, 2027 deadline.",
       "tags": [
         "workshop",
         "quantum",
@@ -107,128 +101,12 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Official spring 2027 application window, schedule, free participation and eligibility confirmed.",
-        "status": "verified"
-      }
-    },
-    {
-      "academic_prerequisites": {
-        "notes": "Prior research not required.",
-        "recommended": [
-          "Programming familiarity",
-          "Relevant computer science, statistics or mathematics coursework"
-        ],
-        "required": []
-      },
-      "application_url": "https://datascience.uchicago.edu/education/internships/application/",
-      "availability": "open_verified",
-      "category": "university_research",
-      "cost": {
-        "additional_costs": null,
-        "application_fee": null,
-        "cost_type": "stipend",
-        "currency": "USD",
-        "financial_aid": null,
-        "notes": "Published 2027 stipend: $5,600.",
-        "stipend": 5600,
-        "tuition_max": null,
-        "tuition_min": null
-      },
-      "cycle": "2027",
-      "cycle_id": "uchicago-dsi-summer-lab-2027",
-      "dates": {
-        "deadline": "2027-01-11",
-        "deadline_confidence": "confirmed",
-        "notes": "Deadline 11:59 pm Central on January 11; information session December 9, 2026 at 4 pm Central. FAQ contains a conflicting recommendation-letter date; use application page deadline.",
-        "opens": null,
-        "program_end": "2027-08-06",
-        "program_start": "2027-06-14",
-        "rolling": false
-      },
-      "deliverables": [
-        "Research project and final poster"
-      ],
-      "disciplines": [
-        "lab_research"
-      ],
-      "duration": {
-        "notes": "Full-time, 9 am to 5 pm.",
-        "weeks_max": 8,
-        "weeks_min": 8
-      },
-      "eligibility": {
-        "age_reference": "unknown",
-        "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
-        },
-        "grade_max": 12,
-        "grade_min": 9,
-        "max_age": null,
-        "min_age": null,
-        "notes": "High school applicants must attend school and live year-round in the Chicago area and be able to commute. No explicit minimum age published; confirm eligibility at age 15.",
-        "residency": {
-          "notes": "Chicago area year-round residence and school attendance.",
-          "requirement": "local",
-          "states": []
-        },
-        "status": "conditional",
-        "work_authorization": {
-          "notes": "US work authorization and documentation required for stipend.",
-          "required": true
-        }
-      },
-      "format": "in_person",
-      "location": {
-        "city": "Chicago",
-        "country": "US",
-        "notes": null,
-        "region": "Illinois",
-        "remote": false
-      },
-      "official_url": "https://datascience.uchicago.edu/education/summerlab/",
-      "organization": "University of Chicago Data Science Institute",
-      "program_id": "uchicago-dsi-summer-lab",
-      "record_type": "faculty_lab_research",
-      "relevance": {
-        "level": "high",
-        "rationale": "Paid computational research with a published deadline and a defined programme."
-      },
-      "residential": {
-        "available": false,
-        "notes": "Housing not provided for high school students."
-      },
-      "responsibilities": [
-        "Carry out a supervised computational research project."
-      ],
-      "selectivity": {
-        "evidence": null,
-        "level": "unknown"
-      },
-      "sources": [
-        "https://datascience.uchicago.edu/education/summerlab/",
-        "https://datascience.uchicago.edu/education/summerlab/faq/",
-        "https://datascience.uchicago.edu/education/summerlab/program-details/",
-        "https://datascience.uchicago.edu/education/internships/application/"
-      ],
-      "summary": "Eight-week paid, in-person interdisciplinary computational research with a research mentor.",
-      "tags": [
-        "research",
-        "data-science",
-        "stipend",
-        "chicago"
-      ],
-      "title": "UChicago DSI Summer Lab",
-      "verification": {
-        "first_discovered": null,
-        "imported_at": "2026-12-08",
-        "last_updated": "2026-12-09",
-        "last_verified": "2026-12-10",
-        "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
-        "status": "verified"
+        "last_updated": "2026-12-08",
+        "last_verified": null,
+        "material_change": null,
+        "status": "unverified"
       }
     }
-  ]
+  ],
+  "schema_version": "2.0"
 }
