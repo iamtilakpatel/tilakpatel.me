@@ -1445,3 +1445,110 @@ unaffected either way.
   singularisation); pre-existing, left as is.
 - Browser verification used headless Chrome at 1440 px and 390 px for interactions and
   a 320–1440 px sweep for layout; no real-device or Safari/Firefox pass was run.
+
+## 28. Development working-tree reconciliation (executed)
+
+After Release A, Release B, the first genuine scholarship publication and the Overview
+duplicate-presentation correction were all in production, the original development
+working tree still carried its uncommitted draft. This section records that the draft
+was audited **file by file** and closed out. No production behaviour, dataset, schema,
+workflow or publishing rule was changed by the audit.
+
+### Baseline (re-read, not assumed)
+
+| Item | Value |
+| --- | --- |
+| Production `origin/main` | `b91ec41` — "docs: record the duplicate-presentation correction and its production acceptance" |
+| Stale development branch | `feature/scholarship-resources` at `3957f5a`, 12 commits behind, 0 ahead |
+| Worktrees | one (the development tree); no stashes |
+| Pending entries | **51** unique (48 `git status` lines with the `prototype/` directory collapsed) |
+| Live endpoints | `/resources/opportunities.json` and `/resources/scholarships.json` byte-identical to the canonical snapshots at `b91ec41` |
+
+The local `main` ref was 12 commits behind `origin/main` and held **0** unique commits,
+so it was fast-forwarded to `b91ec41`.
+
+### Method
+
+`git status` was treated as a hint only. Every pending path was compared with
+`origin/main` by Git blob hash (`git hash-object` against `git ls-tree origin/main`),
+and each path that differed was read as a diff to establish which side was newer.
+
+| Classification | Count | Action |
+| --- | --- | --- |
+| Already published and identical | 39 | nothing to commit |
+| Published, locally outdated (superseded) | 5 | production kept; draft retired |
+| Not in production | 7 | 1 already-applied deletion, 1 local npm artifact, 5 prototype files |
+
+### The five superseded paths
+
+Each was strictly **older** than production; no unpublished improvement existed in the
+draft.
+
+| Path | Production has, the draft lacks |
+| --- | --- |
+| `templates/resources.html` | Overview claim-by-`cycle_id` selection, `.ress-flag` labels, 30-day provenance windows and their empty states (§27) |
+| `build.py` | `make_resources_env()` and the `offset_date` filter the corrected template needs |
+| `assets/css/resources.css` | `.ress-row-flags` / `.ress-flag` styles for those labels |
+| `content/scholarships.json` | the published snapshot (3 records, `2026-12-10T16:42:08Z`) instead of `records: []` |
+| `docs/scholarship-development-checkpoint.md` | §24–§27 (Release B activation, remote acceptance, first publication, duplicate-presentation correction) |
+
+Restoring any of them would have regressed production and overwritten canonical research
+data, so none was committed.
+
+### The seven paths absent from production
+
+| Path | Reason it stays out |
+| --- | --- |
+| `.github/workflows/update-opportunities.yml` (deleted in the draft) | Release B already removed it in production; the deletion needed no new commit. |
+| `package-lock.json` | empty 92-byte npm artifact (`packages: {}`); the repository has no `package.json` or npm dependencies. |
+| `prototype/scholarships.{html,css,js,data.js}` | approved P2 experiment, deliberately excluded from both releases (§19–§20) and still not wired into `build.py`. |
+| `tools/test_scholarships_prototype.js` | cannot run without `prototype/`; excluded with it. |
+
+### Recoverability
+
+| Item | Value |
+| --- | --- |
+| Backup | `../tilakpatel.me-reconciliation-2026-12-10/` (outside the repository, never committed) |
+| `pending-files.tar.gz` | 50 existing pending files, 334 124 bytes |
+| `MANIFEST.sha256` | one SHA-256 per archived file |
+| `working-tree-vs-3957f5a.patch` | 89 220-byte binary patch of the tracked draft |
+| `STATE.md` | branches, worktrees, stashes, remote refs and `git status` at audit time |
+| Restore proof | archive extracted to a scratch directory and verified against `MANIFEST.sha256` (all 50 match); patch checked with `git apply --check` against a clean `3957f5a` export (applies cleanly) |
+
+No `reset`, `clean`, `stash`, branch deletion or force-push was used. The development
+branch and its working tree are untouched on disk, so the prototype work still exists
+in two independent places.
+
+### Clean baseline
+
+The development tree was left exactly as it was and a **successor worktree** was created
+from production instead of mutating it:
+
+```bash
+git worktree add ../tilakpatel.me-production main   # b91ec41, clean
+```
+
+That worktree is the baseline for future work. New development should branch from it,
+not from `feature/scholarship-resources`, whose content is superseded except for
+`prototype/`.
+
+### Verification (executed in the clean worktree at `b91ec41`)
+
+| Check | Result |
+| --- | --- |
+| `tools/preflight.py --require-node --require-pyyaml` | 0 |
+| `validate_opportunities.py`, `validate_scholarships.py` | 0, 0 |
+| `build.py` | 0 |
+| `test_opportunities`, `test_scholarships`, `test_scholarships_merge`, `test_scholarships_render`, `test_tracker_render`, `test_build_recovery`, `test_resources_render`, `test_publish_workflow`, `test_publish_datasets` | all 0 |
+| `node --test` rule suites (resources-data, scholarship rules, tracker) | all 0 |
+| `check_privacy.py --dist dist --dataset content/opportunities.json --update content/scholarships.json` | 0 — 0 leaks |
+| Canonical datasets | `53e44600…bf7c466` (37 records), `1bb40e98…682ea2b` (3 records) |
+| Live endpoints | both `200`, byte-identical to the canonical files |
+| Routes | `/`, `/about.html`, `/blog.html`, `/projects/`, `/projects/aero-lite/`, `/projects/ashtavakra/`, `/resources/`, `/resources/scholarships/`, `/resources/tracker/` all `200` |
+
+### Outcome
+
+Zero genuinely unpublished improvements were found, so this reconciliation published no
+code, test, workflow or dataset change. The only commit it adds is this record.
+`feature/scholarship-resources` remains a historical branch holding the prototype;
+neither it nor any worktree was deleted.
