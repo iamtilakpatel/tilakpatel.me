@@ -1,7 +1,474 @@
 {
-  "schema_version": "1.0",
-  "kind": "snapshot",
-  "generated_at": "2026-12-09T16:56:26Z",
   "cycle_focus": "2026-2027",
-  "records": []
+  "generated_at": "2026-12-10T16:42:08Z",
+  "kind": "snapshot",
+  "records": [
+    {
+      "application": {
+        "availability": "conditional",
+        "deadline": "2027-01-13",
+        "deadline_confidence": "confirmed",
+        "deadline_time": "23:59",
+        "deadline_timezone": "America/New_York",
+        "essays": [],
+        "interviews": {
+          "notes": null,
+          "required": null
+        },
+        "notes": null,
+        "opens": null,
+        "portfolio": {
+          "notes": null,
+          "required": null
+        },
+        "process": "Ask an educator to nominate the student; approved nominees receive access to the application.",
+        "recommendations": {
+          "count": null,
+          "notes": "Teacher or counselor recommendations per published application instructions."
+        },
+        "requirements": {
+          "mandatory": [
+            "Educator nomination",
+            "Essay",
+            "Current report card",
+            "Recommendation letter(s)"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [
+          {
+            "deadline": "2026-12-16",
+            "deadline_time": "23:59",
+            "deadline_timezone": "America/New_York",
+            "name": "School nomination",
+            "notes": "Educator submits nomination.",
+            "opens": null
+          },
+          {
+            "deadline": "2027-01-13",
+            "deadline_time": "23:59",
+            "deadline_timezone": "America/New_York",
+            "name": "Student application",
+            "notes": "Requires approved nomination.",
+            "opens": null
+          }
+        ],
+        "selection_criteria": [
+          "Academic achievement",
+          "Service to others"
+        ],
+        "transcript": {
+          "notes": "Current report card required.",
+          "required": true
+        }
+      },
+      "application_url": null,
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Funds invested until high school graduation; payout can be requested to the chosen college or university. Subsequent recognition is nonmonetary.",
+        "disbursement_timing": "deferred",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 1000,
+        "min_per_recipient": 1000,
+        "permitted_uses": [
+          "College education"
+        ],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "deferred_funding",
+      "costs": {
+        "application_fee": null,
+        "currency": null,
+        "notes": "Application fee not established in reviewed pages.",
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "carson-scholars-2027",
+      "disciplines": [
+        "any_field"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "unknown",
+        "age_rule": null,
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": 3.75,
+          "notes": "Current school year.",
+          "scale": 4
+        },
+        "graduation_years": [],
+        "max_age": null,
+        "max_grade": 11,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": null,
+        "min_grade": 6,
+        "nomination": {
+          "notes": "Educator nomination required; students cannot directly request an application.",
+          "required": true
+        },
+        "notes": "Published grade range is 4–11; schema supports grades 6 and above, so structured range covers only its supported grades.",
+        "other": [
+          "Active community service",
+          "Not a prior Carson Scholarship recipient"
+        ],
+        "residency": {
+          "countries": [
+            "US"
+          ],
+          "notes": "Accredited school in the United States.",
+          "requirement": "national",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://carsonscholars.org/programs/scholarship-program/",
+      "organization": "Carson Scholars Fund",
+      "relevance": {
+        "level": "high",
+        "rationale": "College funding can be earned before senior year, subject to school nomination and published merit criteria."
+      },
+      "scholarship_id": "carson-scholars",
+      "sources": [
+        "https://carsonscholars.org/programs/scholarship-program/",
+        "https://carsonscholars.org/for-parents/",
+        "https://carsonscholars.org/for-students/",
+        "https://carsonscholars.org/for-educators/"
+      ],
+      "summary": "College scholarship recognizing academic achievement and community service; awarded funds are held until graduation.",
+      "tags": [
+        "college",
+        "service",
+        "nomination"
+      ],
+      "title": "Carson Scholars Fund Scholarship",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-10",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
+        "deadline": "2027-02-17",
+        "deadline_confidence": "confirmed",
+        "deadline_time": "23:59",
+        "deadline_timezone": "America/Los_Angeles",
+        "essays": [],
+        "interviews": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Award tiers are $25,000, $50,000 and $100,000. AI drafting of application attachment responses or category requirements is prohibited.",
+        "opens": "2026-11-02",
+        "portfolio": {
+          "notes": "Category-specific requirements apply.",
+          "required": true
+        },
+        "process": "Submit an initial project description for review, then complete category-specific materials and nominator forms.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Completed original work",
+            "Category-specific supporting materials",
+            "Nominator forms"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [],
+        "selection_criteria": [
+          "Significance of original work",
+          "Expert evaluation in the selected category"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": null,
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Institute determines payment conditions; funds available for ten years from award.",
+        "disbursement_timing": "deferred",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 100000,
+        "min_per_recipient": 25000,
+        "permitted_uses": [
+          "Qualified tuition and related educational expenses"
+        ],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "academic_merit",
+      "costs": {
+        "application_fee": null,
+        "currency": null,
+        "notes": "Application fee not established in reviewed pages.",
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "davidson-fellows-2027",
+      "disciplines": [
+        "general_stem",
+        "any_field"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "application_deadline",
+        "age_rule": "No minimum age; age 18 or younger at application deadline.",
+        "citizenship": {
+          "notes": "US citizenship or US permanent residence required; published overseas military-duty exception.",
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [
+          "Published overseas active US military duty exception."
+        ],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": 18,
+        "max_grade": null,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": null,
+        "min_grade": null,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": null,
+        "other": [
+          "Completed significant original work in an approved category.",
+          "Individual or two-person team.",
+          "Attend recognition events with a parent or guardian."
+        ],
+        "residency": {
+          "countries": [
+            "US"
+          ],
+          "notes": "US residence, with published exception for overseas active US military duty.",
+          "requirement": "national",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/",
+      "organization": "Davidson Institute",
+      "relevance": {
+        "level": "high",
+        "rationale": "Recognizes substantial original work, including engineering and STEM research."
+      },
+      "scholarship_id": "davidson-fellows",
+      "sources": [
+        "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/",
+        "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/",
+        "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/how-to-apply/",
+        "https://www.davidsongifted.org/news/the-2027-davidson-fellows-scholarship-application-is-now-open/",
+        "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/rules-and-regulations/"
+      ],
+      "summary": "Scholarship recognizing substantial original work in approved academic categories, including engineering and science.",
+      "tags": [
+        "merit",
+        "research",
+        "tuition"
+      ],
+      "title": "Davidson Fellows Scholarship",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-10",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
+        "deadline": "2027-01-01",
+        "deadline_confidence": "confirmed",
+        "deadline_time": null,
+        "deadline_timezone": null,
+        "essays": [],
+        "interviews": {
+          "notes": "Semifinalists only.",
+          "required": true
+        },
+        "notes": null,
+        "opens": "2026-11-01",
+        "portfolio": {
+          "notes": "Research proposal, not a completed research project.",
+          "required": true
+        },
+        "process": "Read program guidelines and submit a project proposal using the application form linked on the official website. Semifinalists are interviewed.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Original research proposal",
+            "Project goals and implementation procedure",
+            "Budget"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [],
+        "selection_criteria": [
+          "Originality of proposed idea",
+          "Clearly specified objectives",
+          "Practical implementation plan"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": null,
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Funding for implementation of the selected project; not a college tuition award.",
+        "disbursement_timing": "unknown",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 1000,
+        "min_per_recipient": null,
+        "permitted_uses": [
+          "Research project expenses"
+        ],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "educational_grant",
+      "costs": {
+        "application_fee": null,
+        "currency": null,
+        "notes": "Application fee not established in reviewed pages.",
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "mit-think-2027",
+      "disciplines": [
+        "general_stem"
+      ],
+      "eligibility": {
+        "academic_interests": [
+          "Science, technology and engineering"
+        ],
+        "age_reference": "unknown",
+        "age_rule": null,
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": null,
+        "max_grade": 12,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": null,
+        "min_grade": 9,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": null,
+        "other": [
+          "Project must be feasible in one semester with a budget of $1,000 or less."
+        ],
+        "residency": {
+          "countries": [
+            "US"
+          ],
+          "notes": "Permanent address in the United States required.",
+          "requirement": "national",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://think.mit.edu/",
+      "organization": "MIT THINK Scholars Program",
+      "relevance": {
+        "level": "high",
+        "rationale": "Funds proposed STEM research and provides technical mentorship."
+      },
+      "scholarship_id": "mit-think",
+      "sources": [
+        "https://think.mit.edu/"
+      ],
+      "summary": "Project funding and mentorship for high school students proposing an original STEM research project.",
+      "tags": [
+        "stem",
+        "research",
+        "project-funding"
+      ],
+      "title": "MIT THINK Scholars Program",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-10",
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": null,
+        "status": "verified"
+      }
+    }
+  ],
+  "schema_version": "1.0"
 }
