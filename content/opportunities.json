@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-09T02:25:00Z",
+  "generated_at": "2026-12-10T15:13:34Z",
   "kind": "snapshot",
   "records": [
     {
@@ -860,7 +860,7 @@
         "required": []
       },
       "application_url": null,
-      "availability": "open_reported",
+      "availability": "open_verified",
       "category": "educational_program",
       "cost": {
         "additional_costs": null,
@@ -868,7 +868,7 @@
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported free.",
+        "notes": "Official program page confirms free participation.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": 0
@@ -877,11 +877,11 @@
       "cycle_id": "fermilab-saturday-morning-quantum-2027",
       "dates": {
         "deadline": "2027-01-08",
-        "deadline_confidence": "reported",
-        "notes": null,
-        "opens": null,
-        "program_end": null,
-        "program_start": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Saturday sessions 1–4 p.m. Central; no sessions March 20 or 27. Published schedule is preliminary.",
+        "opens": "2026-12-04",
+        "program_end": "2027-04-24",
+        "program_start": "2027-02-06",
         "rolling": false
       },
       "deliverables": [],
@@ -903,7 +903,7 @@
         "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "Grades 9-12 (reported).",
+        "notes": "Open to high school students in grades 9–12; no science prerequisite.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -919,7 +919,7 @@
       "location": {
         "city": "Chicago",
         "country": "US",
-        "notes": null,
+        "notes": "Olive-Harvey College South Campus, 3055 East 92nd Street, Chicago.",
         "region": "Illinois",
         "remote": false
       },
@@ -935,13 +935,18 @@
         "available": null,
         "notes": null
       },
-      "responsibilities": [],
+      "responsibilities": [
+        "Attend at least eight of the ten sessions to complete the program."
+      ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A free quantum-research series in Chicago for grades 9-12, reported with a January 8, 2027 deadline.",
+      "sources": [
+        "https://education.fnal.gov/program/saturday-morning-quantum-in-chicago/",
+        "https://education.fnal.gov/smq-spring-schedule/"
+      ],
+      "summary": "Ten-session quantum physics and engineering lecture series led by specialists, with possible laboratory tours.",
       "tags": [
         "workshop",
         "quantum",
@@ -951,10 +956,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-10",
+        "last_verified": "2026-12-10",
+        "material_change": "Official spring 2027 application window, schedule, free participation and eligibility confirmed.",
+        "status": "verified"
       }
     },
     {
@@ -2892,7 +2897,7 @@
         "first_discovered": null,
         "imported_at": "2026-12-08",
         "last_updated": "2026-12-09",
-        "last_verified": "2026-12-08",
+        "last_verified": "2026-12-10",
         "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
         "status": "verified"
       }
