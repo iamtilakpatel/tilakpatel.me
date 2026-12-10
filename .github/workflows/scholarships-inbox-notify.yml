@@ -1,0 +1,29 @@
+name: Scholarship inbox notify
+
+# Unprivileged transport only.
+#
+# The research process pushes research-updates/scholarships-incoming.json to
+# automation/scholarships-inbox. For `push` events GitHub runs the workflow file
+# *from the pushed commit*, so this file must never hold a token with write
+# access, read a secret, check out the branch or run any submitted code. It only
+# records that a submission arrived; the privileged work happens in
+# publish-research-updates.yml, which runs from trusted code on main through
+# `workflow_run`.
+#
+# Keep this workflow name stable: publish-research-updates.yml matches it.
+
+on:
+  push:
+    branches: [automation/scholarships-inbox]
+    paths: [research-updates/scholarships-incoming.json]
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Submission received
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acknowledge
+        run: echo "Scholarship submission received. Publication is handled from main."

@@ -1,31 +1,36 @@
-name: Publish opportunities research update
+name: Publish research updates
 
-# Trusted publisher for the Student Resources Hub dataset.
+# One trusted publisher for both published research datasets.
 #
-# Trigger: the *completion* of the unprivileged inbox notifier. GitHub runs
+# Dataset registry is fixed in tools/publish_datasets.py; nothing in this file
+# or in an inbox submission can add a third dataset, choose another branch, file,
+# command or endpoint.
+#
+# Trigger: the *completion* of either unprivileged inbox notifier. GitHub runs
 # `workflow_run` workflows from the default branch with default-branch code and
 # GITHUB_REF=main, which is required for two independent reasons:
 #
 #   1. Security — a push-triggered workflow file is taken from the pushed
 #      commit, so running the merge there would execute inbox-controlled YAML
 #      with a write token. Here, only one blob from the submission commit is
-#      read, as data. Nothing from the inbox branch is checked out, imported,
+#      read, as data. Nothing from an inbox branch is checked out, imported,
 #      cached or executed.
 #   2. Deployment — the `github-pages` environment only permits deployments
-#      from `main`. A run whose ref is the inbox branch cannot deploy.
+#      from `main`. A run whose ref is an inbox branch cannot deploy.
 #
-# A GITHUB_TOKEN push does not trigger `push` workflows, so the deploy job
-# calls the Pages workflow explicitly through `workflow_call`. That keeps a
-# single implementation of the deployment in pages.yml.
+# Every run reconciles **both** inbox histories. Actions concurrency is not a
+# durable queue, so a replaced, cancelled or failed run loses nothing: the next
+# run re-reads whatever is still unapplied in either inbox.
 #
-# Outcomes (see docs/opportunities-data-contract.md §15):
+# Outcomes (docs/opportunities-data-contract.md §15, shared with scholarships):
 #   published | no_change | repaired_deployment | validated_only |
 #   invalid_update | stale_or_conflict | permission_failure | build_failure |
-#   push_failure | deploy_failure | verification_failure | internal_error
+#   push_failure | deploy_failure | verification_failure | deployment_deferred |
+#   internal_error
 
 on:
   workflow_run:
-    workflows: ["Research inbox notify"]
+    workflows: ["Research inbox notify", "Scholarship inbox notify"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -33,40 +38,63 @@ on:
         description: "Inbox commit SHA to reconcile (blank = every unapplied submission)"
         required: false
         default: ""
+      datasets:
+        description: "Datasets to reconcile"
+        type: choice
+        options: [all, opportunities, scholarships]
+        default: all
       dry_run:
         description: "Validate and build only — never commit, push or deploy"
         type: boolean
         default: true
+      history:
+        description: "Inbox commits scanned per dataset (1-500). Raise only to reconcile a saturated history."
+        required: false
+        default: "100"
 
 # Read-only by default; the publishing job raises `contents: write` for itself.
 permissions:
   contents: read
 
-# Serialized research publishing. This is deliberately not a queue: every run
-# re-reads the inbox history and reconciles whatever is still unapplied, so a
-# queued, cancelled or failed run cannot lose a submission.
+# Serialized research publishing across *both* datasets. This is deliberately
+# not a queue: every run re-reads both inbox histories and reconciles whatever
+# is still unapplied, so a queued, cancelled or failed run cannot lose a
+# submission. Deployment serialization is separate (the `pages-deploy` job
+# group inside pages.yml).
+#
+# The group name is deliberately the one the retired engineering publisher used
+# (`opportunities-publish`), not a new one: concurrency groups are repository
+# scoped, so a run still queued from the old publisher and a run of this one are
+# serialized rather than overlapping during the cutover. Do not rename it
+# without the pausing/verification sequence in docs/shared-publishing-design.md.
 concurrency:
   group: opportunities-publish
   cancel-in-progress: false
 
 env:
   PYTHONUNBUFFERED: "1"
-  INBOX_BRANCH: automation/opportunities-inbox
 
 jobs:
   publish:
     name: Validate, merge and commit
-    # Only a successful notifier run for this repository's inbox branch is
-    # trusted. Manual dispatch is restricted to trusted code from main.
+    # Only a successful notifier run for one of this repository's two inbox
+    # branches is trusted, and the notifier must be the *one approved for that
+    # branch*: the name/branch pair is checked here and again in
+    # `tools/publish_datasets.py` (NOTIFIER_INBOXES), so a renamed, duplicated or
+    # repurposed notifier cannot publish into the other inbox. Manual dispatch is
+    # restricted to trusted code from main.
     if: |
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_branch == 'automation/opportunities-inbox' &&
+       ((github.event.workflow_run.name == 'Research inbox notify' &&
+         github.event.workflow_run.head_branch == 'automation/opportunities-inbox') ||
+        (github.event.workflow_run.name == 'Scholarship inbox notify' &&
+         github.event.workflow_run.head_branch == 'automation/scholarships-inbox')) &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
        github.event.workflow_run.repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: write
     outputs:
@@ -79,7 +107,11 @@ jobs:
       publish_outcome: ${{ steps.publish.outputs.outcome }}
       publish_result: ${{ steps.publish.outcome }}
       publish_sha: ${{ steps.publish.outputs.sha }}
-      dataset_sha256: ${{ steps.prepare.outputs.dataset_sha256 }}
+      deferred_to: ${{ steps.publish.outputs.deferred_to }}
+      changed_paths: ${{ steps.prepare.outputs.changed_paths }}
+      dataset_outcomes: |
+        opportunities=${{ steps.prepare.outputs.ds_opportunities_outcome }}
+        scholarships=${{ steps.prepare.outputs.ds_scholarships_outcome }}
       records: ${{ steps.prepare.outputs.records }}
       applied: ${{ steps.prepare.outputs.applied }}
       rejected: ${{ steps.prepare.outputs.rejected }}
@@ -101,43 +133,78 @@ jobs:
       - name: Install build dependencies
         run: pip install jinja2 markdown pyyaml
 
+      # Same fail-closed preflight as the shared Pages gate: a missing module,
+      # runtime or tz database must stop the run before any validation could be
+      # silently skipped.
+      - name: Release gate preflight
+        run: python3 tools/preflight.py --require-node --require-pyyaml
+
       - name: Reconcile submissions (validate, merge, stage)
         id: prepare
         env:
           UPDATE_COMMIT: ${{ inputs.update_commit || '' }}
           TRIGGER_SHA: ${{ github.event.workflow_run.head_sha || '' }}
+          TRIGGER_BRANCH: ${{ github.event.workflow_run.head_branch || '' }}
+          TRIGGER_WORKFLOW: ${{ github.event.workflow_run.name || '' }}
+          TRIGGER_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name || github.repository }}
+          DATASETS: ${{ inputs.datasets || 'all' }}
+          HISTORY: ${{ inputs.history || '100' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          OPPORTUNITIES_ENDPOINT: https://tilakpatel.me/resources/opportunities.json
+          SCHOLARSHIPS_ENDPOINT: https://tilakpatel.me/resources/scholarships.json
         run: |
           set -euo pipefail
-          args=(--plan "$RUNNER_TEMP/plan.json" --inbox-branch "$INBOX_BRANCH")
+          args=(
+            --plan "$RUNNER_TEMP/plan.json"
+            --datasets "$DATASETS"
+            --history "$HISTORY"
+            --live-url "opportunities=$OPPORTUNITIES_ENDPOINT"
+            --live-url "scholarships=$SCHOLARSHIPS_ENDPOINT"
+          )
           if [ -n "${UPDATE_COMMIT:-}" ]; then args+=(--update-commit "$UPDATE_COMMIT"); fi
           if [ -n "${TRIGGER_SHA:-}" ]; then args+=(--trigger-sha "$TRIGGER_SHA"); fi
+          if [ -n "${TRIGGER_BRANCH:-}" ]; then args+=(--trigger-branch "$TRIGGER_BRANCH"); fi
+          if [ -n "${TRIGGER_WORKFLOW:-}" ]; then args+=(--trigger-workflow "$TRIGGER_WORKFLOW"); fi
+          if [ -n "${TRIGGER_REPOSITORY:-}" ]; then args+=(--trigger-repository "$TRIGGER_REPOSITORY"); fi
           if [ "${DRY_RUN:-0}" = "1" ]; then args+=(--dry-run); fi
-          python3 tools/publish_opportunities.py prepare "${args[@]}"
+          python3 tools/publish_datasets.py prepare "${args[@]}"
 
-      - name: Existing opportunity and release tests
-        run: |
+      - name: Pre-publish tests
+        run: |-
           set -euo pipefail
           python3 tools/test_opportunities.py
+          python3 tools/test_scholarships_merge.py
+          python3 tools/test_scholarships.py
           python3 tools/test_build_recovery.py
           python3 tools/test_resources_render.py
+          python3 tools/test_scholarships_render.py
+          python3 tools/test_tracker_render.py
           python3 tools/test_publish_workflow.py
+          python3 tools/test_publish_datasets.py
           node --test tools/test_resources_data.js
+          node --test tools/test_scholarships_rules.js
+          node --test tools/test_tracker.js
 
-      - name: Build the site from the merged dataset
+      - name: Build the site from the merged datasets
         run: python3 build.py
 
       - name: Privacy publication guard
-        run: python3 tools/check_privacy.py --dist dist
+        run: |-
+          set -euo pipefail
+          python3 tools/check_privacy.py --dist dist \
+            --dataset content/opportunities.json \
+            --update content/scholarships.json
 
-      - name: Commit and push the canonical dataset
+      - name: Commit and push the canonical datasets
         id: publish
         if: steps.prepare.outputs.has_changes == 'true' && steps.prepare.outputs.dry_run != 'true'
-        run: |
+        env:
+          DATASETS: ${{ inputs.datasets || 'all' }}
+        run: |-
           set -euo pipefail
-          python3 tools/publish_opportunities.py publish \
+          python3 tools/publish_datasets.py publish \
             --plan "$RUNNER_TEMP/plan.json" \
-            --inbox-branch "$INBOX_BRANCH" \
+            --datasets "$DATASETS" \
             --report "$RUNNER_TEMP/publish-report.json"
 
       - name: Upload publishing diagnostics
@@ -174,9 +241,15 @@ jobs:
       checkout_ref: ${{ needs.publish.outputs.deploy_ref }}
 
   verify:
-    name: Verify the live dataset
+    name: Verify the live datasets
     needs: [publish, deploy]
-    if: needs.publish.result == 'success' && needs.deploy.result == 'success'
+    # A deployment deferred by the revision guard is not a deployment: there is
+    # nothing of ours live to verify, and reporting `published` from here would
+    # claim a publication that never happened.
+    if: |
+      needs.publish.result == 'success' &&
+      needs.deploy.result == 'success' &&
+      needs.deploy.outputs.deploy_outcome == 'deployed'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -188,14 +261,17 @@ jobs:
           ref: ${{ needs.publish.outputs.deploy_ref }}
           persist-credentials: false
 
-      - name: Verify the published JSON endpoint
+      - name: Verify both published JSON endpoints
         env:
           DEPLOYED_SHA: ${{ needs.publish.outputs.deploy_ref }}
+          OPPORTUNITIES_ENDPOINT: https://tilakpatel.me/resources/opportunities.json
+          SCHOLARSHIPS_ENDPOINT: https://tilakpatel.me/resources/scholarships.json
         run: |
           set -euo pipefail
-          python3 tools/publish_opportunities.py verify \
-            --url "https://tilakpatel.me/resources/opportunities.json" \
-            --expected content/opportunities.json \
+          python3 tools/publish_datasets.py verify \
+            --datasets all \
+            --url "opportunities=$OPPORTUNITIES_ENDPOINT" \
+            --url "scholarships=$SCHOLARSHIPS_ENDPOINT" \
             --attempts 30 \
             --interval 20 \
             --report "$RUNNER_TEMP/verify-report.json"
@@ -234,9 +310,12 @@ jobs:
           PUBLISH_SHA: ${{ needs.publish.outputs.publish_sha }}
           SHOULD_DEPLOY: ${{ needs.publish.outputs.should_deploy }}
           DEPLOY_REF: ${{ needs.publish.outputs.deploy_ref }}
+          DEFERRED_TO: ${{ needs.publish.outputs.deferred_to }}
           DEPLOY_RESULT: ${{ needs.deploy.result || 'skipped' }}
+          DEPLOY_OUTCOME: ${{ needs.deploy.outputs.deploy_outcome || '' }}
           VERIFY_RESULT: ${{ needs.verify.result || 'skipped' }}
           DRY_RUN: ${{ needs.publish.outputs.dry_run }}
+          DATASET_OUTCOMES: ${{ needs.publish.outputs.dataset_outcomes }}
           RECORDS: ${{ needs.publish.outputs.records }}
           APPLIED: ${{ needs.publish.outputs.applied }}
           REJECTED: ${{ needs.publish.outputs.rejected }}
@@ -249,7 +328,9 @@ jobs:
             --publish-result "${PUBLISH_RESULT:-skipped}"
             --publish-sha "${PUBLISH_SHA:-}"
             --deploy-ref "${DEPLOY_REF:-}"
+            --deferred-to "${DEFERRED_TO:-}"
             --deploy-result "${DEPLOY_RESULT:-skipped}"
+            --deploy-outcome "${DEPLOY_OUTCOME:-}"
             --verify-result "${VERIFY_RESULT:-skipped}"
             --records "${RECORDS:-0}"
             --applied "${APPLIED:-0}"
@@ -257,11 +338,15 @@ jobs:
             --report "$RUNNER_TEMP/publish-report.json"
             --summary "$RUNNER_TEMP/summary.md"
           )
+          while IFS= read -r line; do
+            if [ -n "$line" ]; then args+=(--dataset-outcome "$line"); fi
+          done <<< "${DATASET_OUTCOMES:-}"
           if [ "${DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
           if [ "${SHOULD_DEPLOY:-false}" = "true" ]; then args+=(--should-deploy); fi
-          python3 tools/publish_opportunities.py report "${args[@]}" || exit_code=$?
+          exit_code=0
+          python3 tools/publish_datasets.py report "${args[@]}" || exit_code=$?
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
-          exit "${exit_code:-0}"
+          exit "$exit_code"
 
       - name: Upload outcome report
         if: always()

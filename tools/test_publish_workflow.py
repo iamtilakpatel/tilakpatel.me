@@ -740,7 +740,12 @@ class CliTests(unittest.TestCase):
 
     def test_verify_cli_reports_failure(self) -> None:
         live = self.base / "stale-live.json"
-        live.write_text(json.dumps({"schema_version": "2.0", "generated_at": STALE_STAMP, "records": []}), encoding="utf-8")
+        live.write_text(
+            json.dumps(
+                {"schema_version": "2.0", "generated_at": STALE_STAMP, "records": []}
+            ),
+            encoding="utf-8",
+        )
         report = self.base / "verify.json"
         result = self._cli(
             "verify", "--live-file", str(live), "--attempts", "1", "--interval", "0",
@@ -884,8 +889,11 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIsInstance(parsed, dict, f"{name} did not parse as a YAML mapping")
         return parsed
 
+    PUBLISHERS = ("publish-research-updates.yml",)
+    NOTIFIERS = ("inbox-notify.yml", "scholarships-inbox-notify.yml")
+
     def test_run_blocks_never_interpolate_expressions(self) -> None:
-        for name in ("update-opportunities.yml", "pages.yml", "inbox-notify.yml"):
+        for name in self.PUBLISHERS + ("pages.yml",) + self.NOTIFIERS:
             lines = self._text(name).splitlines()
             block_indent: int | None = None
             for number, line in enumerate(lines, start=1):
@@ -907,7 +915,7 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_every_action_is_pinned_to_a_commit_sha(self) -> None:
         pattern = re.compile(r"^\s*-?\s*uses:\s*(\S+)")
-        for name in ("update-opportunities.yml", "pages.yml", "inbox-notify.yml"):
+        for name in self.PUBLISHERS + ("pages.yml",) + self.NOTIFIERS:
             for line in self._text(name).splitlines():
                 match = pattern.match(line)
                 if not match:
@@ -923,18 +931,27 @@ class WorkflowContractTests(unittest.TestCase):
                 )
 
     def test_permission_split(self) -> None:
-        notifier = self._text("inbox-notify.yml")
-        self.assertIn("permissions: {}", notifier)
-        self.assertNotIn("uses: actions/checkout", notifier)
+        for name in self.NOTIFIERS:
+            notifier = self._text(name)
+            self.assertIn("permissions: {}", notifier, f"{name} must hold no token")
+            self.assertNotIn("uses: actions/checkout", notifier)
+            self.assertNotIn("secrets.", notifier)
+            self.assertFalse(
+                [line for line in notifier.splitlines() if line.strip().startswith("run:") and "${" in line],
+                f"{name} must not execute submitted content",
+            )
 
-        publisher = self._text("update-opportunities.yml")
-        self.assertIn("workflows: [\"Research inbox notify\"]", publisher)
+        publisher = self._text("publish-research-updates.yml")
+        self.assertIn(
+            'workflows: ["Research inbox notify", "Scholarship inbox notify"]', publisher
+        )
         self.assertIn("types: [completed]", publisher)
         self.assertNotIn("pull_request_target", publisher)
-        self.assertIn("head_branch == 'automation/opportunities-inbox'", publisher)
+        for branch in ("automation/opportunities-inbox", "automation/scholarships-inbox"):
+            self.assertIn(f"head_branch == '{branch}'", publisher)
         self.assertIn("conclusion == 'success'", publisher)
 
-        parsed = self._parsed("update-opportunities.yml")
+        parsed = self._parsed("publish-research-updates.yml")
         self.assertEqual(parsed["permissions"], {"contents": "read"})
         publish_permissions = parsed["jobs"]["publish"]["permissions"]
         self.assertEqual(publish_permissions, {"contents": "write"})
@@ -951,11 +968,18 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertNotIn("concurrency", deploy)
 
     def test_publish_runs_after_tests_build_and_privacy_guard(self) -> None:
-        parsed = self._parsed("update-opportunities.yml")
+        parsed = self._parsed("publish-research-updates.yml")
         steps = parsed["jobs"]["publish"]["steps"]
         names = [step.get("name", "").lower() for step in steps]
+        runs = [str(step.get("run", "")) for step in steps]
         publish_index = next(i for i, name in enumerate(names) if name.startswith("commit and push"))
-        for required in ("existing opportunity and release tests", "build the site", "privacy publication guard"):
+        privacy_run = next(run for run in runs if "check_privacy.py" in run)
+        self.assertIn("content/opportunities.json", privacy_run)
+        self.assertIn("content/scholarships.json", privacy_run)
+        merged_tests = next(run for run in runs if "test_publish_datasets.py" in run)
+        self.assertIn("test_scholarships", merged_tests)
+        self.assertIn("test_opportunities.py", merged_tests)
+        for required in ("pre-publish tests", "build the site", "privacy publication guard"):
             self.assertLess(
                 next(i for i, name in enumerate(names) if name.startswith(required)),
                 publish_index,
@@ -978,7 +1002,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(
             deploy["concurrency"], {"group": "pages-deploy", "cancel-in-progress": False}
         )
-        publisher_deploy = self._parsed("update-opportunities.yml")["jobs"]["deploy"]
+        publisher_deploy = self._parsed("publish-research-updates.yml")["jobs"]["deploy"]
         self.assertNotIn(
             "concurrency",
             publisher_deploy,
@@ -1013,13 +1037,219 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertLess(privacy_index, upload_index, "the privacy gate must precede the upload")
 
     def test_trusted_ci_installs_the_test_dependency(self) -> None:
-        parsed = self._parsed("update-opportunities.yml")
+        parsed = self._parsed("publish-research-updates.yml")
         runs = [str(step.get("run", "")) for step in parsed["jobs"]["publish"]["steps"]]
         installs = [line for run in runs for line in run.splitlines() if "pip install" in line]
         self.assertTrue(installs, "the trusted publisher must install its dependencies")
         self.assertTrue(
             any("pyyaml" in line.lower() for line in installs),
             "pyyaml must be installed in CI: the workflow contract tests fail without it",
+        )
+
+    def test_the_unified_publisher_is_the_only_workflow_that_commits(self) -> None:
+        workflows = [path.name for path in self.WORKFLOW_DIR.glob("*.yml")]
+        self.assertNotIn(
+            "update-opportunities.yml",
+            workflows,
+            "the superseded engineering publisher must not stay active alongside the "
+            "unified publisher",
+        )
+        writers = [
+            name
+            for name in workflows
+            if "contents: write" in self._text(name) and name not in self.PUBLISHERS
+        ]
+        self.assertEqual(writers, [], "only the unified publisher may hold contents: write")
+
+    def test_every_registry_inbox_has_exactly_one_notifier(self) -> None:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import publish_datasets  # noqa: E402
+
+        for dataset in publish_datasets.DATASETS.values():
+            holders = [
+                name
+                for name in self.NOTIFIERS
+                if f"branches: [{dataset.inbox_branch}]" in self._text(name)
+            ]
+            self.assertEqual(
+                len(holders), 1, f"{dataset.inbox_branch} must have exactly one notifier"
+            )
+            self.assertIn(dataset.inbox_path, self._text(holders[0]))
+            self.assertIn(
+                f"head_branch == '{dataset.inbox_branch}'",
+                self._text("publish-research-updates.yml"),
+            )
+
+    def test_the_publisher_reads_both_inboxes_from_trusted_code(self) -> None:
+        text = self._text("publish-research-updates.yml")
+        self.assertNotIn("refs/heads/automation", text, "inbox branches are never checked out")
+        self.assertIn("--datasets", text)
+        self.assertIn("--trigger-branch", text)
+        self.assertIn("--trigger-workflow", text)
+        self.assertIn("--trigger-repository", text)
+        self.assertIn("tools/publish_datasets.py prepare", text)
+        self.assertIn("tools/publish_datasets.py publish", text)
+
+    # -- F1/F4: every command a workflow runs must name a file that exists -----
+    REQUIRED_PUBLISHER_SUITES = (
+        "tools/test_opportunities.py",
+        "tools/test_scholarships.py",
+        "tools/test_scholarships_merge.py",
+        "tools/test_scholarships_render.py",
+        "tools/test_tracker_render.py",
+        "tools/test_build_recovery.py",
+        "tools/test_resources_render.py",
+        "tools/test_publish_workflow.py",
+        "tools/test_publish_datasets.py",
+        "tools/test_resources_data.js",
+        "tools/test_scholarships_rules.js",
+        "tools/test_tracker.js",
+    )
+    REQUIRED_GATE_SUITES = (
+        "tools/test_opportunities.py",
+        "tools/test_scholarships.py",
+        "tools/test_scholarships_merge.py",
+        "tools/test_scholarships_render.py",
+        "tools/test_tracker_render.py",
+        "tools/test_build_recovery.py",
+        "tools/test_resources_render.py",
+        "tools/test_publish_workflow.py",
+        "tools/test_resources_data.js",
+        "tools/test_scholarships_rules.js",
+        "tools/test_tracker.js",
+    )
+
+    def _run_blocks(self, name: str) -> list[str]:
+        blocks: list[str] = []
+        for job in (self._parsed(name).get("jobs") or {}).values():
+            for step in job.get("steps") or []:
+                run = step.get("run")
+                if isinstance(run, str):
+                    blocks.append(run)
+        return blocks
+
+    def test_every_tool_a_workflow_runs_actually_exists(self) -> None:
+        """A referenced-but-missing test file must never reach CI again."""
+        pattern = re.compile(r"tools/[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:py|js)")
+        missing: list[str] = []
+        for name in self.PUBLISHERS + ("pages.yml",) + self.NOTIFIERS:
+            for block in self._run_blocks(name):
+                for token in pattern.findall(block):
+                    if not (ROOT / token).is_file():
+                        missing.append(f"{name} runs {token}")
+        self.assertEqual(
+            missing,
+            [],
+            "workflows reference tools that do not exist: " + ", ".join(missing),
+        )
+
+    def test_the_trusted_publisher_runs_the_required_release_suites(self) -> None:
+        text = "\n".join(self._run_blocks("publish-research-updates.yml"))
+        self.assertNotIn(
+            "test_tracker_data.js",
+            text,
+            "the tracked suite is tools/test_tracker.js; a rename must not silently "
+            "break the trusted gate",
+        )
+        missing = [tool for tool in self.REQUIRED_PUBLISHER_SUITES if tool not in text]
+        self.assertEqual(missing, [], "publisher suites missing: " + ", ".join(missing))
+        # A dry run must still be gated by the same suite set: the tests step has
+        # no condition, so nothing about a dry run skips them.
+        parsed = self._parsed("publish-research-updates.yml")
+        tests = next(
+            step
+            for step in parsed["jobs"]["publish"]["steps"]
+            if str(step.get("name", "")).lower().startswith("pre-publish tests")
+        )
+        self.assertNotIn("if", tests)
+
+    def test_the_pages_gate_runs_tests_and_a_fail_closed_preflight(self) -> None:
+        text = "\n".join(self._run_blocks("pages.yml"))
+        self.assertIn("tools/preflight.py", text)
+        self.assertIn("--require-node", text)
+        missing = [tool for tool in self.REQUIRED_GATE_SUITES if tool not in text]
+        self.assertEqual(missing, [], "Pages gate suites missing: " + ", ".join(missing))
+        # Both deployment paths share one gate, so the suite step must be
+        # unconditional: a condition is how a gate silently skips.
+        parsed = self._parsed("pages.yml")
+        for step in parsed["jobs"]["build"]["steps"]:
+            name = str(step.get("name", "")).lower()
+            if name in {"data and rendering suites", "release gate preflight"}:
+                self.assertNotIn("if", step, f"the {name} step must never be conditional")
+
+    def test_every_notifier_is_bound_to_exactly_its_own_inbox(self) -> None:
+        import publish_datasets  # noqa: E402
+
+        self.assertEqual(
+            publish_datasets.NOTIFIER_INBOXES,
+            {
+                "Research inbox notify": "automation/opportunities-inbox",
+                "Scholarship inbox notify": "automation/scholarships-inbox",
+            },
+        )
+        text = self._text("publish-research-updates.yml")
+        for workflow, branch in publish_datasets.NOTIFIER_INBOXES.items():
+            self.assertIn(
+                f"github.event.workflow_run.name == '{workflow}'",
+                text,
+                f"the guard must name the notifier {workflow!r} explicitly",
+            )
+            self.assertIn(f"github.event.workflow_run.head_branch == '{branch}'", text)
+
+    def test_pages_refuses_a_superseded_artifact_inside_the_queue(self) -> None:
+        parsed = self._parsed("pages.yml")
+        build = parsed["jobs"]["build"]
+        self.assertIn("built_ref", build.get("outputs") or {})
+        self.assertTrue(
+            any(
+                "artifact revision" in str(step.get("name", "")).lower()
+                for step in build["steps"]
+            ),
+            "the build job must record the exact artifact revision",
+        )
+
+        deploy = parsed["jobs"]["deploy"]
+        self.assertIn("deploy_outcome", deploy.get("outputs") or {})
+        steps = deploy["steps"]
+        guard = next(
+            i
+            for i, step in enumerate(steps)
+            if "revision check" in str(step.get("name", "")).lower()
+        )
+        publish = next(
+            i
+            for i, step in enumerate(steps)
+            if "deploy to github pages" in str(step.get("name", "")).lower()
+        )
+        self.assertLess(guard, publish)
+        self.assertIn("tools/check_deploy_revision.py", str(steps[guard].get("run", "")))
+        self.assertEqual(
+            steps[publish].get("if"),
+            "steps.guard.outputs.deploy_outcome == 'deployed'",
+            "the deployment action must be conditional on the revision guard",
+        )
+
+        call = (parsed[True] if True in parsed else parsed["on"])["workflow_call"]
+        self.assertIn("deploy_outcome", call["outputs"])
+
+    def test_verification_and_reporting_cannot_claim_a_deferred_publication(self) -> None:
+        parsed = self._parsed("publish-research-updates.yml")
+        verify_if = parsed["jobs"]["verify"]["if"]
+        self.assertIn("deploy_outcome == 'deployed'", verify_if)
+        report_run = next(
+            str(step.get("run", ""))
+            for step in parsed["jobs"]["report"]["steps"]
+            if "publish_datasets.py report" in str(step.get("run", ""))
+        )
+        self.assertIn('--deploy-outcome "${DEPLOY_OUTCOME:-}"', report_run)
+        self.assertIn("DEPLOY_OUTCOME:", self._text("publish-research-updates.yml"))
+
+    def test_the_publisher_keeps_the_retired_publishers_concurrency_group(self) -> None:
+        """Cutover continuity: a queued old-publisher run and a new run serialize."""
+        parsed = self._parsed("publish-research-updates.yml")
+        self.assertEqual(
+            parsed["concurrency"],
+            {"group": "opportunities-publish", "cancel-in-progress": False},
         )
 
 

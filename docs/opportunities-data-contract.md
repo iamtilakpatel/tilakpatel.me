@@ -394,18 +394,37 @@ Separate `localStorage` keys under `tpr.resources.v1.`:
 
 | Key | Contents | Written by |
 | --- | --- | --- |
-| `personal` | `{[cycle_id]: {status, note, favorite, next_action, reminder_on, updated_at}}` | The visitor, on change |
-| `datasetCache` | Last merged dataset envelope | The page, after a successful fetch or import |
+| `personal` | `{[cycle_id]: {status, note, favorite, next_action, reminder_on, updated_at}}` | The visitor, on change, and the unified tracker |
+| `datasetCache` | Last merged **public** dataset envelope | The page, after a successful fetch or import |
 | `prefs` | Filter and view preferences | The page |
 
 Statuses: `not_started`, `interested`, `preparing`, `applied`, `interview`,
 `waitlisted`, `accepted`, `rejected`, `not_pursuing`, `watch_next_cycle`, `completed`.
 
+Scholarships use their own keys and enum, documented in
+[`scholarships-data-contract.md`](scholarships-data-contract.md) §11. The unified
+tracker at `/resources/tracker/` reads and writes both maps without merging them, and
+writes each edit back in that module's existing shape.
+
+**Backups.** Engineering v1 files (`kind: "personal_backup"`,
+`schema_version: "1.0"`, `personal`) still import unchanged on the engineering page and
+the tracker. The tracker can also export and restore the combined
+`schema_version: "2.0"` file (`personal` + `scholarships`, optional profile). v2 is a
+personal-only envelope: it is never accepted as research data, and the tracker rejects
+research snapshots. Merge is the default; a timestamp only decides when **both**
+records carry a valid one, and any conflict — including a newer copy that would erase a
+note or recorded award — is presented for an explicit choice rather than overwritten.
+Replace requires confirmation and affects only the selected modules. One byte limit
+applies to export and import alike, and an edit made in an outdated tab is applied to
+the freshly re-read record instead of clobbering it. See the scholarship contract §11
+for the full validation, concurrency and rollback rules.
+
 Guarantees:
 
 - No personal value is ever written into `content/opportunities.json`, `content/data.json`,
   any test fixture, any document, or any generated page.
-- No account, server, or cloud sync. Clearing browser data deletes it.
+- No account, server, or cloud sync. Clearing browser data deletes it. Exported backup
+  files are the visitor's responsibility and may contain private notes.
 - Reminder dates are display-only. Nothing is emailed, pushed, or scheduled.
 - Tests and documentation use synthetic values only.
 
@@ -431,22 +450,29 @@ The published dataset is written to `dist/resources/opportunities.json` from the
 canonical file. Never edit `dist/` as a source of a fix.
 
 **Automatic publishing is narrow and guarded.** Research updates arrive through the
-inbox branch described in §15 and are merged, tested, built, privacy-scanned and
-verified by `.github/workflows/update-opportunities.yml`. That pipeline may commit
-only `content/opportunities.json`, only from trusted code on `main`, and only after
-the existing validator and merge utility accepted the input. It has no access to
-personal data and cannot deploy a dataset it did not just build. No other automation
-exists: nothing runs on a timer, no API key is stored, and no third party can write to
-the dataset.
+inbox branches described in §15 and are merged, tested, built, privacy-scanned and
+verified by the trusted publisher. Until the unified publisher is activated
+(Release B, `docs/shared-publishing-design.md` §17), that is
+`.github/workflows/update-opportunities.yml` for the engineering dataset; the
+candidate replacement is `.github/workflows/publish-research-updates.yml`, which
+reconciles both inboxes and commits either canonical file. Either pipeline may commit
+only a canonical dataset file, only from trusted code on `main`, and only after a
+validator and merge utility accepted the input. It has no access to personal data and
+cannot deploy a dataset it did not just build. No other automation exists: nothing
+runs on a timer, no API key is stored, and no third party can write to the dataset.
 
 **One release gate for every deployment path.** `pages.yml` is the only deployment
 workflow, and it is shared by a human push to `main`, a manual dispatch and the
-automated publisher (through `workflow_call`). Its build job validates
-`content/opportunities.json` and then runs `tools/check_privacy.py --dist dist`
-against the freshly generated site **before** the artifact is uploaded. A failed
-guard fails the build job, so no artifact exists and nothing is deployed — on any
-path, not only the automated one. There is exactly one implementation of each check;
-callers invoke the tools, they do not re-implement them.
+automated publisher (through `workflow_call`). Its build job runs a fail-closed
+preflight (Python, Jinja2, Markdown, PyYAML, Node, IANA time zones), validates **both**
+canonical datasets, builds, runs the data/merge/rendering/rule suites, and then runs
+`tools/check_privacy.py` against the freshly generated site and both datasets
+**before** the artifact is uploaded. A failed guard fails the build job, so no
+artifact exists and nothing is deployed — on any path, not only the automated one.
+Inside the `pages-deploy` queue, the deploy job compares the artifact's revision with
+current production and refuses to deploy an older revision over a newer one. There is
+exactly one implementation of each check; callers invoke the tools, they do not
+re-implement them.
 
 ---
 
@@ -492,6 +518,16 @@ reverified / preserved counts, and `0 added` on a replay of an already-merged up
 
 ## 15. Unattended research updates
 
+> **Candidate change, implemented locally, not activated.**
+> [`docs/shared-publishing-design.md`](shared-publishing-design.md) §14–§18 describe
+> the unified publisher (`publish-research-updates.yml`) that replaces
+> `update-opportunities.yml` for **both** datasets on activation. Until that commit is
+> deployed, the pipeline described below is the production path. On activation this
+> section is superseded: one workflow, workflow-level group `opportunities-publish`
+> (the retired publisher's group name, kept so a queued old run serializes with the
+> new one), both inbox histories reconciled on every run, both endpoints verified, and
+> only the two canonical files committable. Nothing below is remotely verified yet.
+
 An external research assistant (currently ChatGPT, working from a personal account)
 may propose updates without a human editing files. The pipeline that accepts them is
 deliberately split into an **untrusted transport** and a **trusted publisher**, and it
@@ -525,17 +561,21 @@ re-verification is published but never sets `verification.material_change` (§8)
 1. `inbox-notify.yml` runs on the inbox push. It has `permissions: {}`, checks out
    nothing, reads no secret, and only logs an acknowledgement. GitHub executes a
    `push` workflow from the pushed commit, so this file must stay incapable of harm.
-2. `update-opportunities.yml` starts on that workflow's `completed` event. A
+2. The trusted publisher starts on that workflow's `completed` event. A
    `workflow_run` run uses the default branch's code and `GITHUB_REF=main`, which is
    what the `github-pages` environment requires. The job starts only when the
-   notifier succeeded, the event was a `push`, the branch is
-   `automation/opportunities-inbox`, and the repository matches.
+   notifier succeeded, the event was a `push`, the notifier is the one approved for
+   the branch it names (`Research inbox notify` ↔ `automation/opportunities-inbox`,
+   `Scholarship inbox notify` ↔ `automation/scholarships-inbox`), the triggering
+   commit is reachable from that inbox branch, and the repository matches.
 3. The job checks out **trusted `main`**, never the inbox branch. It fetches the inbox
    ref and reads the submission blob with `git cat-file`, as data.
-4. `tools/publish_opportunities.py prepare` inspects every submission commit from the
-   last 100 inbox commits, oldest first, and validates each one. Rejected commits are
-   reported individually; they never block a later valid submission. The commit that
-   triggered the run decides the reported outcome.
+4. The prepare stage inspects every submission commit in the inbox scan window (100
+   by default), oldest first, and validates each one. Rejected commits are reported
+   individually; they never block a later valid submission and never withdraw valid
+   staged work from the other dataset. The scan is not silently truncated: more than
+   100 matching commits fails loudly with `stale_or_conflict` and applies nothing,
+   and is recovered with a bounded `--history` (≤ 500) or a single `--update-commit`.
 5. Valid submissions are merged onto the current production dataset with
    `merge_datasets`, then staged in the worktree.
 6. The existing test suite, `build.py` and the privacy guard run against the staged
@@ -588,10 +628,18 @@ skipped, never applied out of order.
 | `verification_failure` | Deployed, but the live endpoint did not serve the dataset. |
 | `internal_error` | Unexpected failure; inspect the `publish-diagnostics` artifact. |
 
-Exit codes used by the tool: `0` success, `2` invalid, `3` stale/conflict, `4`
-permission, `5` build, `6` push, `7` deploy, `8` verification, `9` internal. The
-`report` job runs `if: always()` and writes a `publish-outcome` artifact plus a run
-summary, so a failure in an earlier stage still produces a machine-readable outcome.
+`deployment_deferred` means the canonical commit stands but was not deployed, because
+production advanced past it before the deployment queue was reached. The older
+revision is never forced over the newer one, `verify` does not run, and the outcome is
+never reported as `published`. Recovery is automatic on the newer revision's own run;
+a stale site afterwards is repaired by a `workflow_dispatch` with `dry_run: false`
+(`repaired_deployment`).
+
+Exit codes used by the tool: `0` success (including `deployment_deferred`), `2`
+invalid, `3` stale/conflict, `4` permission, `5` build, `6` push, `7` deploy, `8`
+verification, `9` internal. The `report` job runs `if: always()` and writes a
+`publish-outcome` artifact plus a run summary, so a failure in an earlier stage still
+produces a machine-readable outcome.
 
 ### Permissions
 
@@ -605,7 +653,7 @@ notifier to the publisher.
 | Run / job | `contents` | `pages` | `id-token` |
 | --- | --- | --- | --- |
 | `inbox-notify.yml` (whole run) | none (`permissions: {}`) | — | — |
-| `update-opportunities.yml` (workflow default) | read | — | — |
+| trusted publisher (workflow default) | read | — | — |
 | ↳ `publish` job | write | — | — |
 | ↳ `deploy` job (calls `pages.yml`) | read | write | write |
 | ↳ `verify` job | read | — | — |
@@ -621,10 +669,12 @@ requests `contents: write` itself, and both deployment paths already hold
 Serialization is deliberately split, because a `workflow_call` job and the workflow
 it calls are the same run:
 
-- `update-opportunities.yml` declares the workflow-level group
-  `opportunities-publish` (`cancel-in-progress: false`). Two reconcilers never run
-  at once, and every run re-reads inbox history, so nothing is lost by waiting.
-- The `deploy` job in `update-opportunities.yml` declares **no** `concurrency`. A
+- The trusted publisher declares the workflow-level group
+  `opportunities-publish` (`cancel-in-progress: false`) — the name the retired
+  engineering publisher used, so a run still queued at cutover is serialized with
+  the new one. Two reconcilers never run at once, and every run re-reads inbox
+  history, so nothing is lost by waiting.
+- The publisher's `deploy` job declares **no** `concurrency`. A
   caller job that claims the same group its callee declares is the nesting that can
   make a reusable call queue behind, or cancel, its own run. It is not used here.
 - `pages.yml` keeps the workflow-level group `pages` (`cancel-in-progress: false`)

@@ -8,7 +8,7 @@ One implementation, used in three places:
     against the generated ``dist/`` before the deployment artifact is uploaded,
     so a human push, a manual dispatch and the automated publisher all pass the
     same gate, and
-  * ``.github/workflows/update-opportunities.yml``, before the canonical dataset
+  * the trusted research publishers, before the canonical dataset
     may be committed.
 
 ``tools/publish_opportunities.py`` imports :func:`check_payload` and

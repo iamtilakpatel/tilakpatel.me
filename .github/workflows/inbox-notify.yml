@@ -6,10 +6,12 @@ name: Research inbox notify
 # For `push` events GitHub runs the workflow file *from the pushed commit*, so
 # this file must never hold a token with write access, read a secret, check out
 # the branch or run any submitted code. It only records that a submission
-# arrived; the privileged work happens in update-opportunities.yml, which runs
-# from trusted code on main through `workflow_run`.
+# arrived; the privileged work happens in publish-research-updates.yml, which
+# runs from trusted code on main through `workflow_run` and reconciles both
+# inboxes.
 #
-# Keep this workflow name stable: update-opportunities.yml matches it.
+# Keep this workflow name stable: publish-research-updates.yml matches it, and
+# only this name may publish automation/opportunities-inbox.
 
 on:
   push:

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Trusted reconciliation engine for automated research publishing.
 
-This module is the *trusted* half of ``.github/workflows/update-opportunities.yml``.
+This module is the *trusted* half of the engineering publishing path and the
+shared rule set that ``tools/publish_datasets.py`` reuses for both datasets.
 It is checked out from ``main`` and never from the research inbox branch. The
 inbox branch is treated as an untrusted transport: exactly one blob
 (``research-updates/incoming.json``) is read from each submission commit, as
@@ -40,9 +41,12 @@ Outcome vocabulary (contract §15)::
     push_failure         push rejected for a non-permission, non-race reason
     deploy_failure       deployment step failed
     verification_failure live endpoint did not serve the deployed dataset
+    deployment_deferred  committed, but production advanced past this revision so it
+                         was not deployed; the newer gated revision owns the site
     internal_error       unexpected failure (see logs)
 
-Exit codes: ``0`` success, ``2`` invalid, ``3`` stale/conflict, ``4``
+Exit codes: ``0`` success (including ``deployment_deferred``: the commit stands and
+no older revision was deployed), ``2`` invalid, ``3`` stale/conflict, ``4``
 permission, ``5`` build, ``6`` push, ``7`` deploy, ``8`` verification,
 ``9`` internal.
 
@@ -97,6 +101,10 @@ EXIT_CODES = {
     "validated_only": 0,
     "committed": 0,
     "ready": 0,
+    # Not a failure of this run: the commit stands, nothing older was deployed, and
+    # the newer revision's own gated deployment is awaited. Never reported as
+    # `published`, because this attempt did not deploy or verify anything.
+    "deployment_deferred": 0,
     "invalid_update": 2,
     "stale_or_conflict": 3,
     "permission_failure": 4,
@@ -308,8 +316,17 @@ def inspect_submission(
     sha: str,
     private_paths: Iterable[str],
     max_bytes: int,
+    *,
+    inbox_path: str = INBOX_PATH,
+    validate: Callable[[dict], tuple] | None = None,
 ) -> tuple[Submission | None, Rejection | None]:
-    """Read one submission commit as data, enforcing every input rule."""
+    """Read one submission commit as data, enforcing every input rule.
+
+    ``inbox_path`` and ``validate`` let the unified publisher reuse these rules
+    for a second dataset without duplicating them, so both datasets get the same
+    file, mode, size, UTF-8, JSON-object and privacy checks. The defaults keep
+    the engineering caller byte-for-byte identical.
+    """
     try:
         changes = git.changed_paths(sha)
     except GitError as exc:
@@ -317,23 +334,23 @@ def inspect_submission(
 
     if not changes:
         return None, Rejection(
-            sha, "invalid_update", "commit must change exactly research-updates/incoming.json"
+            sha, "invalid_update", f"commit must change exactly {inbox_path}"
         )
-    if len(changes) != 1 or changes[0][1] != INBOX_PATH:
+    if len(changes) != 1 or changes[0][1] != inbox_path:
         touched = ", ".join(f"{status}:{path}" for status, path in changes[:5])
         return None, Rejection(
             sha,
             "invalid_update",
-            f"submission commits may only change {INBOX_PATH}; this commit touched {touched}",
+            f"submission commits may only change {inbox_path}; this commit touched {touched}",
         )
 
     try:
-        entry = git.out("ls-tree", sha, "--", INBOX_PATH)
+        entry = git.out("ls-tree", sha, "--", inbox_path)
     except GitError as exc:
         return None, Rejection(sha, "internal_error", f"cannot list submission tree: {short(exc)}")
 
     if not entry:
-        return None, Rejection(sha, "invalid_update", f"{INBOX_PATH} is not present in this commit")
+        return None, Rejection(sha, "invalid_update", f"{inbox_path} is not present in this commit")
 
     fields = entry.split()
     mode = fields[0] if fields else ""
@@ -342,7 +359,7 @@ def inspect_submission(
         return None, Rejection(sha, "invalid_update", "unexpected tree entry for the submission")
     if kind != "blob" or not mode.startswith("100"):
         return None, Rejection(
-            sha, "invalid_update", f"{INBOX_PATH} must be a regular file (mode {mode or '?'})"
+            sha, "invalid_update", f"{inbox_path} must be a regular file (mode {mode or '?'})"
         )
 
     oid = fields[2]
@@ -383,7 +400,7 @@ def inspect_submission(
     except (ValueError, TypeError) as exc:
         return None, Rejection(sha, "invalid_update", f"invalid generated_at: {short(exc)}")
 
-    errors, _warnings = validate_dataset(payload)
+    errors, _warnings = (validate or validate_dataset)(payload)
     if errors:
         return None, Rejection(
             sha,
@@ -391,7 +408,7 @@ def inspect_submission(
             f"schema validation failed: {short('; '.join(errors[:3]))}",
         )
 
-    privacy_findings = check_payload(payload, private_paths, label=INBOX_PATH)
+    privacy_findings = check_payload(payload, private_paths, label=inbox_path)
     if privacy_findings:
         return None, Rejection(
             sha, "invalid_update", f"privacy rules violated: {short('; '.join(privacy_findings[:3]))}"
@@ -400,18 +417,48 @@ def inspect_submission(
     return Submission(sha=sha, payload=payload, generated_at=generated_at), None
 
 
+class HistorySaturated(RuntimeError):
+    """The inbox has more submission commits than the scan window allows.
+
+    A fixed ``--max-count`` window silently omits older candidates, which would
+    leave a submission permanently unapplied with no signal that anything was
+    skipped. The window is therefore scanned with one extra candidate and a
+    saturated result fails loudly instead.
+    """
+
+    def __init__(self, branch: str, history: int, inbox_path: str) -> None:
+        super().__init__(
+            f"{branch} has more than {history} commits touching {inbox_path}; a wider "
+            "scan is required, so this run applied nothing. Recover with a bounded "
+            "--history (at most 500) or reconcile one known submission with "
+            "--update-commit; nothing in the inbox is deleted or rewritten."
+        )
+        self.branch = branch
+        self.history = history
+        self.inbox_path = inbox_path
+
+
 def resolve_candidates(
     git: Git,
     branch: str,
     explicit_sha: str | None,
     history: int,
+    *,
+    inbox_path: str = INBOX_PATH,
 ) -> list[str]:
     """Return submission commits, oldest first.
 
     The inbox branch is the durable queue. Its history is re-read on every run,
     so a submission is never lost when a run is queued, cancelled or fails: the
     next run reconciles whatever is still unapplied.
+
+    The scan is deliberately **not** silently truncated: ``--max-count`` returns the
+    newest ``history + 1`` matching commits (before being reversed), so receiving
+    more than ``history`` of them proves the window is saturated and
+    :class:`HistorySaturated` is raised instead of applying a partial view.
     """
+    if history < 1:
+        raise ValueError("history must be at least 1")
     git.fetch_branch(branch)
 
     if explicit_sha:
@@ -429,16 +476,18 @@ def resolve_candidates(
     raw = git.out(
         "rev-list",
         "--reverse",
-        f"--max-count={history}",
+        f"--max-count={history + 1}",
         f"refs/remotes/origin/{branch}",
         "--",
-        INBOX_PATH,
+        inbox_path,
     )
     seen: list[str] = []
     for line in raw.splitlines():
         sha = line.strip()
         if sha and sha not in seen:
             seen.append(sha)
+    if len(seen) > history:
+        raise HistorySaturated(branch, history, inbox_path)
     return seen
 
 
@@ -910,7 +959,7 @@ class Publisher:
             ),
             f"Submissions: {', '.join(sha[:12] for sha in plan.submissions[:10])}",
             "",
-            "Published by .github/workflows/update-opportunities.yml from trusted code on main.",
+            "Published by the trusted research publisher from trusted code on main.",
         ]
         return subject + "\n" + "\n".join(body)
 

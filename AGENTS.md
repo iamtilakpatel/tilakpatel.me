@@ -299,10 +299,14 @@ A resource for **fellow high-school students**, not a showcase of Tilak's achiev
 | `tools/check_privacy.py` | Shared publication guard: rejects the private repository URL, credential patterns and personal tracker keys in the dataset and in `dist/`. Enforced by `pages.yml` before every deployment and by the automated publisher before commit. Exit `1` on a leak. |
 | `tools/preflight.py` | Fail-closed preflight for the shared gate: Python version, Jinja2, Markdown, optional PyYAML, Node and the IANA time-zone database. Exit `1` when a required capability is missing. |
 | `tools/check_deploy_revision.py` | Authoritative revision guard run inside the `pages.yml` deploy job: deploy only when production still equals the artifact's revision, otherwise report `deferred`. Exit `3` when no decision is possible. |
-| `tools/publish_opportunities.py` | Trusted reconciliation engine for the unattended pipeline: `prepare` / `publish` / `verify` / `report`. Reads inbox submissions as data only. |
-| `tools/test_publish_workflow.py` | Isolated publishing tests in throwaway Git repos, plus static guards on the workflow files (permissions, action pins, step order). |
-| `.github/workflows/inbox-notify.yml` | **Untrusted** notifier for the research inbox branch. Zero permissions, no checkout, no secrets. |
-| `.github/workflows/update-opportunities.yml` | **Trusted** publisher: validates, merges, tests, builds, commits, deploys and verifies. Runs from `main` code only. |
+| `tools/publish_opportunities.py` | Shared, proven reconciliation rules (`inspect_submission`, `resolve_candidates`, `merge_chain`, `live_matches`, outcome vocabulary). Reads inbox submissions as data only. Not the production entry point; the unified publisher reuses it. |
+| `tools/publish_datasets.py` | **Trusted unified publisher** (candidate until Release B): fixed two-dataset registry, `prepare`/`publish`/`verify`/`report`, exact-base commit policy, per-dataset outcomes. |
+| `tools/test_publish_workflow.py` | Isolated publishing tests in throwaway Git repos, plus static guards on the workflow files (permissions, action pins, step order, referenced tools exist, required suites present). |
+| `tools/test_publish_datasets.py` | Isolated tests for the unified publisher: two-inbox reconciliation, deferral and revision races, history saturation, trigger identity, submission isolation, deployment-revision guard. |
+| `.github/workflows/inbox-notify.yml` | **Untrusted** notifier for `automation/opportunities-inbox`. `permissions: {}`, no checkout, no secrets. |
+| `.github/workflows/scholarships-inbox-notify.yml` | **Untrusted** notifier for `automation/scholarships-inbox`. `permissions: {}`, no checkout, no secrets. |
+| `.github/workflows/publish-research-updates.yml` | **Trusted** unified publisher (candidate until Release B): reconciles both inboxes, validates, merges, tests, builds, scans, commits, deploys the exact revision and verifies both endpoints. Runs from `main` code only. |
+| `docs/shared-publishing-design.md` | The publishing architecture, its local/remote status, the cutover sequence and the Release A / Release B inventories. |
 | `content/scholarships.json` | Canonical scholarship snapshot; **valid empty** (`records: []`) until real research exists. |
 | `research-updates/README.md` | Short submission instructions for the external research process. |
 | `templates/resources.html` | Four views, server-rendered fallback with expandable details, embedded dataset. |
@@ -329,6 +333,9 @@ A resource for **fellow high-school students**, not a showcase of Tilak's achiev
 - **Nothing from the inbox branch is ever executed.** Do not check it out, import it, build it, cache it, or add a step that runs submitted files. It is read as one JSON blob and nothing else.
 - **Every deployment passes the same gate.** `pages.yml` is shared by human pushes, manual dispatch and the automated publisher; it runs a fail-closed preflight, validates both canonical datasets, builds, runs the data/rendering/rule suites and runs `tools/check_privacy.py` against the generated `dist/` before the artifact is uploaded. Never move those checks after the upload, duplicate them, or route a deployment around that workflow.
 - **Never deploy an older revision over a newer one.** After the `pages-deploy` group is acquired, `pages.yml` compares the artifact's revision with current production. Production advanced → the deployment is refused and reported `deferred`; the newer revision's own gated deployment owns the site. A deferred publication is never reported `published`.
+- **The tested revision is the published base.** The publisher commits only on the production revision it validated; if `main` advanced at all (even a non-dataset file), it stops with `stale_or_conflict` and pushes nothing. The inbox keeps the submission for the next authorized run.
+- **Inbox history is never silently truncated.** A saturated scan window fails loudly (`stale_or_conflict`) and applies nothing. Recovery is a bounded `--history` (≤ 500) dispatch or a single validated `--update-commit`; inbox history is never deleted or rewritten.
+- **A rejected submission confines itself.** It is reported for its dataset and never withdraws valid staged work for the other dataset (or an older valid submission in the same inbox).
 - **No job that calls a reusable workflow declares its own concurrency group.** Deployment serialization lives on the `deploy` job inside `pages.yml`; nesting a caller-side group is what can make a call wait on its own run.
 - Do not invent deadlines, eligibility rules, costs, sources, verification dates or `first_discovered` values.
 
