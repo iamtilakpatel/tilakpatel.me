@@ -446,6 +446,13 @@ class PublishCase(unittest.TestCase):
 
 
 class PublicationTests(PublishCase):
+    def published_scholarship(self, cycle_id: str) -> dict:
+        """The single published record with this identity, independent of order."""
+        dataset = self.sandbox.dataset_at("refs/remotes/origin/main", SCH)
+        matches = [item for item in dataset["records"] if item["cycle_id"] == cycle_id]
+        self.assertEqual(len(matches), 1, f"{cycle_id} must be published exactly once")
+        return matches[0]
+
     def test_engineering_publication_still_publishes(self) -> None:
         before_records = len(self.sandbox.canonical(OPP)["records"])
         scholarship_before = self.sandbox.canonical_bytes(SCH)
@@ -553,9 +560,13 @@ class PublicationTests(PublishCase):
         )
 
     def test_routine_reverification_moves_no_material_provenance(self) -> None:
+        # The submitted record is located by identity: the canonical snapshot may
+        # legitimately hold records before and after this fixture, so a positional
+        # index would be asserting the dataset's size, not its provenance rules.
+        cycle_id = self.payloads.scholarship()["records"][0]["cycle_id"]
         self.sandbox.submit(SCH, self.payloads.scholarship())
         self.prepare_and_publish(datasets=SCH)
-        record = self.sandbox.dataset_at("refs/remotes/origin/main", SCH)["records"][0]
+        record = self.published_scholarship(cycle_id)
         last_updated = record["verification"]["last_updated"]
 
         reverified = self.payloads.scholarship(stamp=SCH_NEXT)
@@ -567,7 +578,7 @@ class PublicationTests(PublishCase):
         code, report, publish_output = self.publish()
         self.assertEqual(code, 0, publish_output)
 
-        published = self.sandbox.dataset_at("refs/remotes/origin/main", SCH)["records"][0]
+        published = self.published_scholarship(cycle_id)
         self.assertEqual(published["verification"]["last_updated"], last_updated)
         self.assertEqual(published["verification"]["last_verified"], "2026-12-19")
 

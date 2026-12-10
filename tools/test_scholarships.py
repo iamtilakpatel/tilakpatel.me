@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -839,6 +840,21 @@ SYNTHETIC_MARKERS = ("fixture", "fictional", "prototype")
 VERIFICATION_STATES = {"verified", "reported", "unverified", "stale"}
 
 
+def is_iso_date(value):
+    """True for a real ``YYYY-MM-DD`` calendar date, false for anything else.
+
+    The schema's ``date`` type is a date **or null**; this helper answers the
+    narrower question "is this value, if present, actually a date?"
+    """
+    if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
+        return False
+    try:
+        date(int(value[0:4]), int(value[5:7]), int(value[8:10]))
+    except ValueError:
+        return False
+    return True
+
+
 def assert_snapshot_integrity(case, dataset, label):
     """Invariants every publishable snapshot keeps, at zero, one or many records.
 
@@ -848,7 +864,11 @@ def assert_snapshot_integrity(case, dataset, label):
     case.assertEqual(dataset.get("schema_version"), "1.0", label)
     case.assertEqual(dataset.get("kind"), "snapshot", label)
     case.assertIsInstance(dataset.get("records"), list, label)
-    case.assertRegex(str(dataset.get("cycle_focus", "")), r"^[0-9]{4}(-[0-9]{4})?$", label)
+    # The schema asks for a non-empty label, not for a year range: "2026-2027" is
+    # the usual shape, not a rule.
+    focus = dataset.get("cycle_focus")
+    case.assertIsInstance(focus, str, f"{label}: cycle_focus")
+    case.assertTrue(focus.strip(), f"{label}: cycle_focus must not be blank")
 
     errors, _warnings = validate_dataset(dataset)
     case.assertEqual(errors, [], f"{label}: {errors[:3]}")
@@ -870,14 +890,32 @@ def assert_snapshot_integrity(case, dataset, label):
 
         provenance = item.get("verification") or {}
         case.assertIn(provenance.get("status"), VERIFICATION_STATES, f"{label}: {cycle_id}")
-        case.assertTrue(provenance.get("imported_at"), f"{label}: {cycle_id} imported_at")
-        if provenance.get("status") in {"verified", "reported"}:
-            case.assertTrue(
-                provenance.get("first_discovered"), f"{label}: {cycle_id} first_discovered"
-            )
+
+        # imported_at is required by the schema and the contract: a record must
+        # state when it entered the dataset.
+        case.assertTrue(
+            is_iso_date(provenance.get("imported_at")),
+            f"{label}: {cycle_id} imported_at must be a date",
+        )
+
+        # first_discovered may be null: the schema types it date-or-null and the
+        # contract forbids inventing a date when the history is unknown, so null
+        # is a truthful value rather than missing evidence. A populated date must
+        # still be a real one.
+        discovered = provenance.get("first_discovered")
+        case.assertTrue(
+            discovered is None or is_iso_date(discovered),
+            f"{label}: {cycle_id} first_discovered must be a date or null",
+        )
+
         if provenance.get("status") == "verified":
             case.assertTrue(
-                provenance.get("last_verified"), f"{label}: {cycle_id} last_verified"
+                is_iso_date(provenance.get("last_verified")),
+                f"{label}: {cycle_id} last_verified must be a date when status is verified",
+            )
+            case.assertTrue(
+                item.get("sources"),
+                f"{label}: {cycle_id} verified without an official source",
             )
 
 
@@ -921,6 +959,54 @@ class CanonicalDatasetTests(unittest.TestCase):
         assert_snapshot_integrity(self, envelope([record()]), "one")
         assert_snapshot_integrity(self, fixture_dataset(), "many")
         self.assertEqual(len(fixture_records()), 9)
+
+    def test_integrity_invariants_accept_an_unknown_first_discovered(self):
+        """A populated, valid snapshot may not know when a record was discovered.
+
+        The schema types ``verification.first_discovered`` as date-or-null and the
+        data contract forbids inventing a date when that history is unknown, so a
+        reviewed-and-verified record may legitimately carry null there.
+        """
+        unknown = record()
+        unknown["verification"].update(
+            {"status": "verified", "first_discovered": None, "last_verified": "2026-12-10"}
+        )
+        assert_snapshot_integrity(self, envelope([unknown]), "unknown-first-discovered")
+
+        malformed = record("demo-malformed")
+        malformed["verification"].update(
+            {
+                "status": "verified",
+                "first_discovered": "10 December 2026",
+                "last_verified": "2026-12-10",
+            }
+        )
+        with self.assertRaises(AssertionError):
+            assert_snapshot_integrity(
+                self, envelope([unknown, malformed]), "malformed-first-discovered"
+            )
+
+    def test_integrity_invariants_keep_required_verification_evidence(self):
+        """Allowing a null first_discovered must relax nothing else."""
+        no_source = record()
+        no_source["sources"] = []
+        no_source["verification"].update(
+            {"status": "verified", "first_discovered": None, "last_verified": "2026-12-10"}
+        )
+        with self.assertRaises(AssertionError):
+            assert_snapshot_integrity(self, envelope([no_source]), "verified-without-source")
+
+        no_import_date = record()
+        no_import_date["verification"]["imported_at"] = None
+        with self.assertRaises(AssertionError):
+            assert_snapshot_integrity(self, envelope([no_import_date]), "imported-at-null")
+
+        no_verified_date = record()
+        no_verified_date["verification"].update(
+            {"status": "verified", "first_discovered": None, "last_verified": None}
+        )
+        with self.assertRaises(AssertionError):
+            assert_snapshot_integrity(self, envelope([no_verified_date]), "verified-without-date")
 
     def test_canonical_dataset_carries_no_personal_fields(self):
         payload = json.loads(CANONICAL.read_text(encoding="utf-8"))
