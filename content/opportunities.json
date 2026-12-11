@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-10T22:39:57Z",
+  "generated_at": "2026-12-11T22:39:57Z",
   "kind": "snapshot",
   "records": [
     {
@@ -1098,8 +1098,8 @@
       "dates": {
         "deadline": "2027-02-12",
         "deadline_confidence": "confirmed",
-        "notes": "Deadline described as midnight Eastern on February 12; submit early.",
-        "opens": null,
+        "notes": "Application opened December 7, 2026; deadline February 12, 2027, midnight Eastern as stated on the program page. Orientation June 17, mentor work begins June 21; symposium August 10 in person/hybrid or August 11 remotely, per the how-to-apply page.",
+        "opens": "2026-12-07",
         "program_end": "2027-08-11",
         "program_start": "2027-06-17",
         "rolling": false
@@ -1182,9 +1182,9 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Current tuition page confirms $1,344 tuition for three credits; remote research options and nonresidential format confirmed.",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed December 7 application opening and official orientation and symposium schedule.",
         "status": "verified"
       }
     },
@@ -2580,10 +2580,15 @@
       "academic_prerequisites": {
         "notes": null,
         "recommended": [],
-        "required": []
+        "required": [
+          "B average in math and science",
+          "High school transcript",
+          "Math and science teacher recommendations",
+          "Video essay"
+        ]
       },
       "application_url": null,
-      "availability": "unknown",
+      "availability": "open_verified",
       "category": "educational_program",
       "cost": {
         "additional_costs": null,
@@ -2591,7 +2596,7 @@
         "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "$100 was reported.",
+        "notes": "$100 processing fee upon selection; supplies provided.",
         "stipend": null,
         "tuition_max": 100,
         "tuition_min": 100
@@ -2600,11 +2605,11 @@
       "cycle_id": "tennessee-evol10-2027",
       "dates": {
         "deadline": "2027-02-09",
-        "deadline_confidence": "reported",
-        "notes": "Whether the 2027 application was actually open at review time was unconfirmed.",
+        "deadline_confidence": "confirmed",
+        "notes": "Applications open; deadline February 9, references March 5, 2027.",
         "opens": null,
-        "program_end": null,
-        "program_start": null,
+        "program_end": "2027-07-23",
+        "program_start": "2027-07-18",
         "rolling": false
       },
       "deliverables": [],
@@ -2613,9 +2618,9 @@
         "prototyping"
       ],
       "duration": {
-        "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
+        "notes": "Residential program.",
+        "weeks_max": 1,
+        "weeks_min": 1
       },
       "eligibility": {
         "age_reference": "unknown",
@@ -2627,7 +2632,7 @@
         "grade_min": 10,
         "max_age": null,
         "min_age": null,
-        "notes": "Rising sophomore (reported).",
+        "notes": "Rising tenth graders; B average in math and science.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -2653,21 +2658,23 @@
       "record_type": "summer_camp",
       "relevance": {
         "level": "low",
-        "rationale": "General engineering exposure at a distance, with unresolved eligibility and availability."
+        "rationale": "Guided engineering exposure and design practice rather than sustained independent research."
       },
       "residential": {
-        "available": null,
-        "notes": null
+        "available": true,
+        "notes": "Residential campus program."
       },
       "responsibilities": [
         "Work on guided engineering projects."
       ],
       "selectivity": {
-        "evidence": null,
+        "evidence": "32 participants selected; no acceptance rate published.",
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "An engineering summer programme reported for rising sophomores, with a February 9, 2027 deadline that still needed verification.",
+      "sources": [
+        "https://tickle.utk.edu/pre-college/evol10/"
+      ],
+      "summary": "One-week residential engineering exploration and guided design challenges for rising sophomores, not an internship.",
       "tags": [
         "camp",
         "tennessee"
@@ -2676,10 +2683,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Official 2027 page confirms open application window, dates, rising sophomore eligibility, residential program and $100 processing fee.",
+        "status": "verified"
       }
     },
     {
@@ -2903,7 +2910,7 @@
         "first_discovered": null,
         "imported_at": "2026-12-08",
         "last_updated": "2026-12-09",
-        "last_verified": "2026-12-10",
+        "last_verified": "2026-12-11",
         "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
         "status": "verified"
       }
@@ -3025,36 +3032,38 @@
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
+        "cost_type": "paid",
+        "currency": "USD",
         "financial_aid": null,
-        "notes": "Cost was not stated in the reviewed material.",
+        "notes": "$750 per session includes lunch and materials; 10% discount for University of Illinois employee children.",
         "stipend": null,
-        "tuition_max": null,
-        "tuition_min": null
+        "tuition_max": 750,
+        "tuition_min": 750
       },
       "cycle": "2027",
       "cycle_id": "uic-impact-2027",
       "dates": {
         "deadline": null,
         "deadline_confidence": "expected",
-        "notes": "Applications were expected around mid-January 2027.",
+        "notes": "Registration opens mid-January 2027; identical sessions June 21–25 and August 2–6, 2027. First come, first served; no exact deadline published.",
         "opens": null,
         "program_end": null,
         "program_start": null,
         "rolling": false
       },
       "deliverables": [
-        "A design or prototype produced during the programme."
+        "Team design, build and capstone presentation."
       ],
       "disciplines": [
         "cad_simulation",
-        "prototyping"
+        "prototyping",
+        "embedded_avionics",
+        "mechanical"
       ],
       "duration": {
-        "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
+        "notes": "Weekday commuter program; 9 am–4 pm activities.",
+        "weeks_max": 1,
+        "weeks_min": 1
       },
       "eligibility": {
         "age_reference": "unknown",
@@ -3062,17 +3071,17 @@
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 12,
+        "grade_min": 10,
         "max_age": null,
         "min_age": null,
-        "notes": "The 2027 grade criteria were reported as needing confirmation.",
+        "notes": "Entering grades 10–12 in fall 2027.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "stated",
         "work_authorization": {
           "notes": null,
           "required": null
@@ -3092,21 +3101,23 @@
       "record_type": "summer_camp",
       "relevance": {
         "level": "moderate",
-        "rationale": "CAD and prototyping practice close to home, but eligibility for 2027 is unconfirmed."
+        "rationale": "Local hands-on fabrication and engineering design practice; educational program, not a research placement."
       },
       "residential": {
-        "available": null,
-        "notes": null
+        "available": false,
+        "notes": "Day program with daily drop-off and pickup."
       },
       "responsibilities": [
-        "Take part in supervised CAD and prototyping sessions."
+        "Complete hands-on skills workshops and work in a team on a capstone using prototyping tools and microcontrollers."
       ],
       "selectivity": {
-        "evidence": null,
-        "level": "unknown"
+        "evidence": "First come, first served; 30 students per session.",
+        "level": "open"
       },
-      "sources": [],
-      "summary": "A summer engineering experience at UIC built around CAD and prototyping; the 2027 grade criteria were reported as needing confirmation.",
+      "sources": [
+        "https://engineering.uic.edu/about/summer-special-programs/impact-summer-engineering-experience/"
+      ],
+      "summary": "One-week guided engineering skills and team capstone experience with fabrication tools and microcontrollers; not an internship.",
       "tags": [
         "camp",
         "cad",
@@ -3116,10 +3127,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed rising grades 10–12, two summer 2027 sessions, $750 fee, capstone and mid-January registration.",
+        "status": "verified"
       }
     },
     {
@@ -3681,20 +3692,20 @@
     },
     {
       "academic_prerequisites": {
-        "notes": null,
+        "notes": "Application includes a coding challenge and interview; accepted students complete the Creative Computation course before arrival.",
         "recommended": [],
         "required": []
       },
-      "application_url": null,
-      "availability": "open_reported",
+      "application_url": "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application",
+      "availability": "open_verified",
       "category": "mentored_research_program",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
         "cost_type": "paid",
         "currency": "USD",
-        "financial_aid": "Financial aid was reported as possible; terms not reviewed.",
-        "notes": "$6,500 tuition was reported.",
+        "financial_aid": "Need-based aid up to 90% of program costs; transportation and deposit not covered. The application instructs applicants to submit aid requests within three days of the main application and before March 18; apply early.",
+        "notes": "$6,500 includes room and board, technology access, and a $500 nonrefundable deposit.",
         "stipend": null,
         "tuition_max": 6500,
         "tuition_min": 6500
@@ -3703,11 +3714,11 @@
       "cycle_id": "wolfram-summer-research-2027",
       "dates": {
         "deadline": "2027-03-15",
-        "deadline_confidence": "reported",
-        "notes": "An earlier 18 January deadline was reported as the early round; 15 March is the regular round.",
+        "deadline_confidence": "confirmed",
+        "notes": "Application period begins in November; early decision January 18, regular decision March 15; waitlist through May 13 subject to availability.",
         "opens": null,
-        "program_end": null,
-        "program_start": null,
+        "program_end": "2027-07-17",
+        "program_start": "2027-06-28",
         "rolling": false
       },
       "deliverables": [
@@ -3717,21 +3728,21 @@
         "lab_research"
       ],
       "duration": {
-        "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
+        "notes": "Three-week in-person residential program.",
+        "weeks_max": 3,
+        "weeks_min": 3
       },
       "eligibility": {
         "age_reference": "unknown",
         "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
+          "notes": "International students accepted.",
+          "requirement": "any"
         },
         "grade_max": null,
         "grade_min": null,
         "max_age": 17,
-        "min_age": 14,
-        "notes": "Ages 14-17 were reported.",
+        "min_age": null,
+        "notes": "Applicants must be age 17 or younger on July 17, 2027. International students accepted. No minimum age stated on the reviewed 2027 application.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -3745,7 +3756,7 @@
       },
       "format": "in_person",
       "location": {
-        "city": null,
+        "city": "Waltham",
         "country": "US",
         "notes": null,
         "region": "Massachusetts",
@@ -3761,19 +3772,22 @@
       },
       "residential": {
         "available": true,
-        "notes": "A residential programme in Massachusetts was reported."
+        "notes": "Room and board included at Bentley University."
       },
       "responsibilities": [
         "Design and complete an individual computational research project."
       ],
       "selectivity": {
-        "evidence": null,
-        "level": "unknown"
+        "evidence": "Admissions page reports hundreds of qualified applicants and approximately 80 students admitted annually.",
+        "level": "competitive"
       },
       "sources": [
-        "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application"
+        "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application",
+        "https://education.wolfram.com/summer-research-high-school/",
+        "https://education.wolfram.com/summer-research-high-school/admission/",
+        "https://education.wolfram.com/summer-research-high-school/faq/"
       ],
-      "summary": "A paid, residential computational research programme where each student completes an individual project with mentorship.",
+      "summary": "Three-week residential computational research program with expert mentoring and an individual research project.",
       "tags": [
         "research",
         "computational",
@@ -3783,10 +3797,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "reported"
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed active 2027 application, age and international eligibility, residential dates, fee and documented need-based aid.",
+        "status": "verified"
       }
     },
     {
@@ -3907,23 +3921,23 @@
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
-        "financial_aid": null,
-        "notes": "Cost was not stated in the reviewed material.",
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "See program financial assistance policies; specific award unknown.",
+        "notes": "Published fee $795.",
         "stipend": null,
-        "tuition_max": null,
-        "tuition_min": null
+        "tuition_max": 795,
+        "tuition_min": 795
       },
       "cycle": "2027",
       "cycle_id": "wpi-launch-2027",
       "dates": {
-        "deadline": null,
-        "deadline_confidence": "expected",
-        "notes": "A January 2027 opening was expected; the 2027 offering itself was not confirmed.",
-        "opens": null,
-        "program_end": null,
-        "program_start": null,
+        "deadline": "2027-04-30",
+        "deadline_confidence": "confirmed",
+        "notes": "Registration opens January 7; one-week commuter program.",
+        "opens": "2027-01-07",
+        "program_end": "2027-07-02",
+        "program_start": "2027-06-28",
         "rolling": false
       },
       "deliverables": [],
@@ -3931,9 +3945,9 @@
         "aerospace"
       ],
       "duration": {
-        "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
+        "notes": "Monday–Friday 9 am–4 pm.",
+        "weeks_max": 1,
+        "weeks_min": 1
       },
       "eligibility": {
         "age_reference": "unknown",
@@ -3941,17 +3955,17 @@
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 11,
+        "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": null,
+        "notes": "Rising ninth, tenth and eleventh graders.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "stated",
         "work_authorization": {
           "notes": null,
           "required": null
@@ -3965,17 +3979,17 @@
         "region": "Massachusetts",
         "remote": false
       },
-      "official_url": "https://www.wpi.edu/academics/pre-collegiate/summer-programs",
+      "official_url": "https://www.wpi.edu/academics/pre-collegiate/summer-programs/launch",
       "organization": "Worcester Polytechnic Institute",
       "program_id": "wpi-launch",
       "record_type": "summer_camp",
       "relevance": {
         "level": "moderate",
-        "rationale": "Aerospace fundamentals in a project-based setting, if the 2027 offering runs."
+        "rationale": "Short faculty-led aerospace or robotics educational experience; not a sustained research placement."
       },
       "residential": {
-        "available": null,
-        "notes": null
+        "available": false,
+        "notes": "Commuter program."
       },
       "responsibilities": [
         "Take part in aerospace fundamentals coursework."
@@ -3984,8 +3998,10 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A pre-collegiate aerospace programme at WPI; the 2027 offering was reported as unconfirmed.",
+      "sources": [
+        "https://www.wpi.edu/academics/pre-collegiate/summer-programs/launch"
+      ],
+      "summary": "One-week commuter STEM exploration with faculty-led activities, including aerospace and robotics topics; not an internship.",
       "tags": [
         "camp",
         "aerospace",
@@ -3995,10 +4011,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed 2027 registration window, dates, $795 fee, rising grades 9–11 and commuter format.",
+        "status": "verified"
       }
     }
   ],
