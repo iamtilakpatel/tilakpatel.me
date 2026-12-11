@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "kind": "incremental",
-  "generated_at": "2026-12-10T22:39:57Z",
+  "generated_at": "2026-12-11T22:39:57Z",
   "cycle_focus": "2026-2027",
   "records": [
     {
@@ -29,8 +29,8 @@
       "dates": {
         "deadline": "2027-02-12",
         "deadline_confidence": "confirmed",
-        "notes": "Deadline described as midnight Eastern on February 12; submit early.",
-        "opens": null,
+        "notes": "Application opened December 7, 2026; deadline February 12, 2027, midnight Eastern as stated on the program page. Orientation June 17, mentor work begins June 21; symposium August 10 in person/hybrid or August 11 remotely, per the how-to-apply page.",
+        "opens": "2026-12-07",
         "program_end": "2027-08-11",
         "program_start": "2027-06-17",
         "rolling": false
@@ -113,67 +113,65 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Current tuition page confirms $1,344 tuition for three credits; remote research options and nonresidential format confirmed.",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed December 7 application opening and official orientation and symposium schedule.",
         "status": "verified"
       }
     },
     {
       "academic_prerequisites": {
-        "notes": null,
+        "notes": "Application includes a coding challenge and interview; accepted students complete the Creative Computation course before arrival.",
         "recommended": [],
         "required": []
       },
-      "application_url": null,
-      "availability": "closed",
-      "category": "competition",
+      "application_url": "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application",
+      "availability": "open_verified",
+      "category": "mentored_research_program",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "free",
+        "cost_type": "paid",
         "currency": "USD",
-        "financial_aid": null,
-        "notes": "No entry fee was identified in the reviewed material.",
+        "financial_aid": "Need-based aid up to 90% of program costs; transportation and deposit not covered. The application instructs applicants to submit aid requests within three days of the main application and before March 18; apply early.",
+        "notes": "$6,500 includes room and board, technology access, and a $500 nonrefundable deposit.",
         "stipend": null,
-        "tuition_max": null,
-        "tuition_min": null
+        "tuition_max": 6500,
+        "tuition_min": 6500
       },
-      "cycle": "2026",
-      "cycle_id": "nasa-dream-with-us-2026",
+      "cycle": "2027",
+      "cycle_id": "wolfram-summer-research-2027",
       "dates": {
-        "deadline": "2026-12-08",
+        "deadline": "2027-03-15",
         "deadline_confidence": "confirmed",
-        "notes": "Registration closed December 8, 2026. Registered teams submit January 25, 2027; finalists announced March 19 and present April 2.",
-        "opens": "2026-09-25",
-        "program_end": null,
-        "program_start": null,
+        "notes": "Application period begins in November; early decision January 18, regular decision March 15; waitlist through May 13 subject to availability.",
+        "opens": null,
+        "program_end": "2027-07-17",
+        "program_start": "2027-06-28",
         "rolling": false
       },
       "deliverables": [
-        "Aircraft fuselage design using OpenVSP",
-        "Engineering design notebook"
+        "An individual project write-up or presentation was reported."
       ],
       "disciplines": [
-        "aerospace",
-        "cad_simulation"
+        "lab_research"
       ],
       "duration": {
-        "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
+        "weeks_min": 3,
+        "weeks_max": 3,
+        "notes": "Three-week in-person residential program."
       },
       "eligibility": {
         "age_reference": "unknown",
         "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
+          "requirement": "any",
+          "notes": "International students accepted."
         },
-        "grade_max": 12,
-        "grade_min": 9,
-        "max_age": null,
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": 17,
         "min_age": null,
-        "notes": "Grades 9-12 (reported).",
+        "notes": "Applicants must be age 17 or younger on July 17, 2027. International students accepted. No minimum age stated on the reviewed 2027 application.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -185,155 +183,52 @@
           "required": null
         }
       },
-      "format": "remote",
-      "location": {
-        "city": null,
-        "country": "US",
-        "notes": null,
-        "region": null,
-        "remote": true
-      },
-      "official_url": "https://www.nasa.gov/directorates/armd/dream-with-us-high-school-design-challenge/",
-      "organization": "NASA",
-      "program_id": "nasa-dream-with-us",
-      "record_type": "competition",
-      "relevance": {
-        "level": "high",
-        "rationale": "Aerospace design work with a concrete deliverable and a public brief."
-      },
-      "residential": {
-        "available": null,
-        "notes": null
-      },
-      "responsibilities": [
-        "Design an aircraft concept against the challenge brief."
-      ],
-      "selectivity": {
-        "evidence": null,
-        "level": "unknown"
-      },
-      "sources": [
-        "https://www.nasa.gov/dream-with-us/"
-      ],
-      "summary": "NASA high-school aircraft fuselage design challenge using OpenVSP and an engineering notebook; registration deadline has passed.",
-      "tags": [
-        "competition",
-        "aerospace",
-        "nasa"
-      ],
-      "title": "NASA Dream With Us",
-      "verification": {
-        "first_discovered": null,
-        "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Official registration deadline passed; closed to new registrations, with submission deadline January 25, 2027.",
-        "status": "verified"
-      }
-    },
-    {
-      "academic_prerequisites": {
-        "notes": "Application statement and teacher recommendation required; no scientific background required.",
-        "recommended": [],
-        "required": []
-      },
-      "application_url": null,
-      "availability": "closed",
-      "category": "educational_program",
-      "cost": {
-        "additional_costs": null,
-        "application_fee": null,
-        "cost_type": "free",
-        "currency": "USD",
-        "financial_aid": null,
-        "notes": "Officially free.",
-        "stipend": null,
-        "tuition_max": null,
-        "tuition_min": 0
-      },
-      "cycle": "2027",
-      "cycle_id": "fermilab-saturday-morning-physics-2027",
-      "dates": {
-        "deadline": null,
-        "deadline_confidence": "unknown",
-        "notes": "Spring 2027 applications closed; notification December 18. Next fall program announcement generally in May. No session March 27.",
-        "opens": null,
-        "program_end": "2027-04-10",
-        "program_start": "2027-01-23",
-        "rolling": false
-      },
-      "deliverables": [],
-      "disciplines": [
-        "lab_research"
-      ],
-      "duration": {
-        "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
-      },
-      "eligibility": {
-        "age_reference": "unknown",
-        "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
-        },
-        "grade_max": null,
-        "grade_min": null,
-        "max_age": null,
-        "min_age": null,
-        "notes": "Open to high school students including home-schooled students with high-school standing; no science background required. Other restrictions not established.",
-        "residency": {
-          "notes": null,
-          "requirement": "unknown",
-          "states": []
-        },
-        "status": "conditional",
-        "work_authorization": {
-          "notes": null,
-          "required": null
-        }
-      },
       "format": "in_person",
       "location": {
-        "city": "Batavia",
+        "city": "Waltham",
         "country": "US",
         "notes": null,
-        "region": "Illinois",
+        "region": "Massachusetts",
         "remote": false
       },
-      "official_url": "https://education.fnal.gov/program/saturdaymorningphysics/",
-      "organization": "Fermi National Accelerator Laboratory",
-      "program_id": "fermilab-saturday-morning-physics",
-      "record_type": "workshop_series",
+      "official_url": "https://education.wolfram.com/summer-research-high-school/",
+      "organization": "Wolfram Research",
+      "program_id": "wolfram-summer-research",
+      "record_type": "summer_research_program",
       "relevance": {
-        "level": "low",
-        "rationale": "Free physics exposure nearby, but not engineering-practice experience."
+        "level": "moderate",
+        "rationale": "Mentored individual research, but self-funded and not specifically aerospace."
       },
       "residential": {
-        "available": null,
-        "notes": null
+        "available": true,
+        "notes": "Room and board included at Bentley University."
       },
-      "responsibilities": [],
+      "responsibilities": [
+        "Design and complete an individual computational research project."
+      ],
       "selectivity": {
-        "evidence": null,
-        "level": "unknown"
+        "level": "competitive",
+        "evidence": "Admissions page reports hundreds of qualified applicants and approximately 80 students admitted annually."
       },
       "sources": [
-        "https://education.fnal.gov/program/saturdaymorningphysics/"
+        "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application",
+        "https://education.wolfram.com/summer-research-high-school/",
+        "https://education.wolfram.com/summer-research-high-school/admission/",
+        "https://education.wolfram.com/summer-research-high-school/faq/"
       ],
-      "summary": "Free in-person Saturday physics lectures, tours and activities for high school students; spring 2027 application closed.",
+      "summary": "Three-week residential computational research program with expert mentoring and an individual research project.",
       "tags": [
-        "workshop",
-        "physics",
-        "illinois"
+        "research",
+        "computational",
+        "residential"
       ],
-      "title": "Fermilab Saturday Morning Physics",
+      "title": "Wolfram Summer Research",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Official spring 2027 application closed; January 23–April 10 session and free participation confirmed.",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed active 2027 application, age and international eligibility, residential dates, fee and documented need-based aid.",
         "status": "verified"
       }
     },
@@ -345,39 +240,42 @@
       },
       "application_url": null,
       "availability": "expected",
-      "category": "university_research",
+      "category": "educational_program",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "free",
+        "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Official program overview describes no participation cost apart from transportation, housing, meals and monetary award provided; 2027 award amount unannounced.",
+        "notes": "$750 per session includes lunch and materials; 10% discount for University of Illinois employee children.",
         "stipend": null,
-        "tuition_max": null,
-        "tuition_min": 0
+        "tuition_max": 750,
+        "tuition_min": 750
       },
       "cycle": "2027",
-      "cycle_id": "uiuc-young-scholars-2027",
+      "cycle_id": "uic-impact-2027",
       "dates": {
         "deadline": null,
         "deadline_confidence": "expected",
-        "notes": "Official page plans applications in January or February 2027; priority deadline not announced. Published 2026 program dates are not 2027 dates.",
+        "notes": "Registration opens mid-January 2027; identical sessions June 21–25 and August 2–6, 2027. First come, first served; no exact deadline published.",
         "opens": null,
         "program_end": null,
         "program_start": null,
         "rolling": false
       },
       "deliverables": [
-        "Present a research poster."
+        "Team design, build and capstone presentation."
       ],
       "disciplines": [
-        "lab_research"
+        "cad_simulation",
+        "prototyping",
+        "embedded_avionics",
+        "mechanical"
       ],
       "duration": {
-        "weeks_min": 6,
-        "weeks_max": 6,
-        "notes": "Program overview describes six weeks and 30–35 hours per week; 2027 calendar not yet announced."
+        "weeks_min": 1,
+        "weeks_max": 1,
+        "notes": "Weekday commuter program; 9 am–4 pm activities."
       },
       "eligibility": {
         "age_reference": "unknown",
@@ -389,19 +287,11 @@
         "grade_min": 10,
         "max_age": null,
         "min_age": null,
-        "notes": "Rising grade 10 per the reviewed material.",
+        "notes": "Entering grades 10–12 in fall 2027.",
         "residency": {
-          "requirement": "state",
-          "states": [
-            "Illinois",
-            "Indiana",
-            "Kentucky",
-            "Michigan",
-            "Missouri",
-            "Iowa",
-            "Wisconsin"
-          ],
-          "notes": "Rising grades 10–12 from listed Midwest states per official program page."
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
         },
         "status": "stated",
         "work_authorization": {
@@ -411,48 +301,47 @@
       },
       "format": "in_person",
       "location": {
-        "city": "Urbana",
+        "city": "Chicago",
         "country": "US",
         "notes": null,
         "region": "Illinois",
         "remote": false
       },
-      "official_url": "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research",
-      "organization": "University of Illinois Urbana-Champaign",
-      "program_id": "uiuc-young-scholars",
-      "record_type": "faculty_lab_research",
+      "official_url": "https://engineering.uic.edu/about/summer-special-programs/impact-summer-engineering-experience/",
+      "organization": "University of Illinois Chicago",
+      "program_id": "uic-impact",
+      "record_type": "summer_camp",
       "relevance": {
-        "level": "high",
-        "rationale": "Faculty-mentored research, reported as free, and aimed a year below the usual applicant pool."
+        "level": "moderate",
+        "rationale": "Local hands-on fabrication and engineering design practice; educational program, not a research placement."
       },
       "residential": {
-        "available": true,
-        "notes": "Housing provided per official program overview; 2027 logistics subject to confirmation."
+        "available": false,
+        "notes": "Day program with daily drop-off and pickup."
       },
       "responsibilities": [
-        "Join a faculty research group as a high-school participant."
+        "Complete hands-on skills workshops and work in a team on a capstone using prototyping tools and microcontrollers."
       ],
       "selectivity": {
-        "evidence": null,
-        "level": "unknown"
+        "level": "open",
+        "evidence": "First come, first served; 30 students per session."
       },
       "sources": [
-        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research/young-scholars-faqs",
-        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research"
+        "https://engineering.uic.edu/about/summer-special-programs/impact-summer-engineering-experience/"
       ],
-      "summary": "Six-week mentored STEMM research program for rising grades 10–12 from eligible Midwest states; applications planned for January or February 2027.",
+      "summary": "One-week guided engineering skills and team capstone experience with fabrication tools and microcontrollers; not an internship.",
       "tags": [
-        "research",
-        "illinois",
-        "summer"
+        "camp",
+        "cad",
+        "chicago"
       ],
-      "title": "UIUC Young Scholars",
+      "title": "UIC IMPACT",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Confirmed planned 2027 application opening and published program overview (grades, eligible states, research duration and housing).",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed rising grades 10–12, two summer 2027 sessions, $750 fee, capstone and mid-January registration.",
         "status": "verified"
       }
     },
@@ -461,47 +350,269 @@
         "notes": null,
         "recommended": [],
         "required": [
-          "Good academic standing"
+          "B average in math and science",
+          "High school transcript",
+          "Math and science teacher recommendations",
+          "Video essay"
         ]
       },
-      "application_url": "https://hillmanacademy.smapply.io/",
-      "availability": "open_reported",
+      "application_url": null,
+      "availability": "open_verified",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "$100 processing fee upon selection; supplies provided.",
+        "stipend": null,
+        "tuition_max": 100,
+        "tuition_min": 100
+      },
+      "cycle": "2027",
+      "cycle_id": "tennessee-evol10-2027",
+      "dates": {
+        "deadline": "2027-02-09",
+        "deadline_confidence": "confirmed",
+        "notes": "Applications open; deadline February 9, references March 5, 2027.",
+        "opens": null,
+        "program_end": "2027-07-23",
+        "program_start": "2027-07-18",
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "mechanical",
+        "prototyping"
+      ],
+      "duration": {
+        "weeks_min": 1,
+        "weeks_max": 1,
+        "notes": "Residential program."
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 10,
+        "grade_min": 10,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising tenth graders; B average in math and science.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Knoxville",
+        "country": "US",
+        "notes": null,
+        "region": "Tennessee",
+        "remote": false
+      },
+      "official_url": "https://tickle.utk.edu/pre-college/evol10/",
+      "organization": "University of Tennessee",
+      "program_id": "tennessee-evol10",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "low",
+        "rationale": "Guided engineering exposure and design practice rather than sustained independent research."
+      },
+      "residential": {
+        "available": true,
+        "notes": "Residential campus program."
+      },
+      "responsibilities": [
+        "Work on guided engineering projects."
+      ],
+      "selectivity": {
+        "level": "unknown",
+        "evidence": "32 participants selected; no acceptance rate published."
+      },
+      "sources": [
+        "https://tickle.utk.edu/pre-college/evol10/"
+      ],
+      "summary": "One-week residential engineering exploration and guided design challenges for rising sophomores, not an internship.",
+      "tags": [
+        "camp",
+        "tennessee"
+      ],
+      "title": "Tennessee eVOL10",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Official 2027 page confirms open application window, dates, rising sophomore eligibility, residential program and $100 processing fee.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "See program financial assistance policies; specific award unknown.",
+        "notes": "Published fee $795.",
+        "stipend": null,
+        "tuition_max": 795,
+        "tuition_min": 795
+      },
+      "cycle": "2027",
+      "cycle_id": "wpi-launch-2027",
+      "dates": {
+        "deadline": "2027-04-30",
+        "deadline_confidence": "confirmed",
+        "notes": "Registration opens January 7; one-week commuter program.",
+        "opens": "2027-01-07",
+        "program_end": "2027-07-02",
+        "program_start": "2027-06-28",
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "weeks_min": 1,
+        "weeks_max": 1,
+        "notes": "Monday–Friday 9 am–4 pm."
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 11,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising ninth, tenth and eleventh graders.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Worcester",
+        "country": "US",
+        "notes": null,
+        "region": "Massachusetts",
+        "remote": false
+      },
+      "official_url": "https://www.wpi.edu/academics/pre-collegiate/summer-programs/launch",
+      "organization": "Worcester Polytechnic Institute",
+      "program_id": "wpi-launch",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Short faculty-led aerospace or robotics educational experience; not a sustained research placement."
+      },
+      "residential": {
+        "available": false,
+        "notes": "Commuter program."
+      },
+      "responsibilities": [
+        "Take part in aerospace fundamentals coursework."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.wpi.edu/academics/pre-collegiate/summer-programs/launch"
+      ],
+      "summary": "One-week commuter STEM exploration with faculty-led activities, including aerospace and robotics topics; not an internship.",
+      "tags": [
+        "camp",
+        "aerospace",
+        "massachusetts"
+      ],
+      "title": "WPI Launch",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed 2027 registration window, dates, $795 fee, rising grades 9–11 and commuter format.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "Prior research not required.",
+        "recommended": [
+          "Programming familiarity",
+          "Relevant computer science, statistics or mathematics coursework"
+        ],
+        "required": []
+      },
+      "application_url": "https://datascience.uchicago.edu/education/internships/application/",
+      "availability": "open_verified",
       "category": "university_research",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "free",
+        "cost_type": "stipend",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Participation free; stipends available only to qualified students from underrepresented backgrounds in biomedicine; no housing.",
-        "stipend": null,
-        "tuition_max": 0,
-        "tuition_min": 0
+        "notes": "Published 2027 stipend: $5,600.",
+        "stipend": 5600,
+        "tuition_max": null,
+        "tuition_min": null
       },
       "cycle": "2027",
-      "cycle_id": "upmc-hillman-academy-2027",
+      "cycle_id": "uchicago-dsi-summer-lab-2027",
       "dates": {
-        "deadline": "2027-02-14",
+        "deadline": "2027-01-11",
         "deadline_confidence": "confirmed",
-        "notes": "Official 2027 application page says apply now; portal identifies current cycle, but active form not visible without further access.",
-        "opens": "2026-12-03",
-        "program_end": "2027-07-30",
+        "notes": "Deadline 11:59 pm Central on January 11; information session December 9, 2026 at 4 pm Central. FAQ contains a conflicting recommendation-letter date; use application page deadline.",
+        "opens": null,
+        "program_end": "2027-08-06",
         "program_start": "2027-06-14",
         "rolling": false
       },
       "deliverables": [
-        "CoSBBI scholars are encouraged to submit a research abstract to a professional meeting; specific deliverables depend on site."
+        "Research project and final poster"
       ],
       "disciplines": [
         "lab_research"
       ],
       "duration": {
-        "notes": "Full-time, approximately 30–35 research hours per week.",
-        "weeks_max": 7,
-        "weeks_min": 7
+        "notes": "Full-time, 9 am to 5 pm.",
+        "weeks_max": 8,
+        "weeks_min": 8
       },
       "eligibility": {
-        "age_reference": "program_start",
+        "age_reference": "unknown",
         "citizenship": {
           "notes": null,
           "requirement": "unknown"
@@ -509,65 +620,66 @@
         "grade_max": 12,
         "grade_min": 9,
         "max_age": null,
-        "min_age": 15,
-        "notes": "Age 15 by June 14 for computational sites; age 16 for other specified sites. Good academic standing required. Remote CoSBBI projects possible; citizenship and work authorization not established.",
+        "min_age": null,
+        "notes": "High school applicants must attend school and live year-round in the Chicago area and be able to commute. No explicit minimum age published; confirm eligibility at age 15.",
         "residency": {
-          "notes": "Out-of-region students arrange own housing.",
-          "requirement": "unknown",
+          "notes": "Chicago area year-round residence and school attendance.",
+          "requirement": "local",
           "states": []
         },
         "status": "conditional",
         "work_authorization": {
-          "notes": null,
-          "required": null
+          "notes": "US work authorization and documentation required for stipend.",
+          "required": true
         }
       },
-      "format": "unknown",
+      "format": "in_person",
       "location": {
-        "city": "Pittsburgh",
+        "city": "Chicago",
         "country": "US",
-        "notes": "Some CoSBBI projects offer remote or hybrid formats.",
-        "region": "Pennsylvania",
-        "remote": true
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
       },
-      "official_url": "https://hillmanacademy.upmc.com/apply-now/",
-      "organization": "UPMC Hillman Cancer Center / University of Pittsburgh",
-      "program_id": "upmc-hillman-academy",
+      "official_url": "https://datascience.uchicago.edu/education/summerlab/",
+      "organization": "University of Chicago Data Science Institute",
+      "program_id": "uchicago-dsi-summer-lab",
       "record_type": "faculty_lab_research",
       "relevance": {
-        "level": "moderate",
-        "rationale": "Transferable computational research skills; biomedical focus, not aerospace."
+        "level": "high",
+        "rationale": "Paid computational research with a published deadline and a defined programme."
       },
       "residential": {
         "available": false,
-        "notes": "No program housing."
+        "notes": "Housing not provided for high school students."
       },
       "responsibilities": [
-        "Conduct research with a faculty mentor on an ongoing project; computational placements may involve biomedical data analysis, machine learning, or simulation."
+        "Carry out a supervised computational research project."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://hillmanacademy.upmc.com/apply-now/",
-        "https://hillmanacademy.upmc.com/faq/",
-        "https://hillmanacademy.smapply.io/",
-        "https://hillmanacademy.upmc.com/about-us/our-research-sites/"
+        "https://datascience.uchicago.edu/education/summerlab/",
+        "https://datascience.uchicago.edu/education/summerlab/faq/",
+        "https://datascience.uchicago.edu/education/summerlab/program-details/",
+        "https://datascience.uchicago.edu/education/internships/application/"
       ],
-      "summary": "Mentored biomedical and computational research; computational placements are accessible to younger high school students.",
+      "summary": "Eight-week paid, in-person interdisciplinary computational research with a research mentor.",
       "tags": [
-        "computational research",
-        "biomedical",
-        "remote"
+        "research",
+        "data-science",
+        "stipend",
+        "chicago"
       ],
-      "title": "UPMC Hillman Academy",
+      "title": "UChicago DSI Summer Lab",
       "verification": {
-        "first_discovered": "2026-12-08",
-        "imported_at": "2026-12-09",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Official 2027 application window and free participation confirmed; portal form not independently visible.",
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-09",
+        "last_verified": "2026-12-11",
+        "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
         "status": "verified"
       }
     }
