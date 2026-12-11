@@ -1,47 +1,47 @@
 {% set cse = project.case %}
-<section class="section" id="process">
+<section class="section" id="process" aria-labelledby="process-title">
   {% if cse.process.kicker %}<span class="cs-kicker">{{ cse.process.kicker }}</span>{% endif %}
-  <h2>{{ cse.process.heading }}</h2>
+  <h2 id="process-title">{{ cse.process.heading }}</h2>
   {% if cse.process.get("intro") %}
-  <div class="cs-chapter-intro prose">
-    <p>{{ cse.process.intro }}</p>
-  </div>
+  <div class="cs-chapter-intro prose"><p>{{ cse.process.intro }}</p></div>
   {% endif %}
 
-  <div class="cs-flow" role="list">
+  <ol class="cs-flow cs-process-map">
     {% for stage in cse.process.stages %}
-    <div class="cs-node {% if stage.status == 'planned' %}cs-planned{% endif %}" role="listitem">
+    <li class="cs-node {% if stage.status == 'planned' %}cs-planned{% else %}cs-built{% endif %}">
       <div class="cs-node-top">
-        <span class="cs-num">{{ '%02d' | format(loop.index) }}</span>
-        <h4>{{ stage.title }}</h4>
-        <span class="cs-chip {% if stage.status == 'planned' %}cs-planned{% else %}cs-built{% endif %}">
-          {{ "DESIGN STAGE" if stage.status == "planned" else "BUILT" }}
-        </span>
+        <span class="cs-num" aria-hidden="true">{{ '%02d' | format(loop.index) }}</span>
+        <h3>{{ stage.title }}</h3>
       </div>
+      <span class="cs-chip {% if stage.status == 'planned' %}cs-planned{% else %}cs-built{% endif %}">
+        {{ "DESIGN STAGE · NOT BUILT" if stage.status == "planned" else "BUILT · ON THE BENCH" if cse.get('architecture') else "BUILT · WORKING" }}
+      </span>
       <p>{{ stage.text }}</p>
-    </div>
+    </li>
     {% endfor %}
-  </div>
+  </ol>
 
   {% if cse.process.get("cycle_note") %}
   <p class="cs-cycle">
     {{ cse.process.cycle_note }}
-    {% if cse.process.get("cycle_verdict") %}
-    <strong>{{ cse.process.cycle_verdict }}</strong>
-    {% endif %}
-    {% if cse.process.get("cycle_note_more") %}
-    {{ cse.process.cycle_note_more }}
-    {% endif %}
+    {% if cse.process.get("cycle_verdict") %}<strong>{{ cse.process.cycle_verdict }}</strong>{% endif %}
+    {% if cse.process.get("cycle_note_more") %}{{ cse.process.cycle_note_more }}{% endif %}
   </p>
+  {% endif %}
+
+  {% if cse.get("architecture", {}).get("src") %}
+  <figure class="cs-archive-diagram">
+    <div class="cs-archive-scroll" role="region" tabindex="0" aria-label="Original project architecture drawing; scroll horizontally to see the full design">
+      <img src="{{ cse.architecture.src }}" alt="{{ cse.architecture.alt }}" width="1940" height="602" loading="lazy" />
+    </div>
+    <figcaption>{{ cse.architecture.caption }} <a class="text-link" href="{{ cse.architecture.source_url }}" target="_blank" rel="noopener noreferrer">View the source drawing ↗</a></figcaption>
+  </figure>
   {% endif %}
 
   {% if cse.process.get("spec_rows") %}
   <div class="cs-specs">
     {% for row in cse.process.spec_rows %}
-    <div class="cs-spec-row">
-      <span class="cs-spec-key">{{ row.key }}</span>
-      <span class="cs-spec-val">{{ row.value }}</span>
-    </div>
+    <div class="cs-spec-row"><span class="cs-spec-key">{{ row.key }}</span><span class="cs-spec-val">{{ row.value }}</span></div>
     {% endfor %}
   </div>
   {% endif %}

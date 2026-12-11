@@ -77,8 +77,9 @@ class TrackerShellTests(unittest.TestCase):
         nav = re.search(r'<nav class="site-nav".*?</nav>', self.html, re.S)
         self.assertIsNotNone(nav)
         self.assertNotIn("My Tracker", nav.group(0))
-        sitemaps = list(self.dist.rglob("*sitemap*"))
-        self.assertEqual(sitemaps, [])
+        sitemap = (self.dist / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://tilakpatel.me/projects/", sitemap)
+        self.assertNotIn("/resources/", sitemap)
 
     def test_page_links_its_assets_and_embedded_public_datasets(self):
         self.assertIn('/assets/css/tracker.css', self.html)

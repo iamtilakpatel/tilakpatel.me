@@ -69,11 +69,10 @@ Use correct site-root-relative routes for site navigation on the custom domain. 
 
 ## 3. Approved visual design system
 
-- **Manrope**: headings and editorial display text.
-- **Inter**: body text and descriptions.
-- **IBM Plex Mono**: technical labels, dates, metadata, code, and short engineering callouts.
-- Established **navy/cyan** color system, grid/blueprint accents, subtle separators, deliberate whitespace, and **light + dark themes**.
-- Reuse existing CSS tokens and shared components. Do not introduce new fonts, a CSS framework, or unrelated styling conventions without approval.
+- **Schibsted Grotesk**: editorial display and body text.
+- **Spline Sans Mono**: technical labels, dates, metadata, code, and short engineering callouts.
+- Approved Personal Brand 2.0 foundation: neutral light and graphite dark themes, restrained cobalt accent, sharp editorial composition, authentic photography, and an open-loop visual signature.
+- Reuse the approved CSS tokens and shared components. Do not introduce additional fonts, a CSS framework, or unrelated styling conventions without approval.
 - Prefer readable editorial layouts over repetitive boxed cards, oversized titles, decorative dashboards, or excessive motion.
 - Keep photographic evidence authentic. Use an honest, labeled placeholder when no real project image exists; never use AI-generated or stock images as though they depict Tilak's actual work.
 
@@ -92,9 +91,9 @@ Do not create a second navigation implementation for a new page.
 
 ### Specific visual details to preserve
 
-- Homepage **“From Gears to Space Systems”** timeline: **one solid cyan vertical connector**, not dotted/dashed; six milestone circles and the active pulse/halo centered on that same axis; no second parallel track. Do not confuse this with unrelated section decorations.
+- Homepage **“From Gears to Space Systems”** timeline: **one solid cobalt vertical connector**, not dotted/dashed; six milestone circles and the active pulse/halo centered on that same axis; no second parallel track. Do not confuse this with unrelated section decorations.
 - The separate **My Journey** page has its own visual timeline; do not change it accidentally while fixing the homepage.
-- Keep the agreed Featured Engineering treatment; do not add a decorative line simply because an earlier task description assumed one existed. Verify against actual approved source/design first.
+- Keep the approved refined Concept G hierarchy for AERO-LITE and Ashtavakra. Do not restore older decorative project treatments from memory; verify against the approved prototype and current source.
 - Article text needs comfortable horizontal mobile padding (approximately **16–24 px**, depending on viewport); headings, lists, metadata, and navigation should align. Long code lines must scroll **inside code blocks**, not overflow the whole page.
 - Do not introduce **new animations that make essential content depend on JavaScript or `IntersectionObserver` activation**. Preserve existing approved animations unless the task explicitly calls for changing them. Essential content must remain readable with JavaScript disabled and with `prefers-reduced-motion` enabled; full-page captures should not show blank sections because animation callbacks never fired.
 - Sticky navigation must not cover targeted in-page headings; keep anchor/scroll offsets working.
@@ -111,7 +110,7 @@ Use the **current repository content and verified project evidence** as the prim
 - Distinguish explicitly among **OBSERVED** readings, **DESIGNED / ESTIMATED** values, and **PLANNED / UNVALIDATED** performance.
 - A particular CO₂ ppm snapshot is **not** a validated whole-system capture-efficiency measurement. Avoid implying successful full-cycle operation unless genuinely evidenced.
 - Do not present conceptual process stages as built. Preserve the existing built-versus-design-stage labels.
-- Preserve this award title exactly when referenced: **“Top Individual Award · Middle School Division · NASA Carbon Capture Challenge 2026”**.
+- Use the award terminology approved at Gate A: **“Middle School Top Individual Award”**, **“Space Center Houston Mission Innovation Challenge, Spring 2026”**, and **“AERO-LITE”**. The ceremony screen names Tilak Patel as recipient; the official winners announcement names the registered entry and school. Preserve and link both sources. The organiser is Space Center Houston; do not call this a NASA award or invent a ranking beyond the published category.
 - Do not assert unsupported space-system comparisons, absolute feasibility claims, or invented performance results.
 
 ### Ashtavakra

@@ -1,0 +1,21 @@
+<section class="cs-award-proof section" id="recognition" aria-labelledby="recognition-title">
+  <div class="cs-award-proof-copy">
+    <span class="cs-kicker">Recognition · source record</span>
+    <h2 id="recognition-title">{{ recognition.award_title }}</h2>
+    <p>Tilak Patel received this award for AERO-LITE at the {{ recognition.program }}.</p>
+    <dl>
+      <div><dt>Ceremony screen</dt><dd>{{ recognition.award_title }} · Tilak Patel</dd></div>
+      <div><dt>Published category</dt><dd>{{ recognition.published_category }}</dd></div>
+      <div><dt>Registered entry</dt><dd>{{ recognition.registered_entry }} · {{ recognition.registered_school }} at the time</dd></div>
+    </dl>
+    <p class="cs-award-links">
+      <a class="text-link" href="{{ recognition.official_pdf }}" target="_blank" rel="noopener noreferrer">{{ recognition.official_pdf_label }} ↗</a>
+      <a class="text-link" href="{{ recognition.official_url }}" target="_blank" rel="noopener noreferrer">Read it on Space Center Houston ↗</a>
+    </p>
+  </div>
+  <figure class="cs-award-figure">
+    {% import "partials/authentic_photo.html" as authentic_photo %}
+    {{ authentic_photo.render(recognition.ceremony_image, recognition.ceremony_alt, 3099, 1736, '(max-width: 700px) calc(100vw - 40px), 560px') }}
+    <figcaption>{{ recognition.ceremony_caption }}</figcaption>
+  </figure>
+</section>

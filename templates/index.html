@@ -1,182 +1,67 @@
 {% extends "base.html" %}
-{% block title %}{{ meta.author }} — Student Engineer{% endblock %}
+{% block title %}Tilak Patel — Building Robots, Exploring Space{% endblock %}
+{% block description %}Tilak Patel is a high-school freshman building robots and exploring space through engineering projects.{% endblock %}
 {% block body_page %}home{% endblock %}
 {% block content %}
+{% import "partials/authentic_photo.html" as authentic_photo %}
 
-<section class="section hero" aria-labelledby="hero-title">
-  {% include "art/hero-orbit.html" %}
-  <div class="hero-copy reveal">
-    <p class="hero-greeting">{{ home.hero.greeting }}</p>
-    <h1 id="hero-title"><span class="name-first">{{ home.hero.name_first }}</span><span class="name-last">{{ home.hero.name_last }}</span></h1>
-    <p class="hero-role">{{ home.hero.role_start }}<span class="accent">{{ home.hero.role_accent }}</span></p>
-    <p class="tagline">{{ home.hero.tagline }}</p>
-    <p class="hero-intro">{{ home.hero.intro }}</p>
-    <div class="cta-row">
-      {% for btn in home.hero.buttons %}
-      <a class="button {{ btn.style }}" href="{{ btn.url }}">{{ btn.label }}<span class="arrow" aria-hidden="true">{{ btn.arrow }}</span></a>
-      {% endfor %}
+<section class="v2-hero" aria-labelledby="hero-title">
+  <div class="v2-wrap v2-hero__grid">
+    <div class="v2-hero__text">
+      <p class="v2-hero__eyebrow">{{ meta.grade }} · {{ meta.next }}</p>
+      <p class="v2-hero__intro">{{ home.hero.v2_intro }}</p>
+      <h1 id="hero-title"><span>{{ home.hero.v2_headline_lines[0] }}</span><span>{{ home.hero.v2_headline_lines[1].rsplit(' ', 1)[0] }} <em>{{ home.hero.v2_headline_lines[1].rsplit(' ', 1)[1] }}</em></span><span>{{ home.hero.v2_headline_lines[2] }}</span></h1>
+      <p class="v2-hero__lead">{{ home.hero.v2_lead }}</p>
+      <div class="v2-actions">
+        <a class="v2-button v2-button--primary" href="#projects">See the projects <span aria-hidden="true">→</span></a>
+        <a class="v2-button v2-button--quiet" href="/projects/aero-lite/">Start with AERO-LITE <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+    <figure class="v2-hero__figure">
+      {{ authentic_photo.render(home.hero.photo, home.hero.photo_alt, 1600, 1200, '(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) 48vw, 640px', 'eager', 'high') }}
+      <figcaption><span class="v2-signature" aria-hidden="true">○──╴</span>Tilak beside an Artemis III exhibit</figcaption>
+    </figure>
   </div>
-
-  <figure class="hero-photo reveal">
-    <img src="{{ home.hero.photo }}" alt="{{ home.hero.photo_alt }}" width="1600" height="1200" fetchpriority="high" />
-  </figure>
 </section>
 
-<section class="section" id="projects" aria-labelledby="projects-title">
-  <header class="section-heading reveal">
-    <h2 id="projects-title">{{ home.featured.heading }}</h2>
-    <p class="section-note">{{ home.featured.note }}</p>
-  </header>
+<section class="v2-award" aria-labelledby="award-title">
+  <div class="v2-wrap v2-award__grid">
+    <figure class="v2-award__image">{{ authentic_photo.render(recognition.ceremony_image, recognition.ceremony_alt, 3099, 1736, '(max-width: 700px) calc(100vw - 40px), 420px') }}<figcaption class="visually-hidden">{{ recognition.ceremony_caption }}</figcaption></figure>
+    <div class="v2-award__text"><p class="v2-kicker">A moment worth sharing</p><h2 id="award-title">{{ recognition.award_title }}</h2><p>{{ recognition.program }} · {{ recognition.project }}</p><a class="v2-link" href="{{ recognition.official_pdf }}" target="_blank" rel="noopener">{{ recognition.official_pdf_label }} <span aria-hidden="true">↗</span></a></div>
+    <a class="v2-link v2-award__case-link" href="/projects/aero-lite/#recognition">See the award record <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 
-  <div class="project-grid">
+<section class="v2-section" id="projects" aria-labelledby="projects-title">
+  <div class="v2-wrap">
+    <header class="v2-section__head"><p class="v2-kicker">Selected work / 01</p><h2 id="projects-title">Questions made tangible.</h2></header>
     {% for p in home.projects %}
-    <article class="tech-card project-card {% if p.flagship %}flagship{% endif %} reveal" id="{{ p.id }}">
-      {% if p.image %}
-      <div class="project-visual photo-led">
-        <img class="project-photo" src="{{ p.image }}" alt="{{ p.image_alt }}" width="1800" height="1350" loading="lazy" />
-        <span class="photo-caption">{{ p.image_caption }}</span>
-      </div>
-      {% else %}
-      <div class="project-visual" aria-label="Schematic placeholder pending a real build photograph">
-        <div class="arm-photo-placeholder">
-          {% include "art/arm-schematic.html" %}
-          <strong>ASHTAVAKRA BUILD PHOTO TO ADD</strong>
-          <span>The final site should use a real photograph of the working arm on the bench.</span>
-        </div>
-      </div>
-      {% endif %}
-
-      <div class="project-body">
-        <div class="figure-label">{{ p.label }}</div>
-        {% if p.award_note %}
-        <div class="award-note">{{ p.award_note }}</div>
-        {% endif %}
-        {% if p.note %}
-        <div class="award-note project-note">{{ p.note }}</div>
-        {% endif %}
-        <h3>{{ p.headline }}</h3>
-        <div class="project-story">
-          <p>{{ p.description }}</p>
-        </div>
-        <div class="project-stats" aria-label="Verified {{ p.id }} project facts">
-          {% for s in p.stats %}
-          <span><strong>{{ s.num }}</strong>{{ s.text }}{% if s.qualifier %}<em class="stat-qualifier">{{ s.qualifier }}</em>{% endif %}</span>
-          {% endfor %}
-        </div>
-        <div class="card-links">
-          {% for l in p.links %}
-          {% set proj = projects.get(p.id) | default(none) %}
-          {% if not (proj and proj.get("repository_public") == false and l.url == proj.repo_url) %}
-          <a class="text-link" href="{{ l.url }}" {% if l.url.startswith('http') %}target="_blank" rel="noreferrer"{% endif %}>{{ l.label }}</a>
-          {% endif %}
-          {% endfor %}
-        </div>
-      </div>
+    {% if p.flagship %}
+    <article class="v2-feature" id="{{ p.id }}">
+      <figure class="v2-feature__media">{{ authentic_photo.render(p.image, p.image_alt, 1800, 1350, '(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) 50vw, 650px') }}<figcaption>{{ p.image_caption }}</figcaption></figure>
+      <div class="v2-feature__body"><p class="v2-kicker">Student investigation · Space systems</p><h3>{{ p.id | upper }} <span class="v2-signature" aria-hidden="true">○──╴</span></h3><p class="v2-feature__question">{{ p.headline }}</p><p>{{ p.description }}</p><p class="v2-feature__status">Two stages on the bench; release and compression remain design stages. A full cycle has not been run.</p><div class="v2-feature__links">
+        {% for l in p.links %}<a class="v2-link" href="{{ l.url }}"{% if l.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>{% endfor %}
+      </div></div>
     </article>
+    {% else %}
+    <article class="v2-arm" id="{{ p.id }}">
+      <div class="v2-arm__story"><p class="v2-kicker">Selected work / 02 · Robotics</p><h3>{{ p.id | title }}</h3><p class="v2-arm__question">{{ p.headline }}</p><p>{{ p.description }}</p><a class="v2-link" href="{{ p.links[0].url }}">Read the Ashtavakra case study <span aria-hidden="true">→</span></a></div>
+      <figure class="v2-arm__figure">{% include "art/arm-schematic.html" %}<figcaption>Illustrative Ashtavakra schematic</figcaption></figure>
+      <div class="v2-arm__next"><p class="v2-kicker">In progress</p><h4>Teaching the arm to see</h4><p>Object recognition work is underway. Vision-guided movement has not been integrated; the arm moves when Tilak controls it.</p></div>
+    </article>
+    {% endif %}
     {% endfor %}
   </div>
 </section>
 
-<section class="section" id="build-log" aria-labelledby="log-title">
-  {% include "art/build-log-schematic.html" %}
-  <header class="section-heading reveal">
-    <h2 id="log-title">{{ home.build_log.heading }}</h2>
-    <p class="section-note">{{ home.build_log.intro }}</p>
-  </header>
-  <div class="article-list">
-    {% for c in home.build_log.cards %}
-    <article class="article-card reveal">
-      <div class="card-meta">{{ c.category | upper }}</div>
-      <h3><a href="{{ c.url }}">{{ c.headline }}</a></h3>
-      <p>{{ c.excerpt }}</p>
-      <div class="article-side">
-        <span class="tag">{{ c.tag }}</span>
-        <a class="text-link" href="{{ c.url }}">{{ c.link_label }}</a>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-  <div class="block-list-more">
-    <a class="text-link" href="{{ home.build_log.all_link.url }}">{{ home.build_log.all_link.label }}</a>
-  </div>
+<section class="v2-section v2-beyond" id="beyond" aria-labelledby="beyond-title">
+  <div class="v2-wrap v2-beyond__grid"><div><p class="v2-kicker">Beyond engineering</p><h2 id="beyond-title">{{ home.beyond.heading }}</h2><p class="v2-beyond__quote">{{ home.beyond.quote }}</p></div><div class="v2-beyond__copy">{% for paragraph in home.beyond.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div></div>
 </section>
 
-<section class="section" id="timeline" aria-labelledby="timeline-title">
-  {% include "art/journey-schematic.html" %}
-  <div class="timeline-layout">
-    <header class="timeline-intro reveal">
-      <h2 id="timeline-title">{{ home.journey.heading }}</h2>
-      <p>{{ home.journey.subtitle }}</p>
-      <a class="text-link journey-link" href="{{ home.journey.link.url }}">{{ home.journey.link.label }}</a>
-    </header>
-    <div class="timeline">
-      {% for m in home.journey.milestones %}
-      <article class="timeline-item {{ m.status }} reveal">
-        {% if not loop.last %}<span class="timeline-track" aria-hidden="true"></span>{% endif %}
-        <div class="timeline-date">{{ m.date }}</div>
-        <span class="status-chip {{ m.status }}">{{ m.status_label }}</span>
-        <h3>{{ m.title }}</h3>
-        <p>{{ m.text }}</p>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<section class="v2-section" id="build-log" aria-labelledby="log-title"><div class="v2-wrap"><header class="v2-section__head"><p class="v2-kicker">Build notes</p><h2 id="log-title">{{ home.build_log.heading }}</h2></header><p class="v2-section__intro">{{ home.build_log.intro }}</p><ul class="v2-log">{% for c in home.build_log.cards %}<li><a href="/{{ c.url.lstrip('/') }}"><span class="v2-log__index">{{ '%02d' | format(loop.index) }}</span><span class="v2-log__title">{{ c.headline }}</span><span class="v2-log__tag">{{ c.tag }}</span><span aria-hidden="true">↗</span></a></li>{% endfor %}</ul><a class="v2-link v2-more" href="/blog.html">All Build Log articles <span aria-hidden="true">→</span></a></div></section>
 
-<section class="section" id="beyond" aria-labelledby="beyond-title">
-  {% include "art/beyond-schematic.html" %}
-  <header class="section-heading reveal">
-    <h2 id="beyond-title">{{ home.beyond.heading }}</h2>
-    <p class="section-note">{{ home.beyond.note }}</p>
-  </header>
-  <div class="beyond-panel reveal">
-    <p class="beyond-quote">{{ home.beyond.quote }}</p>
-    <div class="beyond-copy">
-      {% for paragraph in home.beyond.paragraphs %}
-      <p>{{ paragraph }}</p>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<section class="v2-section" id="timeline" aria-labelledby="timeline-title"><div class="v2-wrap v2-journey"><header><p class="v2-kicker">The journey</p><h2 id="timeline-title">{{ home.journey.heading }}</h2><p>{{ home.journey.subtitle }}</p><a class="v2-link" href="/about.html">Explore the complete journey <span aria-hidden="true">→</span></a></header><ol class="v2-journey__track">{% for m in home.journey.milestones %}<li class="v2-journey__step{% if m.status == 'progress' %} is-current{% endif %}"><span class="v2-journey__date">{{ m.date }}</span><h3>{{ m.title }}</h3><p>{{ m.text }}</p></li>{% endfor %}</ol></div></section>
 
-<section class="section" id="how-i-build" aria-labelledby="how-i-build-title">
-  {% include "art/process-schematic.html" %}
-  <header class="section-heading reveal">
-    <h2 id="how-i-build-title">{{ home.how_i_build.heading }}</h2>
-    <p class="section-note">{{ home.how_i_build.note }}</p>
-  </header>
-  <div class="toolbox-grid reveal">
-    {% for g in home.how_i_build.groups %}
-    <article class="tool-group">
-      <span class="tool-number">{{ g.number }}</span>
-      <h3>{{ g.title }}</h3>
-      <p>{{ g.text }}</p>
-      <div class="tool-list">
-        {% for chip in g.chips %}<span>{{ chip }}</span>{% endfor %}
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-  <p class="how-more reveal">
-    <a class="text-link" href="{{ home.how_i_build.more_link.url }}">{{ home.how_i_build.more_link.label }}</a>
-  </p>
-</section>
-
-<section class="contact reveal" id="contact" aria-labelledby="contact-title">
-  <div class="contact-inner">
-    <div>
-      <div class="eyebrow">{{ home.contact.eyebrow }}</div>
-      <h2 id="contact-title">{{ home.contact.heading }}</h2>
-      <span class="email-obfuscated">{{ home.contact.email_display }}</span>
-      <a class="email-plain" href="mailto:{{ home.contact.email }}">{{ home.contact.email }}</a>
-      <p class="copy-status" aria-live="polite"></p>
-    </div>
-    <div class="contact-actions">
-      <button class="button primary copy-email" type="button">{{ home.contact.copy_label }}</button>
-      <a class="button secondary" href="{{ home.contact.github_url }}" target="_blank" rel="noreferrer">{{ home.contact.github_label }}</a>
-    </div>
-  </div>
-</section>
+<section class="v2-contact" id="contact" aria-labelledby="contact-title"><div class="v2-wrap v2-contact__grid"><div><p class="v2-kicker">Contact</p><h2 id="contact-title">Want to compare notes?</h2><p>Email is the best way to reach me.</p></div><ul><li><a class="v2-contact__email" href="mailto:{{ home.contact.email }}">{{ home.contact.email }}</a></li><li><a class="v2-link" href="{{ home.contact.github_url }}" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">↗</span></a></li></ul></div></section>
 
 {% endblock %}

@@ -1,11 +1,15 @@
 {% extends "base.html" %}
 
 {% block title %}{{ project.title }} — {{ meta.author }}{% endblock %}
+{% block description %}{{ project.subtitle | e }}{% endblock %}
 {% block body_page %}project{% endblock %}
 
 {% block content %}
 <div class="case-project">
   {% include "partials/casestudy/hero.html" %}
+  {% if project.case.hero.get("award") %}
+  {% include "partials/casestudy/recognition.html" %}
+  {% endif %}
   {% if project.case.get("question", {}).get("paragraphs") %}
   {% include "partials/casestudy/question.html" %}
   {% endif %}
@@ -17,6 +21,9 @@
   {% if project.case.get("decision", {}).get("paragraphs") or project.case.get("decision", {}).get("key_heading") %}
   {% include "partials/casestudy/decision.html" %}
   {% endif %}
+  {% if project.case.get("contributions", {}).get("items") %}
+  {% include "partials/casestudy/contributions.html" %}
+  {% endif %}
   {% if project.case.get("process", {}).get("stages") %}
   {% include "partials/casestudy/process.html" %}
   {% endif %}
@@ -25,6 +32,9 @@
   {% endif %}
   {% if project.case.get("evidence", {}) %}
   {% include "partials/casestudy/evidence.html" %}
+  {% endif %}
+  {% if project.case.get("video", {}).get("src") and project.case.get("video", {}).get("captions") %}
+  {% include "partials/casestudy/video.html" %}
   {% endif %}
   {% if project.case.get("lessons", {}).get("items") %}
   {% include "partials/casestudy/lessons.html" %}

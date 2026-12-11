@@ -2,7 +2,7 @@
 date: August 2026
 title: How a LEGO Grabber Led Me to Build My Own Robotic Arm
 tags: [Robotics, Arduino, Engineering]
-excerpt: I started with a LEGO grabber that could not bend. A few years later, I was building my own Wi-Fi-controlled robotic arm, writing the firmware and web controller, and learning that the hardest part of robotics is often everything between "it moves" and "it works well."
+excerpt: I started with a LEGO grabber that could not bend. A few years later, I was building my own Wi-Fi-controlled robotic arm, writing the firmware and building the web controller with coding help from my dad and AI.
 slug: lego-grabber-to-robotic-arm
 ---
 
@@ -52,7 +52,7 @@ I could have used buttons or a joystick.
 
 Instead, I wanted to open a browser on my phone and control the arm over Wi-Fi.
 
-So I built my own controller using HTML, CSS, and JavaScript.
+So I built a browser controller using HTML, CSS, and JavaScript, with coding help from my dad and AI.
 
 The browser sends commands to the Arduino UNO R4 WiFi. The Arduino processes them and sends the correct movement to the motor driver.
 
@@ -96,7 +96,7 @@ That iteration became part of the project instead of something I considered a se
 
 Today, Ashtavakra is a working 6-DoF robotic arm with a gripper that I can control over Wi-Fi from a browser.
 
-The Arduino runs the motion-control firmware. The web interface is my own. The arm includes smooth movement, software calibration, speed control, reset behavior, and emergency stop.
+The Arduino runs the motion-control firmware. The web interface is part of the project too. The arm includes smooth movement, software calibration, speed control, reset behavior, and emergency stop.
 
 But I do not consider it finished.
 

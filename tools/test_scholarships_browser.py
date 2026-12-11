@@ -3,7 +3,7 @@
 
 Run with: python3 tools/test_scholarships_browser.py
 
-The harness serves the real built page (empty canonical dataset) and a second,
+The harness serves the real built page (current canonical dataset) and a second,
 temporary build rendered from the fictional fixtures in tools/scholarship_fixtures.py.
 Nothing is written into content/, dist/ or the repository: both sites are served
 from temporary directories and the fixture records never enter a published build.
@@ -70,14 +70,15 @@ def serve(root: Path):
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
 
-def build_fixture_site(destination: Path):
+def build_fixture_site(destination: Path, scholarships=None):
     data = json.loads((ROOT / "content" / "data.json").read_text(encoding="utf-8"))
     opportunities = json.loads((ROOT / "content" / "opportunities.json").read_text(encoding="utf-8"))
     with redirect_stdout(io.StringIO()):
         build.use_output(destination)
         try:
             build.clean_dist()
-            build.render_site(data, build.collect_posts(), opportunities, fixture_dataset())
+            build.render_site(data, build.collect_posts(), opportunities,
+                              scholarships if scholarships is not None else fixture_dataset())
             build.copy_assets()
         finally:
             build.use_output(build.DIST_PATH)
@@ -174,32 +175,55 @@ def main():
     fixture_site = tmp / "fixture-site"
     fixture_site.mkdir()
     build_fixture_site(fixture_site)
+    empty_site = tmp / "empty-site"
+    empty_site.mkdir()
+    empty_scholarships = fixture_dataset()
+    empty_scholarships["records"] = []
+    build_fixture_site(empty_site, empty_scholarships)
 
     dist_server, dist_url = serve(ROOT / "dist")
     fixture_server, fixture_url = serve(fixture_site)
+    empty_server, empty_url = serve(empty_site)
     browser = Browser(tmp)
 
-    empty_url = dist_url + "/resources/scholarships/"
+    canonical_url = dist_url + "/resources/scholarships/"
     fixture_page = fixture_url + "/resources/scholarships/"
+    empty_page = empty_url + "/resources/scholarships/"
+    canonical_count = len(json.loads((ROOT / "content/scholarships.json").read_text(encoding="utf-8"))["records"])
 
     try:
-        print("\n[empty canonical dataset]")
-        browser.navigate(empty_url)
-        check("no records rendered", browser.js("document.querySelectorAll('.schp-card').length"), 0)
-        check_true("empty state visible", browser.js("!document.getElementById('schp-empty').hidden"))
-        check_true(
-            "empty state is honest",
-            "No scholarship records have been published yet." in (browser.js("document.body.innerText") or ""),
-        )
-        check("no filter controls without records", browser.js("!!document.getElementById('schp-controls')"), False)
+        print("\n[current canonical dataset]")
+        browser.navigate(canonical_url)
+        check("canonical records rendered", browser.js("document.querySelectorAll('.schp-card').length"), canonical_count)
+        if canonical_count == 0:
+            check_true("empty state visible", browser.js("!document.getElementById('schp-empty').hidden"))
+            check_true(
+                "empty state is honest",
+                "No scholarship records have been published yet." in (browser.js("document.body.innerText") or ""),
+            )
+            check("no filter controls without records", browser.js("!!document.getElementById('schp-controls')"), False)
+        else:
+            check_true("nonempty canonical state", browser.js("document.getElementById('schp-empty').hidden"))
+            check("filter controls with records", browser.js("!!document.getElementById('schp-controls')"), True)
         check("noindex, nofollow", browser.js("document.querySelector('meta[name=robots]').content"), "noindex, nofollow")
         check(
             "hub navigation marks scholarships",
             browser.js("document.querySelector('.ress-hubnav [aria-current=page]').textContent.trim()"),
             "Scholarships",
         )
-        empty_errors = browser.js("JSON.stringify(window.__errors)")
-        check("no console errors", empty_errors, "[]")
+        canonical_errors = browser.js("JSON.stringify(window.__errors)")
+        check("no console errors", canonical_errors, "[]")
+
+        print("\n[isolated empty fixture]")
+        browser.navigate(empty_page)
+        check("empty fixture renders zero cards", browser.js("document.querySelectorAll('.schp-card').length"), 0)
+        check_true("empty fixture message visible", browser.js("!document.getElementById('schp-empty').hidden"))
+        check_true(
+            "empty fixture message is honest",
+            "No scholarship records have been published yet." in (browser.js("document.body.innerText") or ""),
+        )
+        check("empty fixture hides filter controls", browser.js("!!document.getElementById('schp-controls')"), False)
+        check("empty fixture remains unlisted", browser.js("document.querySelector('meta[name=robots]').content"), "noindex, nofollow")
 
         print("\n[fixture dataset]")
         browser.navigate(fixture_page)
@@ -424,6 +448,7 @@ def main():
         browser.close()
         dist_server.shutdown()
         fixture_server.shutdown()
+        empty_server.shutdown()
         shutil.rmtree(tmp, ignore_errors=True)
 
 

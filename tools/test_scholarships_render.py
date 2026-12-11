@@ -100,8 +100,9 @@ class RenderTestCase(unittest.TestCase):
         # The global portfolio navigation is unchanged and the page is not in a sitemap.
         self.assertIn("Build Log", self.page)
         self.assertIn('href="/#beyond"', self.page)
-        sitemap = list((self.tmp).rglob("sitemap*"))
-        self.assertEqual(sitemap, [])
+        sitemap = (self.tmp / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://tilakpatel.me/projects/", sitemap)
+        self.assertNotIn("/resources/", sitemap)
 
     def test_scholarship_page_uses_the_shared_design_system(self):
         self.assertIn('/assets/css/scholarships.css', self.page)

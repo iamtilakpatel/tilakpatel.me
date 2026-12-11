@@ -1,9 +1,11 @@
 {% extends "base.html" %}
+{% block description %}AERO-LITE and Ashtavakra: two student engineering projects, the decisions behind them, and what Tilak Patel is still testing.{% endblock %}
 
 {% block title %}Projects — {{ meta.author }}{% endblock %}
 {% block body_page %}projects{% endblock %}
 
 {% block content %}
+{% import "partials/authentic_photo.html" as authentic_photo %}
 
 <header class="page-header">
   <div class="container">
@@ -32,29 +34,30 @@
     {% set has_photo = idx.get("image") %}
 
     <article class="pjx-feature{% if loop.index is even %} pjx-feature--flip{% endif %}" id="pj-{{ project.slug }}">
-      <div class="pjx-visual">
+      <a class="pjx-mobile-lead" href="/projects/{{ project.slug }}/" aria-label="Open {{ project.title }} case study">
+        <span>{{ '%02d' | format(loop.index) }} / {{ '%02d' | format(project_items | length) }} · CASE STUDY</span>
+        <strong>{{ project.title }} <span aria-hidden="true">↗</span></strong>
+      </a>
+      <figure class="pjx-visual">
         {% if has_photo %}
-        <img
-          src="{{ idx.image }}"
-          alt="{{ idx.get("image_alt") | default(project.title) }}"
-          class="pjx-photo"
-        />
+        {{ authentic_photo.render(idx.image, idx.get('image_alt') | default(project.title), 1800, 1350, '(max-width: 700px) calc(100vw - 40px), 52vw', 'lazy', 'auto', 'pjx-photo') }}
+        {% if idx.get("image_caption") %}<figcaption class="pjx-visual-caption">{{ idx.image_caption }}</figcaption>{% endif %}
         {% else %}
-        <div class="arm-photo-placeholder pjx-hold">
+        <div class="pjx-hold">
           {% include "art/arm-schematic.html" %}
-          <strong>{{ idx.get("placeholder_title") | default("REAL PHOTO TO ADD") }}</strong>
-          <span>{{ idx.get("placeholder_note") | default("A real photograph of this project on the bench will replace this placeholder.") }}</span>
         </div>
+        <figcaption class="pjx-visual-caption">Illustrative Ashtavakra schematic</figcaption>
         {% endif %}
-      </div>
+      </figure>
 
       <div class="pjx-copy">
-        <span class="figure-label">{{ idx.get("domain") | default(project.tag) }}</span>
-        <h2>{{ idx.get("question") | default(project.title) }}</h2>
+        <span class="figure-label pjx-index">{{ '%02d' | format(loop.index) }} / {{ '%02d' | format(project_items | length) }} · {{ idx.get("domain") | default(project.tag) }}</span>
+        <h2>{{ project.title }}</h2>
+        {% if idx.get("question") %}<p class="pjx-question">{{ idx.question }}</p>{% endif %}
         <p class="pjx-desc">{{ project.subtitle }}</p>
 
         {% if idx.get("highlights") %}
-        <ul class="pjx-highlights" aria-label="Verified {{ project.title }} highlights">
+        <ul class="pjx-highlights" aria-label="{{ project.title }} highlights">
           {% for h in idx.highlights %}
           <li>{{ h }}</li>
           {% endfor %}
