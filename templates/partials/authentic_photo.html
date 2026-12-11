@@ -1,0 +1,7 @@
+{% macro render(src, alt, width, height, sizes, loading='lazy', priority='auto', css_class='') -%}
+{% set stem = src.rsplit('.', 1)[0] -%}
+<picture>
+  <source type="image/webp" srcset="{{ stem }}-480.webp 480w, {{ stem }}-960.webp 960w, {{ stem }}-1440.webp 1440w" sizes="{{ sizes }}" />
+  <img src="{{ src }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="{{ loading }}"{% if priority != 'auto' %} fetchpriority="{{ priority }}"{% endif %}{% if css_class %} class="{{ css_class }}"{% endif %} />
+</picture>
+{%- endmacro %}

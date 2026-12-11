@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Tilak Patel open-loop mark</title>
+  <path d="M43 11a23 23 0 1 0 0 42" fill="none" stroke="#2347c7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 32h18" fill="none" stroke="#2347c7" stroke-width="5" stroke-linecap="square"/>
+  <circle cx="42" cy="32" r="3" fill="#2347c7"/>
+</svg>

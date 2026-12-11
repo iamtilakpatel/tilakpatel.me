@@ -1,48 +1,39 @@
 {% set cse = project.case %}
-<section class="section" id="evidence">
+<section class="section" id="evidence" aria-labelledby="evidence-title">
   {% if cse.evidence.kicker %}<span class="cs-kicker">{{ cse.evidence.kicker }}</span>{% endif %}
-  <h2>{{ cse.evidence.heading }}</h2>
+  <h2 id="evidence-title">{{ cse.evidence.heading }}</h2>
   {% if cse.evidence.get("intro") %}
-  <div class="cs-chapter-intro prose">
-    <p>{{ cse.evidence.intro }}</p>
-  </div>
+  <div class="cs-chapter-intro prose"><p>{{ cse.evidence.intro }}</p></div>
   {% endif %}
 
   <div class="cs-evidence">
-    <figure class="cs-evidence-photo">
-      {% if cse.evidence.get("figure_label") %}<span class="cs-fig-label">{{ cse.evidence.figure_label }}</span>{% endif %}
-      <img src="{{ cse.hero.photo }}" alt="{{ cse.evidence.photo_alt }}" />
-      <figcaption class="cs-photo-caption">{{ cse.evidence.photo_caption }}</figcaption>
-    </figure>
+    <div class="cs-observed-reading">
+      <span class="cs-kicker">{{ cse.evidence.observed_kicker }}</span>
+      {% if cse.evidence.get("reading") %}
+      <div class="cs-reading-values" aria-label="One dashboard snapshot: cabin sensor {{ cse.evidence.reading.cabin }} parts per million; purified sensor {{ cse.evidence.reading.purified }} parts per million">
+        <div><strong>{{ cse.evidence.reading.cabin }}</strong><span>ppm · cabin sensor</span></div>
+        <span class="cs-reading-divider" aria-hidden="true">/</span>
+        <div><strong>{{ cse.evidence.reading.purified }}</strong><span>ppm · purified sensor</span></div>
+      </div>
+      <p class="cs-reading-caveat">{{ cse.evidence.reading.note }}</p>
+      {% else %}
+      <p><strong>{{ cse.evidence.observed_lead_strong }}</strong> {{ cse.evidence.observed_lead_text }}</p>
+      {% endif %}
+      {% for paragraph in cse.evidence.observed_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
 
     <div class="cs-evidence-side">
-      <div class="cs-md">
-        <div>
-          <span class="cs-kicker">{{ cse.evidence.observed_kicker }}</span>
-          <p><strong>{{ cse.evidence.observed_lead_strong }}</strong> {{ cse.evidence.observed_lead_text }}</p>
-          {% for paragraph in cse.evidence.observed_paragraphs %}
-          <p>{{ paragraph }}</p>
-          {% endfor %}
-        </div>
-        <div>
-          <span class="cs-kicker">{{ cse.evidence.designed_kicker }}</span>
-          <ul>
-            {% for item in cse.evidence.designed_items %}
-            <li><strong>{{ item.strong }}</strong> {{ item.text }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
+      <span class="cs-kicker">{{ cse.evidence.designed_kicker }}</span>
+      <ul>
+        {% for item in cse.evidence.designed_items %}
+        <li><strong>{{ item.strong }}</strong> {{ item.text }}</li>
+        {% endfor %}
+      </ul>
       {% if cse.evidence.get("missing_asset_text") %}
-      <p class="cs-missing">
-        <span class="cs-kicker">{{ cse.evidence.missing_asset_label | default("MISSING ASSET") }}</span>
-        {{ cse.evidence.missing_asset_text }}
-      </p>
+      <p class="cs-missing"><span class="cs-kicker">{{ cse.evidence.missing_asset_label | default("PROJECT NOTE") }}</span> {{ cse.evidence.missing_asset_text }}</p>
       {% endif %}
     </div>
   </div>
 
-  {% if cse.evidence.get("pull_quote") %}
-  <p class="cs-quote">&ldquo;{{ cse.evidence.pull_quote }}&rdquo;</p>
-  {% endif %}
+  {% if cse.evidence.get("pull_quote") %}<p class="cs-evidence-note">{{ cse.evidence.pull_quote }}</p>{% endif %}
 </section>

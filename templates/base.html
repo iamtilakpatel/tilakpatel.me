@@ -9,23 +9,40 @@
       name="description"
       content="{% block description %}{{ meta.author }} is a student engineer documenting robotics, electronics, and the process behind every build.{% endblock %}"
     />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png" />
-    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    {% if page != 'resources' %}
+    {% set canonical_path = '/' if page == 'index' else '/projects/' if page == 'projects' else '/about.html' if page == 'about' else '/blog.html' if page == 'blog' else '/projects/' ~ project.slug ~ '/' if page == 'project' else '/' ~ post.slug ~ '.html' if page == 'post' else '/' %}
+    {% set social_image = '/assets/images/aero-prototype-social.jpg' if (page == 'project' and project.id == 'aero_lite') or (page == 'post' and post.slug in ['capture-first-compress-later', 'i2c-debugging-hell', 'nasa-challenge-submission']) else '/assets/images/hero-photo-social.jpg' %}
+    {% set social_alt = 'Authentic AERO-LITE bench prototype and live dashboard' if social_image.endswith('aero-prototype-social.jpg') else 'Tilak Patel beside an Artemis III exhibit' %}
+    <link rel="canonical" href="https://tilakpatel.me{{ canonical_path }}" />
+    <meta property="og:type" content="{{ 'article' if page == 'post' else 'website' }}" />
+    <meta property="og:site_name" content="Tilak Patel" />
+    <meta property="og:title" content="{{ self.title() | trim | e }}" />
+    <meta property="og:description" content="{{ self.description() | trim | e }}" />
+    <meta property="og:url" content="https://tilakpatel.me{{ canonical_path }}" />
+    <meta property="og:image" content="https://tilakpatel.me{{ social_image }}" />
+    <meta property="og:image:alt" content="{{ social_alt }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% endif %}
+    <link rel="icon" type="image/svg+xml" href="/assets/images/brand-mark.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon-v2.png" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.replace('no-js', 'js');
+        var choice;
+        try { choice = localStorage.getItem('tp.theme.v2'); } catch (error) {}
+        if (choice === 'light' || choice === 'dark') root.setAttribute('data-theme', choice);
+      })();
+    </script>
     <link rel="stylesheet" href="/assets/css/style.css" />
-    <script>document.documentElement.classList.replace("no-js", "js");</script>
     {% block head %}{% endblock %}
   </head>
   <body data-page="{% block body_page %}home{% endblock %}">
     <a class="skip-link" href="#main-content">Skip to content</a>
     {% include "partials/nav.html" %}
-    <main id="main-content">{% block content %}{% endblock %}</main>
+    <main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
     {% include "partials/footer.html" %}
     <script src="/assets/js/main.js" defer></script>
   </body>

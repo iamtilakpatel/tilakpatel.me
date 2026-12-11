@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from datetime import date, datetime, timedelta
 from urllib.parse import urlsplit
+from xml.sax.saxutils import escape as xml_escape
 
 try:
     from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -219,6 +220,26 @@ def copy_assets():
             dst = DIST / "assets" / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
+
+
+def write_discovery_files(posts, project_items):
+    """List only indexed portfolio routes; Resources Hub stays unlisted."""
+    origin = "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+    routes = ["/", "/projects/", "/about.html", "/blog.html"]
+    routes.extend(f"/projects/{project['slug']}/" for project in project_items)
+    routes.extend(f"/{post['slug']}.html" for post in posts)
+    urls = "\n".join(
+        f"  <url><loc>{xml_escape(origin + route)}</loc></url>" for route in routes
+    )
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding="utf-8",
+    )
+    (DIST / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
 
 def load_opportunities():
@@ -595,6 +616,7 @@ def render_site(data, posts, dataset, scholarships):
     tracker_dir.mkdir(parents=True, exist_ok=True)
     (tracker_dir / "index.html").write_text(tracker_html, encoding="utf-8")
     print("  ✓ resources/tracker/index.html")
+    write_discovery_files(posts, project_items)
 
 
 # ── main ──

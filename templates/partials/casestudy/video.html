@@ -1,0 +1,13 @@
+{% set vid = project.case.video %}
+<section class="section cs-video" id="video-overview" aria-labelledby="video-title">
+  <div>
+    <span class="cs-kicker">Project introduction</span>
+    <h2 id="video-title">The submission film</h2>
+    <p>{{ vid.caption | default('Narration for the project submission. It describes the idea; it is not a test result.') }}</p>
+  </div>
+  <video controls preload="none" playsinline poster="{{ vid.poster }}" width="1280" height="720">
+    <source src="{{ vid.src }}" type="video/mp4" />
+    <track kind="captions" src="{{ vid.captions }}" srclang="en" label="English" default />
+    Your browser cannot play this film. <a href="{{ vid.src }}">Open the MP4 directly</a>.
+  </video>
+</section>

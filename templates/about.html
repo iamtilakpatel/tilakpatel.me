@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% block title %}My Journey — {{ meta.author }}{% endblock %}
+{% block description %}How Tilak Patel's early LEGO and Arduino projects led to robotics and a student investigation of CO₂ management for future space habitats.{% endblock %}
 {% block body_page %}about{% endblock %}
 
 {% block content %}
+{% import "partials/authentic_photo.html" as authentic_photo %}
 
 <header class="page-header">
   <div class="container jrny-header">
@@ -18,7 +20,8 @@
     </div>
     {% if about.get("portrait") %}
     <figure class="jrny-portrait">
-      <img src="{{ about.portrait.src }}" alt="{{ about.portrait.alt }}" width="560" height="420" loading="lazy" />
+      {{ authentic_photo.render(about.portrait.src, about.portrait.alt, 1600, 1200, '(max-width: 700px) calc(100vw - 40px), 560px', 'eager') }}
+      <figcaption class="jrny-portrait-caption">Tilak Patel</figcaption>
     </figure>
     {% endif %}
   </div>
@@ -68,7 +71,7 @@
           {% if item.get("art") %}
           <figure class="jrny-visual{% if loop.index is even %} jrny-visual--flip{% endif %}">
             {% if item.art.type == "image" %}
-            <img src="{{ item.art.src }}" alt="{{ item.art.alt }}" loading="lazy" />
+            {{ authentic_photo.render(item.art.src, item.art.alt, 1800, 1350, '(max-width: 700px) calc(100vw - 40px), 520px') }}
             {% elif item.art.type == "include" %}
             <div class="jrny-art">{% include item.art.template %}</div>
             {% endif %}
@@ -91,7 +94,7 @@
     <div class="jrny-beliefs">
       {% for b in about.beliefs %}
       <div class="jrny-belief">
-        <span class="jrny-belief-icon" aria-hidden="true">{{ b.icon }}</span>
+        <span class="jrny-belief-num" aria-hidden="true">{{ '%02d' | format(loop.index) }}</span>
         <h3>{{ b.title }}</h3>
         <p>{{ b.text }}</p>
       </div>

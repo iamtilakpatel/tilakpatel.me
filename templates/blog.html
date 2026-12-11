@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Build Log — {{ meta.author }}{% endblock %}
+{% block description %}Tilak Patel's original notes on robotics, AERO-LITE, debugging, design decisions, and what he learned while building.{% endblock %}
 {% block body_page %}blog{% endblock %}
 
 {% block content %}
@@ -38,10 +39,10 @@
         {% if category %}<span class="blg-cat">{{ category }}</span>{% endif %}
       </div>
       <div class="blg-row-body">
-        <h2>{{ post.title }}</h2>
+        <h2><a class="blg-title-link" href="/{{ post.slug }}.html">{{ post.title }}</a></h2>
         <p class="blg-excerpt">{{ post.excerpt }}</p>
         <div class="blg-row-foot">
-          <a class="text-link" href="{{ post.slug }}.html">{{ blog.get("read_label") | default("Read the build log →") }}</a>
+          <a class="text-link" href="/{{ post.slug }}.html" aria-label="Read {{ post.title }}">{{ blog.get("read_label") | default("Read the build log →") }}</a>
           {% for t in post.tags %}
           <span class="blg-tag">{{ t }}</span>
           {% endfor %}
