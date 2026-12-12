@@ -1,8 +1,160 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-11T00:00:44Z",
+  "generated_at": "2026-12-12T00:00:45Z",
   "kind": "snapshot",
   "records": [
+    {
+      "application": {
+        "availability": "open_verified",
+        "deadline": "2027-06-07",
+        "deadline_confidence": "confirmed",
+        "deadline_time": "23:59",
+        "deadline_timezone": "America/New_York",
+        "essays": [],
+        "interviews": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "AI-generated submissions are prohibited. One entry per category; up to seven categories.",
+        "opens": null,
+        "portfolio": {
+          "notes": "Creative work, including interactive and multimedia projects.",
+          "required": true
+        },
+        "process": "Submit original creative work and accompanying reflection through the official portal.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Original submission in an eligible category",
+            "Written reflection",
+            "Adult sponsor contact",
+            "Citations where applicable"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [],
+        "selection_criteria": [
+          "Theme relevance",
+          "Originality and imagination",
+          "Craftsmanship and accuracy",
+          "Compliance with category requirements"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": "https://bowseat.secure-platform.com/a/page/home/submit-blue-planet-awareness",
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Cash prizes by category and division; group awards are divided evenly among members. Winners announced November 2027; exact payment date not stated.",
+        "disbursement_timing": "immediate",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 1000,
+        "min_per_recipient": 50,
+        "permitted_uses": [
+          "unrestricted cash"
+        ],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "other_monetary_award",
+      "costs": {
+        "application_fee": 0,
+        "currency": "USD",
+        "notes": null,
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "bow-seat-blue-planet-awareness-2027",
+      "disciplines": [
+        "environmental_science",
+        "computer_science"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "unknown",
+        "age_rule": "Age at entry: junior 11–14, senior 15–18.",
+        "citizenship": {
+          "notes": "International contest.",
+          "requirement": "any"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": 18,
+        "max_grade": null,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": 11,
+        "min_grade": null,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Special prizes have separate eligibility criteria.",
+        "other": [
+          "Must not have started college or university.",
+          "Adult sponsor required.",
+          "Original work created during the 2026–27 academic year.",
+          "Group entries permitted; all group members must meet age limits.",
+          "Parent or guardian consent required for entrants under 13."
+        ],
+        "residency": {
+          "countries": [],
+          "notes": "Worldwide middle or high school students or equivalent homeschool.",
+          "requirement": "any",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://bowseat.org/programs/blue-planet-awareness-contest/contest-overview/",
+      "organization": "Bow Seat Creative Action for Conservation",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Interactive multimedia permits original software projects communicating environmental science and evidence."
+      },
+      "scholarship_id": "bow-seat-blue-planet-awareness",
+      "sources": [
+        "https://bowseat.org/programs/blue-planet-awareness-contest/contest-overview/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/rules-eligibility/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/awards/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/how-to-enter/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/faqs/",
+        "https://bowseat.secure-platform.com/a/page/home/submit-blue-planet-awareness",
+        "https://www.mass.gov/info-details/cz-mail-november-2026"
+      ],
+      "summary": "International creative competition about environmental disinformation, including interactive multimedia submissions and cash awards.",
+      "tags": [],
+      "title": "Blue Planet Awareness Contest",
+      "verification": {
+        "first_discovered": "2026-12-10",
+        "imported_at": "2026-12-12",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
     {
       "application": {
         "availability": "conditional",
@@ -923,6 +1075,164 @@
         "imported_at": "2026-12-10",
         "last_updated": "2026-12-10",
         "last_verified": "2026-12-10",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
+        "deadline": "2026-12-15",
+        "deadline_confidence": "confirmed",
+        "deadline_time": "17:00",
+        "deadline_timezone": "America/New_York",
+        "essays": [],
+        "interviews": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Project runs February 15–May 14, 2027; final report due May 21, 2027. Application fee not stated on public pages.",
+        "opens": "2026-10-06",
+        "portfolio": {
+          "notes": null,
+          "required": null
+        },
+        "process": "Create verified membership account; submit proposal and budget with adviser and principal acknowledgements.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Problem statement",
+            "Proposed solution",
+            "Detailed project plan and budget",
+            "Adviser acknowledgement",
+            "Principal acknowledgement"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [
+          {
+            "deadline": "2026-12-08",
+            "deadline_time": "17:00",
+            "deadline_timezone": "America/New_York",
+            "name": "Priority application",
+            "notes": "Priority window has passed; last-call applications remain open.",
+            "opens": "2026-10-06"
+          }
+        ],
+        "selection_criteria": [
+          "Community impact",
+          "Feasibility",
+          "Student leadership",
+          "Prior success and sustainability for legacy grants"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": "https://webportalapp.com/sp/npa_studentservicegrants",
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Standard grants up to $1,000; legacy grants up to $3,000 for projects previously implemented successfully. Funds sent to the school in early February 2027, not directly to the student; unused funds returned. One grant per cycle; eligible students may reapply in a future cycle.",
+        "disbursement_timing": "immediate",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 3000,
+        "min_per_recipient": 200,
+        "permitted_uses": [
+          "approved youth-led community service project expenses"
+        ],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": 500000
+      },
+      "category": "educational_grant",
+      "costs": {
+        "application_fee": null,
+        "currency": null,
+        "notes": null,
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "npa-student-service-grants-2027",
+      "disciplines": [
+        "any_field"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "unknown",
+        "age_rule": null,
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": 18,
+        "max_grade": null,
+        "membership": {
+          "notes": "Current verified member of NHS, NJHS or NASC-affiliated student council at a school with active program membership.",
+          "required": true
+        },
+        "min_age": 13,
+        "min_grade": null,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": null,
+        "other": [
+          "Adviser verifies membership.",
+          "Adviser and principal acknowledgement forms required.",
+          "One student applicant leads the project.",
+          "Legacy applicants must have participated in successful prior implementation."
+        ],
+        "residency": {
+          "countries": [
+            "US"
+          ],
+          "notes": "US schools and US-based projects only.",
+          "requirement": "national",
+          "states": []
+        },
+        "status": "conditional"
+      },
+      "official_url": "https://nasc.principals.org/leadership-development/nassp-student-service-grants/",
+      "organization": "National Principals Association / National Association of Student Councils",
+      "relevance": {
+        "level": "high",
+        "rationale": "Can fund student-led engineering outreach, technical education or other community projects with measurable impact."
+      },
+      "scholarship_id": "npa-student-service-grants",
+      "sources": [
+        "https://nasc.principals.org/leadership-development/nassp-student-service-grants/",
+        "https://nasc.principals.org/leadership-development/nassp-student-service-grants/nassp-student-service-grants-faqs/",
+        "https://webportalapp.com/sp/npa_studentservicegrants"
+      ],
+      "summary": "Competitive funding for youth-led service projects addressing US community needs, with standard and legacy grant tiers.",
+      "tags": [],
+      "title": "Student Service Grants",
+      "verification": {
+        "first_discovered": "2026-12-11",
+        "imported_at": "2026-12-12",
+        "last_updated": "2026-12-11",
+        "last_verified": "2026-12-11",
         "material_change": null,
         "status": "verified"
       }
