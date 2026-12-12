@@ -1,42 +1,37 @@
 {
   "schema_version": "1.0",
   "kind": "incremental",
-  "generated_at": "2026-12-11T00:00:44Z",
+  "generated_at": "2026-12-12T00:00:45Z",
   "cycle_focus": "2026-2027",
   "records": [
     {
-      "scholarship_id": "ecybermission",
-      "cycle_id": "ecybermission-2027",
+      "scholarship_id": "bow-seat-blue-planet-awareness",
+      "cycle_id": "bow-seat-blue-planet-awareness-2027",
       "cycle": "2027",
-      "title": "eCYBERMISSION",
-      "organization": "Army STEM / National Science Teaching Association",
-      "category": "robotics_research",
+      "title": "Blue Planet Awareness Contest",
+      "organization": "Bow Seat Creative Action for Conservation",
+      "category": "other_monetary_award",
       "disciplines": [
-        "general_stem",
-        "robotics",
-        "prototyping",
-        "lab_research"
+        "environmental_science",
+        "computer_science"
       ],
-      "summary": "Team-based research and engineering design competition addressing a community problem, with cash prizes at state, regional and national levels.",
-      "tags": [
-        "stem",
-        "research",
-        "team-competition"
-      ],
-      "official_url": "https://www.ecybermission.com/",
-      "application_url": "https://www.ecybermission.com/Student/Registration",
+      "summary": "International creative competition about environmental disinformation, including interactive multimedia submissions and cash awards.",
+      "tags": [],
+      "official_url": "https://bowseat.org/programs/blue-planet-awareness-contest/contest-overview/",
+      "application_url": "https://bowseat.secure-platform.com/a/page/home/submit-blue-planet-awareness",
       "sources": [
-        "https://www.ecybermission.com/",
-        "https://www.ecybermission.com/ImportantDates",
-        "https://www.ecybermission.com/Prizes",
-        "https://www.ecybermission.com/CompetitionRules",
-        "https://www.ecybermission.com/VirtualJudging",
-        "https://www.nsta.org/competitions-and-awards"
+        "https://bowseat.org/programs/blue-planet-awareness-contest/contest-overview/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/rules-eligibility/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/awards/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/how-to-enter/",
+        "https://bowseat.org/programs/blue-planet-awareness-contest/faqs/",
+        "https://bowseat.secure-platform.com/a/page/home/submit-blue-planet-awareness",
+        "https://www.mass.gov/info-details/cz-mail-november-2026"
       ],
       "award": {
         "currency": "USD",
-        "min_per_recipient": 250,
-        "max_per_recipient": 5000,
+        "min_per_recipient": 50,
+        "max_per_recipient": 1000,
         "recipients": null,
         "total_program_funding": null,
         "basis": "one_time",
@@ -44,9 +39,11 @@
         "renewal_years": null,
         "max_lifetime_amount": null,
         "renewal_requirements": null,
-        "permitted_uses": [],
+        "permitted_uses": [
+          "unrestricted cash"
+        ],
         "disbursement_timing": "immediate",
-        "disbursement_restrictions": "Cumulative cash awards per winning student: state second $250, state first $500, regional finalist $1,000, regional winner $2,000, national winner $5,000. Regional winners also receive a funded national event trip. Actual payout date not specified."
+        "disbursement_restrictions": "Cash prizes by category and division; group awards are divided evenly among members. Winners announced November 2027; exact payment date not stated."
       },
       "costs": {
         "currency": "USD",
@@ -55,168 +52,13 @@
         "notes": null
       },
       "eligibility": {
-        "status": "conditional",
-        "min_age": null,
-        "max_age": null,
+        "status": "stated",
+        "min_age": 11,
+        "max_age": 18,
         "age_reference": "unknown",
-        "age_rule": null,
-        "min_grade": 6,
-        "max_grade": 9,
-        "graduation_years": [],
-        "gpa_requirement": {
-          "min": null,
-          "scale": null,
-          "notes": null
-        },
-        "coursework": [],
-        "residency": {
-          "requirement": "unknown",
-          "states": [],
-          "countries": [],
-          "notes": null
-        },
-        "citizenship": {
-          "requirement": "unknown",
-          "notes": "Cash awards require U.S. citizenship or documented lawful permanent residence, a valid Social Security number and required tax documentation."
-        },
-        "financial_need": {
-          "required": null,
-          "notes": null
-        },
-        "membership": {
-          "required": null,
-          "notes": null
-        },
-        "nomination": {
-          "required": null,
-          "notes": null
-        },
-        "academic_interests": [],
-        "other": [
-          "Team of 2–4 students with an adult advisor.",
-          "Research must start on or after April 1, 2026.",
-          "Potential winning teams undergo eligibility validation."
-        ],
-        "exceptions": [],
-        "notes": null
-      },
-      "application": {
-        "availability": "open_verified",
-        "opens": "2026-08-12",
-        "deadline": "2027-02-24",
-        "deadline_time": null,
-        "deadline_timezone": null,
-        "deadline_confidence": "confirmed",
-        "rolling": false,
-        "rounds": [
-          {
-            "name": "Mission Folder submission",
-            "opens": null,
-            "deadline": "2027-03-03",
-            "deadline_time": null,
-            "deadline_timezone": null,
-            "notes": "Registration must be completed first."
-          }
-        ],
-        "process": "Register students and advisor, investigate a local problem using science or engineering, and submit a Mission Folder online.",
-        "requirements": {
-          "mandatory": [
-            "Team registration",
-            "Adult team advisor",
-            "Mission Folder documenting original research or design"
-          ],
-          "optional": []
-        },
-        "essays": [],
-        "recommendations": {
-          "count": null,
-          "notes": null
-        },
-        "transcript": {
-          "required": null,
-          "notes": null
-        },
-        "portfolio": {
-          "required": true,
-          "notes": "Mission Folder with project documentation."
-        },
-        "interviews": {
-          "required": null,
-          "notes": null
-        },
-        "selection_criteria": [
-          "Scientific inquiry or engineering design rubric",
-          "Community problem",
-          "Virtual judging score at least 300 for award eligibility"
-        ],
-        "notes": "Registration deadline February 24; project submission March 3. Deadline clock time not established. Teacher mini-grant application closed November 11."
-      },
-      "verification": {
-        "status": "verified",
-        "first_discovered": "2026-12-10",
-        "imported_at": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "last_updated": "2026-12-10",
-        "material_change": null
-      },
-      "relevance": {
-        "level": "high",
-        "rationale": "Strong fit for hands-on STEM design, prototyping and experimental evidence; ninth grade is the highest eligible grade."
-      }
-    },
-    {
-      "scholarship_id": "cspan-studentcam",
-      "cycle_id": "cspan-studentcam-2027",
-      "cycle": "2027",
-      "title": "C-SPAN StudentCam Documentary Competition",
-      "organization": "C-SPAN",
-      "category": "other_monetary_award",
-      "disciplines": [
-        "any_field"
-      ],
-      "summary": "Original student documentary competition exploring a public policy issue, with cash awards for winning films.",
-      "tags": [
-        "documentary",
-        "civic-research",
-        "cash-prize"
-      ],
-      "official_url": "https://www.studentcam.org/",
-      "application_url": "https://airtable.com/appWUFrfNtoz08eOG/pagcKkQ9f0qBv7cLN/form",
-      "sources": [
-        "https://www.studentcam.org/",
-        "https://www.studentcam.org/rules/",
-        "https://www.studentcam.org/prizes/",
-        "https://www.studentcam.org/for-students/"
-      ],
-      "award": {
-        "currency": "USD",
-        "min_per_recipient": null,
-        "max_per_recipient": 5000,
-        "recipients": null,
-        "total_program_funding": 100000,
-        "basis": "one_time",
-        "annual_renewal_amount": null,
-        "renewal_years": null,
-        "max_lifetime_amount": null,
-        "renewal_requirements": null,
-        "permitted_uses": [],
-        "disbursement_timing": "immediate",
-        "disbursement_restrictions": "Primary student awards are $250–$5,000 per entry; divided evenly for teams. 150 student documentary awards, plus separate teacher awards; total program pool includes teachers. Awards over $600 require tax documentation and a Social Security number. Actual payment date not specified."
-      },
-      "costs": {
-        "currency": null,
-        "application_fee": null,
-        "other_costs": null,
-        "notes": null
-      },
-      "eligibility": {
-        "status": "conditional",
-        "min_age": null,
-        "max_age": null,
-        "age_reference": "unknown",
-        "age_rule": null,
-        "min_grade": 6,
-        "max_grade": 12,
+        "age_rule": "Age at entry: junior 11–14, senior 15–18.",
+        "min_grade": null,
+        "max_grade": null,
         "graduation_years": [],
         "gpa_requirement": {
           "min": null,
@@ -228,11 +70,11 @@
           "requirement": "any",
           "states": [],
           "countries": [],
-          "notes": "U.S. school students and international students in equivalent grades are eligible; international entrants must be age 18 or younger."
+          "notes": "Worldwide middle or high school students or equivalent homeschool."
         },
         "citizenship": {
-          "requirement": "unknown",
-          "notes": null
+          "requirement": "any",
+          "notes": "International contest."
         },
         "financial_need": {
           "required": null,
@@ -248,31 +90,31 @@
         },
         "academic_interests": [],
         "other": [
-          "Individual or team of up to three.",
-          "Parent or guardian release for minors.",
-          "Sponsor employee and trustee family exclusions.",
-          "AI-generated or AI-edited documentary material is restricted under the rules."
+          "Must not have started college or university.",
+          "Adult sponsor required.",
+          "Original work created during the 2026–27 academic year.",
+          "Group entries permitted; all group members must meet age limits.",
+          "Parent or guardian consent required for entrants under 13."
         ],
         "exceptions": [],
-        "notes": null
+        "notes": "Special prizes have separate eligibility criteria."
       },
       "application": {
         "availability": "open_verified",
         "opens": null,
-        "deadline": "2027-01-20",
+        "deadline": "2027-06-07",
         "deadline_time": "23:59",
-        "deadline_timezone": "America/Los_Angeles",
+        "deadline_timezone": "America/New_York",
         "deadline_confidence": "confirmed",
         "rolling": false,
         "rounds": [],
-        "process": "Produce an original five- to six-minute documentary, upload it to a video host and submit the link through the official entry form.",
+        "process": "Submit original creative work and accompanying reflection through the official portal.",
         "requirements": {
           "mandatory": [
-            "Original documentary",
-            "Relevant C-SPAN footage",
-            "Citations or end credits",
-            "Entry form",
-            "Parent or guardian release for minors"
+            "Original submission in an eligible category",
+            "Written reflection",
+            "Adult sponsor contact",
+            "Citations where applicable"
           ],
           "optional": []
         },
@@ -287,89 +129,83 @@
         },
         "portfolio": {
           "required": true,
-          "notes": "Original documentary."
+          "notes": "Creative work, including interactive and multimedia projects."
         },
         "interviews": {
           "required": null,
           "notes": null
         },
         "selection_criteria": [
-          "Research and topic coverage",
-          "Creativity and expression",
-          "Relevant C-SPAN footage",
-          "Balanced presentation of viewpoints"
+          "Theme relevance",
+          "Originality and imagination",
+          "Craftsmanship and accuracy",
+          "Compliance with category requirements"
         ],
-        "notes": "2027 theme asks students to envision their first speech as a new member of Congress. Opening date and fee not established in reviewed official pages."
+        "notes": "AI-generated submissions are prohibited. One entry per category; up to seven categories."
       },
       "verification": {
         "status": "verified",
         "first_discovered": "2026-12-10",
-        "imported_at": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "last_updated": "2026-12-10",
+        "imported_at": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "last_updated": "2026-12-11",
         "material_change": null
       },
       "relevance": {
         "level": "moderate",
-        "rationale": "Supports research communication and analysis of science or engineering policy."
+        "rationale": "Interactive multimedia permits original software projects communicating environmental science and evidence."
       }
     },
     {
-      "scholarship_id": "toshiba-exploravision",
-      "cycle_id": "toshiba-exploravision-2027",
+      "scholarship_id": "npa-student-service-grants",
+      "cycle_id": "npa-student-service-grants-2027",
       "cycle": "2027",
-      "title": "Toshiba/NSTA ExploraVision",
-      "organization": "Toshiba and National Science Teaching Association",
-      "category": "stem_engineering",
+      "title": "Student Service Grants",
+      "organization": "National Principals Association / National Association of Student Councils",
+      "category": "educational_grant",
       "disciplines": [
-        "general_stem",
-        "prototyping",
-        "lab_research"
+        "any_field"
       ],
-      "summary": "Team research competition envisioning how an existing technology might evolve at least ten years in the future.",
-      "tags": [
-        "stem",
-        "innovation",
-        "team-competition"
-      ],
-      "official_url": "https://www.exploravision.org/",
-      "application_url": null,
+      "summary": "Competitive funding for youth-led service projects addressing US community needs, with standard and legacy grant tiers.",
+      "tags": [],
+      "official_url": "https://nasc.principals.org/leadership-development/nassp-student-service-grants/",
+      "application_url": "https://webportalapp.com/sp/npa_studentservicegrants",
       "sources": [
-        "https://www.exploravision.org/",
-        "https://www.exploravision.org/rules-requirements/",
-        "https://www.exploravision.org/prizes/",
-        "https://www.exploravision.org/faqs/",
-        "https://www.nsta.org/competitions-and-awards"
+        "https://nasc.principals.org/leadership-development/nassp-student-service-grants/",
+        "https://nasc.principals.org/leadership-development/nassp-student-service-grants/nassp-student-service-grants-faqs/",
+        "https://webportalapp.com/sp/npa_studentservicegrants"
       ],
       "award": {
         "currency": "USD",
-        "min_per_recipient": 2500,
-        "max_per_recipient": 5000,
+        "min_per_recipient": 200,
+        "max_per_recipient": 3000,
         "recipients": null,
-        "total_program_funding": null,
+        "total_program_funding": 500000,
         "basis": "one_time",
         "annual_renewal_amount": null,
         "renewal_years": null,
         "max_lifetime_amount": null,
         "renewal_requirements": null,
-        "permitted_uses": [],
-        "disbursement_timing": "mixed",
-        "disbursement_restrictions": "National second and first prize students may choose $2,500 or $5,000 cash or 529 contribution respectively, or $5,000 or $10,000 Series EE bond at maturity. Four first-place and four second-place teams. Canadian winners receive equivalent cash. Amount fields reflect cash value; bond maturity amounts are different."
+        "permitted_uses": [
+          "approved youth-led community service project expenses"
+        ],
+        "disbursement_timing": "immediate",
+        "disbursement_restrictions": "Standard grants up to $1,000; legacy grants up to $3,000 for projects previously implemented successfully. Funds sent to the school in early February 2027, not directly to the student; unused funds returned. One grant per cycle; eligible students may reapply in a future cycle."
       },
       "costs": {
-        "currency": "USD",
-        "application_fee": 0,
+        "currency": null,
+        "application_fee": null,
         "other_costs": null,
         "notes": null
       },
       "eligibility": {
         "status": "conditional",
-        "min_age": null,
-        "max_age": 21,
+        "min_age": 13,
+        "max_age": 18,
         "age_reference": "unknown",
         "age_rule": null,
         "min_grade": null,
-        "max_grade": 12,
+        "max_grade": null,
         "graduation_years": [],
         "gpa_requirement": {
           "min": null,
@@ -381,172 +217,21 @@
           "requirement": "national",
           "states": [],
           "countries": [
-            "US",
-            "CA"
+            "US"
           ],
-          "notes": "U.S., Canada, U.S. territories and DoWEA schools abroad; full-time K–12 enrollment."
+          "notes": "US schools and US-based projects only."
         },
         "citizenship": {
           "requirement": "unknown",
-          "notes": "All team members must be U.S. or Canadian citizens to advance as regional or national winners and receive associated prizes."
+          "notes": null
         },
         "financial_need": {
           "required": null,
           "notes": null
         },
         "membership": {
-          "required": null,
-          "notes": null
-        },
-        "nomination": {
-          "required": null,
-          "notes": null
-        },
-        "academic_interests": [],
-        "other": [
-          "Teams of 2–4 with a coach age 21 or older.",
-          "Previously prize-winning projects prohibited.",
-          "Prior ExploraVision regional/national finalists must form a new team under published rules."
-        ],
-        "exceptions": [],
-        "notes": null
-      },
-      "application": {
-        "availability": "open_verified",
-        "opens": null,
-        "deadline": "2027-01-27",
-        "deadline_time": "20:00",
-        "deadline_timezone": "America/New_York",
-        "deadline_confidence": "confirmed",
-        "rolling": false,
-        "rounds": [],
-        "process": "Coach registers via official site and submits the research project online.",
-        "requirements": {
-          "mandatory": [
-            "Title",
-            "Abstract (150 words maximum)",
-            "Project description (11 pages maximum)",
-            "Bibliography",
-            "Technology launch flyer"
-          ],
-          "optional": []
-        },
-        "essays": [],
-        "recommendations": {
-          "count": null,
-          "notes": null
-        },
-        "transcript": {
-          "required": null,
-          "notes": null
-        },
-        "portfolio": {
           "required": true,
-          "notes": "Written research and technology launch flyer."
-        },
-        "interviews": {
-          "required": null,
-          "notes": null
-        },
-        "selection_criteria": [
-          "Research",
-          "Future technology concept",
-          "Originality",
-          "Compliance with judging rubric"
-        ],
-        "notes": "Registration link is on official homepage; opening date not re-established. Actual award receipt date not specified."
-      },
-      "verification": {
-        "status": "verified",
-        "first_discovered": "2026-12-09",
-        "imported_at": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "last_updated": "2026-12-10",
-        "material_change": null
-      },
-      "relevance": {
-        "level": "high",
-        "rationale": "Supports technically grounded future technology research and engineering communication."
-      }
-    },
-    {
-      "scholarship_id": "diamond-challenge",
-      "cycle_id": "diamond-challenge-2027",
-      "cycle": "2027",
-      "title": "Diamond Challenge",
-      "organization": "University of Delaware Horn Entrepreneurship",
-      "category": "innovation_entrepreneurship",
-      "disciplines": [
-        "any_field"
-      ],
-      "summary": "International high school competition for original business or social venture concepts, with team prizes supporting ventures or higher education.",
-      "tags": [
-        "innovation",
-        "entrepreneurship",
-        "team-competition"
-      ],
-      "official_url": "https://diamondchallenge.org/competition/",
-      "application_url": "https://diamondchallenge.secure-platform.com/a",
-      "sources": [
-        "https://diamondchallenge.org/competition/",
-        "https://diamondchallenge.secure-platform.com/a"
-      ],
-      "award": {
-        "currency": "USD",
-        "min_per_recipient": null,
-        "max_per_recipient": null,
-        "recipients": null,
-        "total_program_funding": 100000,
-        "basis": "one_time",
-        "annual_renewal_amount": null,
-        "renewal_years": null,
-        "max_lifetime_amount": null,
-        "renewal_requirements": null,
-        "permitted_uses": [
-          "Venture development",
-          "Higher education"
-        ],
-        "disbursement_timing": "unknown",
-        "disbursement_restrictions": "Grand prizes are $12,000, $8,000 and $4,500 per team in each of two tracks (six team awards). Funds paid to registered venture or evenly divided among team members. No individual award amount is promised. Additional topical prizes exist."
-      },
-      "costs": {
-        "currency": null,
-        "application_fee": null,
-        "other_costs": null,
-        "notes": "Official competition materials describe free resources; exact application fee and finalist travel costs were not established."
-      },
-      "eligibility": {
-        "status": "stated",
-        "min_age": 14,
-        "max_age": 18,
-        "age_reference": "application_deadline",
-        "age_rule": null,
-        "min_grade": 9,
-        "max_grade": 12,
-        "graduation_years": [],
-        "gpa_requirement": {
-          "min": null,
-          "scale": null,
-          "notes": null
-        },
-        "coursework": [],
-        "residency": {
-          "requirement": "any",
-          "states": [],
-          "countries": [],
-          "notes": "International high school teams accepted."
-        },
-        "citizenship": {
-          "requirement": "any",
-          "notes": null
-        },
-        "financial_need": {
-          "required": null,
-          "notes": null
-        },
-        "membership": {
-          "required": null,
-          "notes": null
+          "notes": "Current verified member of NHS, NJHS or NASC-affiliated student council at a school with active program membership."
         },
         "nomination": {
           "required": null,
@@ -554,28 +239,40 @@
         },
         "academic_interests": [],
         "other": [
-          "Teams of 2–4 with adult advisor age 21 or older.",
-          "Concept must not have generated more than $100,000 in total revenue before deadline.",
-          "Prior final-round concepts cannot be resubmitted."
+          "Adviser verifies membership.",
+          "Adviser and principal acknowledgement forms required.",
+          "One student applicant leads the project.",
+          "Legacy applicants must have participated in successful prior implementation."
         ],
         "exceptions": [],
         "notes": null
       },
       "application": {
         "availability": "open_verified",
-        "opens": "2026-09-16",
-        "deadline": "2027-01-14",
+        "opens": "2026-10-06",
+        "deadline": "2026-12-15",
         "deadline_time": "17:00",
         "deadline_timezone": "America/New_York",
         "deadline_confidence": "confirmed",
         "rolling": false,
-        "rounds": [],
-        "process": "Select a business or social innovation track; submit concept narrative and introductory video; advancing teams pitch and finalists attend the summit.",
+        "rounds": [
+          {
+            "name": "Priority application",
+            "opens": "2026-10-06",
+            "deadline": "2026-12-08",
+            "deadline_time": "17:00",
+            "deadline_timezone": "America/New_York",
+            "notes": "Priority window has passed; last-call applications remain open."
+          }
+        ],
+        "process": "Create verified membership account; submit proposal and budget with adviser and principal acknowledgements.",
         "requirements": {
           "mandatory": [
-            "Team and adult advisor",
-            "3–5 page written concept narrative",
-            "60-second introductory video"
+            "Problem statement",
+            "Proposed solution",
+            "Detailed project plan and budget",
+            "Adviser acknowledgement",
+            "Principal acknowledgement"
           ],
           "optional": []
         },
@@ -589,32 +286,32 @@
           "notes": null
         },
         "portfolio": {
-          "required": true,
-          "notes": "Original venture concept and pitch materials."
+          "required": null,
+          "notes": null
         },
         "interviews": {
           "required": null,
           "notes": null
         },
         "selection_criteria": [
-          "Problem and customer or beneficiary",
-          "Value proposition",
-          "Economics and sustainability",
-          "Evidence of progress"
+          "Community impact",
+          "Feasibility",
+          "Student leadership",
+          "Prior success and sustainability for legacy grants"
         ],
-        "notes": null
+        "notes": "Project runs February 15–May 14, 2027; final report due May 21, 2027. Application fee not stated on public pages."
       },
       "verification": {
         "status": "verified",
-        "first_discovered": "2026-12-09",
-        "imported_at": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "last_updated": "2026-12-10",
+        "first_discovered": "2026-12-11",
+        "imported_at": "2026-12-11",
+        "last_verified": "2026-12-11",
+        "last_updated": "2026-12-11",
         "material_change": null
       },
       "relevance": {
         "level": "high",
-        "rationale": "An avenue for turning an engineering prototype into a validated venture."
+        "rationale": "Can fund student-led engineering outreach, technical education or other community projects with measurable impact."
       }
     }
   ]
