@@ -1,9 +1,559 @@
 {
   "schema_version": "2.0",
   "kind": "incremental",
-  "generated_at": "2026-12-11T22:39:57Z",
+  "generated_at": "2026-12-12T22:39:57Z",
   "cycle_focus": "2026-2027",
   "records": [
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "watch",
+      "category": "employment_internship",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "stipend",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official program lists free participation with stipend; amount varies by placement.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "aeop-research-internships-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Openings vary by host site; no eligible opening was verified.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "General Army STEM internship program includes grades 9–12; host-site age, eligibility, and current individual listings not verified. Interactive search results were not available in the reviewed page.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://armystem.us/internships/search-opportunities",
+      "organization": "Army Educational Outreach Program",
+      "program_id": "aeop-research-internships",
+      "record_type": "internship",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Funded lab research in principle, but no verified opening was found."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in a laboratory as a funded intern, depending on the host site."
+      ],
+      "selectivity": {
+        "level": "competitive",
+        "evidence": "Official overview describes the positions as highly competitive; no acceptance rate supplied."
+      },
+      "sources": [
+        "https://armystem.us/internships",
+        "https://armystem.us/internships/search-opportunities"
+      ],
+      "summary": "Army STEM research placements with qualified mentors at Army and partner university labs; current site-specific high-school openings remain unverified.",
+      "tags": [
+        "internship",
+        "research",
+        "funded"
+      ],
+      "title": "AEOP research internships",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed new official opportunity portal, general high-school grades and stipend; no specific current opening verified.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "conditional",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "unknown",
+        "currency": null,
+        "financial_aid": null,
+        "notes": "ACS Project SEED placements are paid for eligible participants; terms for direct inquiries are not published.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "purdue-canepa-lab-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": "Direct inquiry; no application window was published in the reviewed material.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Official lab invites high-school summer research inquiries directly to the professor, or via ACS Project SEED where eligible. Minimum age, individual acceptance, funding and availability remain unconfirmed.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "West Lafayette",
+        "country": "US",
+        "notes": null,
+        "region": "Indiana",
+        "remote": false
+      },
+      "official_url": "https://caneparesearch.org/misc/join-our-team/",
+      "organization": "Purdue University",
+      "program_id": "purdue-canepa-lab",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Real faculty lab with a computational focus, but no published student application process."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Contribute to faculty-supervised computational materials research related to energy storage and conversion, subject to project availability."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://caneparesearch.org/misc/join-our-team/"
+      ],
+      "summary": "Faculty lab hosts high-school summer researchers through ACS Project SEED and direct faculty inquiries; no confirmed open seat or deadline.",
+      "tags": [
+        "research",
+        "materials",
+        "indiana"
+      ],
+      "title": "Purdue Canepa Lab",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed official high-school direct inquiry and ACS Project SEED routes.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": [
+          "High school GPA 3.5 or equivalent"
+        ]
+      },
+      "application_url": "https://lsu.qualtrics.com/jfe/form/SV_6sYDgKI91f5kwLQ",
+      "availability": "open_reported",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official program states interns are unpaid.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "lsu-engineering-research-2027",
+      "dates": {
+        "deadline": "2027-02-05",
+        "deadline_confidence": "confirmed",
+        "notes": "Official 2027 application link posted; JavaScript-only form could not be independently inspected.",
+        "opens": "2026-12-01",
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Research project and expected regional science fair participation."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "15–20 hours per week, 120–140 hours total.",
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 11,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "At least 15, currently in grades 9–11, GPA 3.5 or equivalent; local high school students sought.",
+        "residency": {
+          "notes": "Official program seeks qualified local high-school students.",
+          "requirement": "local",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Baton Rouge",
+        "country": "US",
+        "notes": null,
+        "region": "Louisiana",
+        "remote": false
+      },
+      "official_url": "https://lsu.edu/eng/future/summer-camps/hssrprogram.php",
+      "organization": "Louisiana State University",
+      "program_id": "lsu-engineering-research",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Genuine lab research, though the reported local-student restriction limits who it fits."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work in an engineering lab alongside university researchers."
+      ],
+      "selectivity": {
+        "level": "competitive",
+        "evidence": "Provider describes selection as highly competitive with limited positions."
+      },
+      "sources": [
+        "https://lsu.edu/eng/future/summer-camps/hssrprogram.php",
+        "https://lsu.qualtrics.com/jfe/form/SV_6sYDgKI91f5kwLQ"
+      ],
+      "summary": "Unpaid engineering research under faculty and student mentors for local high-school students; 2027 application link posted.",
+      "tags": [
+        "research",
+        "louisiana",
+        "local"
+      ],
+      "title": "LSU Engineering Research",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed age, grade, GPA, local restriction, official application window and project commitments.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "rolling",
+      "category": "community_organization",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "High school student membership dues are $0.",
+        "stipend": null,
+        "tuition_max": 0,
+        "tuition_min": 0
+      },
+      "cycle": "ongoing",
+      "cycle_id": "aiaa-ongoing",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": true
+      },
+      "deliverables": [],
+      "disciplines": [
+        "aerospace"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "High school students active in STEM or STEAM educational programs and considering aerospace careers.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.aiaa.org/membership/types-of-membership/high-school-student-membership/",
+      "organization": "American Institute of Aeronautics and Astronautics",
+      "program_id": "aiaa",
+      "record_type": "club_organization",
+      "relevance": {
+        "level": "low",
+        "rationale": "Useful for people and events, but not a programme with a project deliverable."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Join as a student member and take part in society activities."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.aiaa.org/membership/types-of-membership/high-school-student-membership/",
+        "https://aiaa.org/membership/join-or-renew-your-aiaa-membership/Membership-Dues/"
+      ],
+      "summary": "Free high-school membership in the aerospace professional society, including educational resources and community access.",
+      "tags": [
+        "society",
+        "aerospace",
+        "membership"
+      ],
+      "title": "AIAA",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed free high-school membership and official eligibility.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "closed",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official FAQ confirms $195 team registration, with additional materials costs possible.",
+        "stipend": null,
+        "tuition_max": 195,
+        "tuition_min": 195
+      },
+      "cycle": "2026",
+      "cycle_id": "american-rocketry-challenge-2026",
+      "dates": {
+        "deadline": "2026-12-06",
+        "deadline_confidence": "confirmed",
+        "notes": "2027 competition registration closed December 6, 2026 at 11:59 PM Eastern; next-cycle opening not established.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A competition rocket and flight results."
+      ],
+      "disciplines": [
+        "rocketry_propulsion",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Team and age requirements were not reviewed in detail.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "unknown",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://www.rocketrychallenge.org/",
+      "organization": "Aerospace Industries Association",
+      "program_id": "american-rocketry-challenge",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Direct rocket design and testing, and the closest match to this site's own rocketry work."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Design, build, and test a model rocket as a team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.rocketrychallenge.org/faq/"
+      ],
+      "summary": "A model-rocketry design and flight competition whose registration closed on December 6, 2026; kept in the dataset as a next-cycle reference.",
+      "tags": [
+        "competition",
+        "rocketry",
+        "closed"
+      ],
+      "title": "American Rocketry Challenge",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Official FAQ confirms closed registration and $195 team registration.",
+        "status": "verified"
+      }
+    },
     {
       "academic_prerequisites": {
         "notes": "No minimum GPA or transcript required at application stage.",
@@ -114,455 +664,8 @@
         "first_discovered": null,
         "imported_at": "2026-12-08",
         "last_updated": "2026-12-11",
-        "last_verified": "2026-12-11",
+        "last_verified": "2026-12-12",
         "material_change": "Confirmed December 7 application opening and official orientation and symposium schedule.",
-        "status": "verified"
-      }
-    },
-    {
-      "academic_prerequisites": {
-        "notes": "Application includes a coding challenge and interview; accepted students complete the Creative Computation course before arrival.",
-        "recommended": [],
-        "required": []
-      },
-      "application_url": "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application",
-      "availability": "open_verified",
-      "category": "mentored_research_program",
-      "cost": {
-        "additional_costs": null,
-        "application_fee": null,
-        "cost_type": "paid",
-        "currency": "USD",
-        "financial_aid": "Need-based aid up to 90% of program costs; transportation and deposit not covered. The application instructs applicants to submit aid requests within three days of the main application and before March 18; apply early.",
-        "notes": "$6,500 includes room and board, technology access, and a $500 nonrefundable deposit.",
-        "stipend": null,
-        "tuition_max": 6500,
-        "tuition_min": 6500
-      },
-      "cycle": "2027",
-      "cycle_id": "wolfram-summer-research-2027",
-      "dates": {
-        "deadline": "2027-03-15",
-        "deadline_confidence": "confirmed",
-        "notes": "Application period begins in November; early decision January 18, regular decision March 15; waitlist through May 13 subject to availability.",
-        "opens": null,
-        "program_end": "2027-07-17",
-        "program_start": "2027-06-28",
-        "rolling": false
-      },
-      "deliverables": [
-        "An individual project write-up or presentation was reported."
-      ],
-      "disciplines": [
-        "lab_research"
-      ],
-      "duration": {
-        "weeks_min": 3,
-        "weeks_max": 3,
-        "notes": "Three-week in-person residential program."
-      },
-      "eligibility": {
-        "age_reference": "unknown",
-        "citizenship": {
-          "requirement": "any",
-          "notes": "International students accepted."
-        },
-        "grade_max": null,
-        "grade_min": null,
-        "max_age": 17,
-        "min_age": null,
-        "notes": "Applicants must be age 17 or younger on July 17, 2027. International students accepted. No minimum age stated on the reviewed 2027 application.",
-        "residency": {
-          "notes": null,
-          "requirement": "unknown",
-          "states": []
-        },
-        "status": "stated",
-        "work_authorization": {
-          "notes": null,
-          "required": null
-        }
-      },
-      "format": "in_person",
-      "location": {
-        "city": "Waltham",
-        "country": "US",
-        "notes": null,
-        "region": "Massachusetts",
-        "remote": false
-      },
-      "official_url": "https://education.wolfram.com/summer-research-high-school/",
-      "organization": "Wolfram Research",
-      "program_id": "wolfram-summer-research",
-      "record_type": "summer_research_program",
-      "relevance": {
-        "level": "moderate",
-        "rationale": "Mentored individual research, but self-funded and not specifically aerospace."
-      },
-      "residential": {
-        "available": true,
-        "notes": "Room and board included at Bentley University."
-      },
-      "responsibilities": [
-        "Design and complete an individual computational research project."
-      ],
-      "selectivity": {
-        "level": "competitive",
-        "evidence": "Admissions page reports hundreds of qualified applicants and approximately 80 students admitted annually."
-      },
-      "sources": [
-        "https://www.wolframcloud.com/obj/summercamp/WSRP/2027/Application",
-        "https://education.wolfram.com/summer-research-high-school/",
-        "https://education.wolfram.com/summer-research-high-school/admission/",
-        "https://education.wolfram.com/summer-research-high-school/faq/"
-      ],
-      "summary": "Three-week residential computational research program with expert mentoring and an individual research project.",
-      "tags": [
-        "research",
-        "computational",
-        "residential"
-      ],
-      "title": "Wolfram Summer Research",
-      "verification": {
-        "first_discovered": null,
-        "imported_at": "2026-12-08",
-        "last_updated": "2026-12-11",
-        "last_verified": "2026-12-11",
-        "material_change": "Confirmed active 2027 application, age and international eligibility, residential dates, fee and documented need-based aid.",
-        "status": "verified"
-      }
-    },
-    {
-      "academic_prerequisites": {
-        "notes": null,
-        "recommended": [],
-        "required": []
-      },
-      "application_url": null,
-      "availability": "expected",
-      "category": "educational_program",
-      "cost": {
-        "additional_costs": null,
-        "application_fee": null,
-        "cost_type": "paid",
-        "currency": "USD",
-        "financial_aid": null,
-        "notes": "$750 per session includes lunch and materials; 10% discount for University of Illinois employee children.",
-        "stipend": null,
-        "tuition_max": 750,
-        "tuition_min": 750
-      },
-      "cycle": "2027",
-      "cycle_id": "uic-impact-2027",
-      "dates": {
-        "deadline": null,
-        "deadline_confidence": "expected",
-        "notes": "Registration opens mid-January 2027; identical sessions June 21–25 and August 2–6, 2027. First come, first served; no exact deadline published.",
-        "opens": null,
-        "program_end": null,
-        "program_start": null,
-        "rolling": false
-      },
-      "deliverables": [
-        "Team design, build and capstone presentation."
-      ],
-      "disciplines": [
-        "cad_simulation",
-        "prototyping",
-        "embedded_avionics",
-        "mechanical"
-      ],
-      "duration": {
-        "weeks_min": 1,
-        "weeks_max": 1,
-        "notes": "Weekday commuter program; 9 am–4 pm activities."
-      },
-      "eligibility": {
-        "age_reference": "unknown",
-        "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
-        },
-        "grade_max": 12,
-        "grade_min": 10,
-        "max_age": null,
-        "min_age": null,
-        "notes": "Entering grades 10–12 in fall 2027.",
-        "residency": {
-          "notes": null,
-          "requirement": "unknown",
-          "states": []
-        },
-        "status": "stated",
-        "work_authorization": {
-          "notes": null,
-          "required": null
-        }
-      },
-      "format": "in_person",
-      "location": {
-        "city": "Chicago",
-        "country": "US",
-        "notes": null,
-        "region": "Illinois",
-        "remote": false
-      },
-      "official_url": "https://engineering.uic.edu/about/summer-special-programs/impact-summer-engineering-experience/",
-      "organization": "University of Illinois Chicago",
-      "program_id": "uic-impact",
-      "record_type": "summer_camp",
-      "relevance": {
-        "level": "moderate",
-        "rationale": "Local hands-on fabrication and engineering design practice; educational program, not a research placement."
-      },
-      "residential": {
-        "available": false,
-        "notes": "Day program with daily drop-off and pickup."
-      },
-      "responsibilities": [
-        "Complete hands-on skills workshops and work in a team on a capstone using prototyping tools and microcontrollers."
-      ],
-      "selectivity": {
-        "level": "open",
-        "evidence": "First come, first served; 30 students per session."
-      },
-      "sources": [
-        "https://engineering.uic.edu/about/summer-special-programs/impact-summer-engineering-experience/"
-      ],
-      "summary": "One-week guided engineering skills and team capstone experience with fabrication tools and microcontrollers; not an internship.",
-      "tags": [
-        "camp",
-        "cad",
-        "chicago"
-      ],
-      "title": "UIC IMPACT",
-      "verification": {
-        "first_discovered": null,
-        "imported_at": "2026-12-08",
-        "last_updated": "2026-12-11",
-        "last_verified": "2026-12-11",
-        "material_change": "Confirmed rising grades 10–12, two summer 2027 sessions, $750 fee, capstone and mid-January registration.",
-        "status": "verified"
-      }
-    },
-    {
-      "academic_prerequisites": {
-        "notes": null,
-        "recommended": [],
-        "required": [
-          "B average in math and science",
-          "High school transcript",
-          "Math and science teacher recommendations",
-          "Video essay"
-        ]
-      },
-      "application_url": null,
-      "availability": "open_verified",
-      "category": "educational_program",
-      "cost": {
-        "additional_costs": null,
-        "application_fee": null,
-        "cost_type": "paid",
-        "currency": "USD",
-        "financial_aid": null,
-        "notes": "$100 processing fee upon selection; supplies provided.",
-        "stipend": null,
-        "tuition_max": 100,
-        "tuition_min": 100
-      },
-      "cycle": "2027",
-      "cycle_id": "tennessee-evol10-2027",
-      "dates": {
-        "deadline": "2027-02-09",
-        "deadline_confidence": "confirmed",
-        "notes": "Applications open; deadline February 9, references March 5, 2027.",
-        "opens": null,
-        "program_end": "2027-07-23",
-        "program_start": "2027-07-18",
-        "rolling": false
-      },
-      "deliverables": [],
-      "disciplines": [
-        "mechanical",
-        "prototyping"
-      ],
-      "duration": {
-        "weeks_min": 1,
-        "weeks_max": 1,
-        "notes": "Residential program."
-      },
-      "eligibility": {
-        "age_reference": "unknown",
-        "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
-        },
-        "grade_max": 10,
-        "grade_min": 10,
-        "max_age": null,
-        "min_age": null,
-        "notes": "Rising tenth graders; B average in math and science.",
-        "residency": {
-          "notes": null,
-          "requirement": "unknown",
-          "states": []
-        },
-        "status": "stated",
-        "work_authorization": {
-          "notes": null,
-          "required": null
-        }
-      },
-      "format": "in_person",
-      "location": {
-        "city": "Knoxville",
-        "country": "US",
-        "notes": null,
-        "region": "Tennessee",
-        "remote": false
-      },
-      "official_url": "https://tickle.utk.edu/pre-college/evol10/",
-      "organization": "University of Tennessee",
-      "program_id": "tennessee-evol10",
-      "record_type": "summer_camp",
-      "relevance": {
-        "level": "low",
-        "rationale": "Guided engineering exposure and design practice rather than sustained independent research."
-      },
-      "residential": {
-        "available": true,
-        "notes": "Residential campus program."
-      },
-      "responsibilities": [
-        "Work on guided engineering projects."
-      ],
-      "selectivity": {
-        "level": "unknown",
-        "evidence": "32 participants selected; no acceptance rate published."
-      },
-      "sources": [
-        "https://tickle.utk.edu/pre-college/evol10/"
-      ],
-      "summary": "One-week residential engineering exploration and guided design challenges for rising sophomores, not an internship.",
-      "tags": [
-        "camp",
-        "tennessee"
-      ],
-      "title": "Tennessee eVOL10",
-      "verification": {
-        "first_discovered": null,
-        "imported_at": "2026-12-08",
-        "last_updated": "2026-12-11",
-        "last_verified": "2026-12-11",
-        "material_change": "Official 2027 page confirms open application window, dates, rising sophomore eligibility, residential program and $100 processing fee.",
-        "status": "verified"
-      }
-    },
-    {
-      "academic_prerequisites": {
-        "notes": null,
-        "recommended": [],
-        "required": []
-      },
-      "application_url": null,
-      "availability": "expected",
-      "category": "educational_program",
-      "cost": {
-        "additional_costs": null,
-        "application_fee": null,
-        "cost_type": "paid",
-        "currency": "USD",
-        "financial_aid": "See program financial assistance policies; specific award unknown.",
-        "notes": "Published fee $795.",
-        "stipend": null,
-        "tuition_max": 795,
-        "tuition_min": 795
-      },
-      "cycle": "2027",
-      "cycle_id": "wpi-launch-2027",
-      "dates": {
-        "deadline": "2027-04-30",
-        "deadline_confidence": "confirmed",
-        "notes": "Registration opens January 7; one-week commuter program.",
-        "opens": "2027-01-07",
-        "program_end": "2027-07-02",
-        "program_start": "2027-06-28",
-        "rolling": false
-      },
-      "deliverables": [],
-      "disciplines": [
-        "aerospace"
-      ],
-      "duration": {
-        "weeks_min": 1,
-        "weeks_max": 1,
-        "notes": "Monday–Friday 9 am–4 pm."
-      },
-      "eligibility": {
-        "age_reference": "unknown",
-        "citizenship": {
-          "notes": null,
-          "requirement": "unknown"
-        },
-        "grade_max": 11,
-        "grade_min": 9,
-        "max_age": null,
-        "min_age": null,
-        "notes": "Rising ninth, tenth and eleventh graders.",
-        "residency": {
-          "notes": null,
-          "requirement": "unknown",
-          "states": []
-        },
-        "status": "stated",
-        "work_authorization": {
-          "notes": null,
-          "required": null
-        }
-      },
-      "format": "in_person",
-      "location": {
-        "city": "Worcester",
-        "country": "US",
-        "notes": null,
-        "region": "Massachusetts",
-        "remote": false
-      },
-      "official_url": "https://www.wpi.edu/academics/pre-collegiate/summer-programs/launch",
-      "organization": "Worcester Polytechnic Institute",
-      "program_id": "wpi-launch",
-      "record_type": "summer_camp",
-      "relevance": {
-        "level": "moderate",
-        "rationale": "Short faculty-led aerospace or robotics educational experience; not a sustained research placement."
-      },
-      "residential": {
-        "available": false,
-        "notes": "Commuter program."
-      },
-      "responsibilities": [
-        "Take part in aerospace fundamentals coursework."
-      ],
-      "selectivity": {
-        "evidence": null,
-        "level": "unknown"
-      },
-      "sources": [
-        "https://www.wpi.edu/academics/pre-collegiate/summer-programs/launch"
-      ],
-      "summary": "One-week commuter STEM exploration with faculty-led activities, including aerospace and robotics topics; not an internship.",
-      "tags": [
-        "camp",
-        "aerospace",
-        "massachusetts"
-      ],
-      "title": "WPI Launch",
-      "verification": {
-        "first_discovered": null,
-        "imported_at": "2026-12-08",
-        "last_updated": "2026-12-11",
-        "last_verified": "2026-12-11",
-        "material_change": "Confirmed 2027 registration window, dates, $795 fee, rising grades 9–11 and commuter format.",
         "status": "verified"
       }
     },
@@ -678,7 +781,7 @@
         "first_discovered": null,
         "imported_at": "2026-12-08",
         "last_updated": "2026-12-09",
-        "last_verified": "2026-12-11",
+        "last_verified": "2026-12-12",
         "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
         "status": "verified"
       }
