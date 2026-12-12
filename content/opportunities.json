@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-11T22:39:57Z",
+  "generated_at": "2026-12-12T22:39:57Z",
   "kind": "snapshot",
   "records": [
     {
@@ -15,10 +15,10 @@
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
+        "cost_type": "stipend",
+        "currency": "USD",
         "financial_aid": null,
-        "notes": "Compensation is site-specific.",
+        "notes": "Official program lists free participation with stipend; amount varies by placement.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
@@ -49,17 +49,17 @@
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 12,
+        "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "Eligibility varies by host site and was not established.",
+        "notes": "General Army STEM internship program includes grades 9–12; host-site age, eligibility, and current individual listings not verified. Interactive search results were not available in the reviewed page.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "conditional",
         "work_authorization": {
           "notes": null,
           "required": null
@@ -73,7 +73,7 @@
         "region": null,
         "remote": false
       },
-      "official_url": "https://aeopinternships-fellowships.org/search-openings/",
+      "official_url": "https://armystem.us/internships/search-opportunities",
       "organization": "Army Educational Outreach Program",
       "program_id": "aeop-research-internships",
       "record_type": "internship",
@@ -89,11 +89,14 @@
         "Work in a laboratory as a funded intern, depending on the host site."
       ],
       "selectivity": {
-        "evidence": null,
-        "level": "unknown"
+        "evidence": "Official overview describes the positions as highly competitive; no acceptance rate supplied.",
+        "level": "competitive"
       },
-      "sources": [],
-      "summary": "A searchable set of funded laboratory research internships; no eligible opening had been verified when the source material was reviewed.",
+      "sources": [
+        "https://armystem.us/internships",
+        "https://armystem.us/internships/search-opportunities"
+      ],
+      "summary": "Army STEM research placements with qualified mentors at Army and partner university labs; current site-specific high-school openings remain unverified.",
       "tags": [
         "internship",
         "research",
@@ -103,10 +106,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed new official opportunity portal, general high-school grades and stipend; no specific current opening verified.",
+        "status": "verified"
       }
     },
     {
@@ -121,13 +124,13 @@
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
+        "cost_type": "free",
+        "currency": "USD",
         "financial_aid": null,
-        "notes": "Membership cost was not reviewed.",
+        "notes": "High school student membership dues are $0.",
         "stipend": null,
-        "tuition_max": null,
-        "tuition_min": null
+        "tuition_max": 0,
+        "tuition_min": 0
       },
       "cycle": "ongoing",
       "cycle_id": "aiaa-ongoing",
@@ -159,13 +162,13 @@
         "grade_min": null,
         "max_age": null,
         "min_age": null,
-        "notes": "Student membership eligibility was not confirmed.",
+        "notes": "High school students active in STEM or STEAM educational programs and considering aerospace careers.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "stated",
         "work_authorization": {
           "notes": null,
           "required": null
@@ -179,7 +182,7 @@
         "region": null,
         "remote": false
       },
-      "official_url": "https://www.aiaa.org/",
+      "official_url": "https://www.aiaa.org/membership/types-of-membership/high-school-student-membership/",
       "organization": "American Institute of Aeronautics and Astronautics",
       "program_id": "aiaa",
       "record_type": "club_organization",
@@ -198,8 +201,11 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A professional aerospace society with student membership pathways; student eligibility was not confirmed.",
+      "sources": [
+        "https://www.aiaa.org/membership/types-of-membership/high-school-student-membership/",
+        "https://aiaa.org/membership/join-or-renew-your-aiaa-membership/Membership-Dues/"
+      ],
+      "summary": "Free high-school membership in the aerospace professional society, including educational resources and community access.",
       "tags": [
         "society",
         "aerospace",
@@ -209,10 +215,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed free high-school membership and official eligibility.",
+        "status": "verified"
       }
     },
     {
@@ -230,7 +236,7 @@
         "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported at $195 per team plus materials.",
+        "notes": "Official FAQ confirms $195 team registration, with additional materials costs possible.",
         "stipend": null,
         "tuition_max": 195,
         "tuition_min": 195
@@ -239,8 +245,8 @@
       "cycle_id": "american-rocketry-challenge-2026",
       "dates": {
         "deadline": "2026-12-06",
-        "deadline_confidence": "reported",
-        "notes": "Registration closed on December 6, 2026.",
+        "deadline_confidence": "confirmed",
+        "notes": "2027 competition registration closed December 6, 2026 at 11:59 PM Eastern; next-cycle opening not established.",
         "opens": null,
         "program_end": null,
         "program_start": null,
@@ -307,7 +313,9 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
+      "sources": [
+        "https://www.rocketrychallenge.org/faq/"
+      ],
       "summary": "A model-rocketry design and flight competition whose registration closed on December 6, 2026; kept in the dataset as a next-cycle reference.",
       "tags": [
         "competition",
@@ -318,10 +326,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Official FAQ confirms closed registration and $195 team registration.",
+        "status": "verified"
       }
     },
     {
@@ -1183,7 +1191,7 @@
         "first_discovered": null,
         "imported_at": "2026-12-08",
         "last_updated": "2026-12-11",
-        "last_verified": "2026-12-11",
+        "last_verified": "2026-12-12",
         "material_change": "Confirmed December 7 application opening and official orientation and symposium schedule.",
         "status": "verified"
       }
@@ -1404,9 +1412,11 @@
       "academic_prerequisites": {
         "notes": null,
         "recommended": [],
-        "required": []
+        "required": [
+          "High school GPA 3.5 or equivalent"
+        ]
       },
-      "application_url": null,
+      "application_url": "https://lsu.qualtrics.com/jfe/form/SV_6sYDgKI91f5kwLQ",
       "availability": "open_reported",
       "category": "university_research",
       "cost": {
@@ -1415,7 +1425,7 @@
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported unpaid.",
+        "notes": "Official program states interns are unpaid.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": 0
@@ -1424,19 +1434,21 @@
       "cycle_id": "lsu-engineering-research-2027",
       "dates": {
         "deadline": "2027-02-05",
-        "deadline_confidence": "reported",
-        "notes": null,
-        "opens": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Official 2027 application link posted; JavaScript-only form could not be independently inspected.",
+        "opens": "2026-12-01",
         "program_end": null,
         "program_start": null,
         "rolling": false
       },
-      "deliverables": [],
+      "deliverables": [
+        "Research project and expected regional science fair participation."
+      ],
       "disciplines": [
         "lab_research"
       ],
       "duration": {
-        "notes": null,
+        "notes": "15–20 hours per week, 120–140 hours total.",
         "weeks_max": null,
         "weeks_min": null
       },
@@ -1446,13 +1458,13 @@
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 11,
+        "grade_min": 9,
         "max_age": null,
         "min_age": 15,
-        "notes": "15 and older, with a local-student restriction (reported).",
+        "notes": "At least 15, currently in grades 9–11, GPA 3.5 or equivalent; local high school students sought.",
         "residency": {
-          "notes": "A local-student restriction was reported.",
+          "notes": "Official program seeks qualified local high-school students.",
           "requirement": "local",
           "states": []
         },
@@ -1486,11 +1498,14 @@
         "Work in an engineering lab alongside university researchers."
       ],
       "selectivity": {
-        "evidence": null,
-        "level": "unknown"
+        "evidence": "Provider describes selection as highly competitive with limited positions.",
+        "level": "competitive"
       },
-      "sources": [],
-      "summary": "An unpaid engineering research placement reported as restricted to local students, with a February deadline.",
+      "sources": [
+        "https://lsu.edu/eng/future/summer-camps/hssrprogram.php",
+        "https://lsu.qualtrics.com/jfe/form/SV_6sYDgKI91f5kwLQ"
+      ],
+      "summary": "Unpaid engineering research under faculty and student mentors for local high-school students; 2027 application link posted.",
       "tags": [
         "research",
         "louisiana",
@@ -1500,10 +1515,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed age, grade, GPA, local restriction, official application window and project commitments.",
+        "status": "verified"
       }
     },
     {
@@ -2266,7 +2281,7 @@
         "required": []
       },
       "application_url": null,
-      "availability": "unknown",
+      "availability": "conditional",
       "category": "university_research",
       "cost": {
         "additional_costs": null,
@@ -2274,7 +2289,7 @@
         "cost_type": "unknown",
         "currency": null,
         "financial_aid": null,
-        "notes": "Cost was not stated in the reviewed material.",
+        "notes": "ACS Project SEED placements are paid for eligible participants; terms for direct inquiries are not published.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
@@ -2309,7 +2324,7 @@
         "grade_min": null,
         "max_age": null,
         "min_age": null,
-        "notes": "Faculty approval and age were both reported as conditions of joining.",
+        "notes": "Official lab invites high-school summer research inquiries directly to the professor, or via ACS Project SEED where eligible. Minimum age, individual acceptance, funding and availability remain unconfirmed.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -2329,7 +2344,7 @@
         "region": "Indiana",
         "remote": false
       },
-      "official_url": "https://caneparesearch.org/misc/join/",
+      "official_url": "https://caneparesearch.org/misc/join-our-team/",
       "organization": "Purdue University",
       "program_id": "purdue-canepa-lab",
       "record_type": "faculty_lab_research",
@@ -2342,14 +2357,16 @@
         "notes": null
       },
       "responsibilities": [
-        "Contribute to computational materials research under faculty supervision."
+        "Contribute to faculty-supervised computational materials research related to energy storage and conversion, subject to project availability."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A computational materials research group that describes joining by direct inquiry rather than through a posted application window.",
+      "sources": [
+        "https://caneparesearch.org/misc/join-our-team/"
+      ],
+      "summary": "Faculty lab hosts high-school summer researchers through ACS Project SEED and direct faculty inquiries; no confirmed open seat or deadline.",
       "tags": [
         "research",
         "materials",
@@ -2359,10 +2376,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": "Confirmed official high-school direct inquiry and ACS Project SEED routes.",
+        "status": "verified"
       }
     },
     {
@@ -2910,7 +2927,7 @@
         "first_discovered": null,
         "imported_at": "2026-12-08",
         "last_updated": "2026-12-09",
-        "last_verified": "2026-12-11",
+        "last_verified": "2026-12-12",
         "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
         "status": "verified"
       }
