@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "kind": "incremental",
-  "generated_at": "2026-12-12T22:39:57Z",
+  "generated_at": "2026-12-13T22:39:57Z",
   "cycle_focus": "2026-2027",
   "records": [
     {
@@ -11,33 +11,36 @@
         "required": []
       },
       "application_url": null,
-      "availability": "watch",
-      "category": "employment_internship",
+      "availability": "open_reported",
+      "category": "competition",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "stipend",
+        "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Official program lists free participation with stipend; amount varies by placement.",
+        "notes": "Free aviation STEM curriculum; technology assistance grant available to eligible schools.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
       },
-      "cycle": "2027",
-      "cycle_id": "aeop-research-internships-2027",
+      "cycle": "2026",
+      "cycle_id": "gama-aviation-design-challenge-2026",
       "dates": {
-        "deadline": null,
-        "deadline_confidence": "unknown",
-        "notes": "Openings vary by host site; no eligible opening was verified.",
+        "deadline": "2026-12-18",
+        "deadline_confidence": "confirmed",
+        "notes": "Official page lists registration open for the 2027 challenge through December 18, 2026; technology assistance applications due January 7, 2027. Direct registration form not independently inspected.",
         "opens": null,
         "program_end": null,
         "program_start": null,
         "rolling": false
       },
-      "deliverables": [],
+      "deliverables": [
+        "A simulation-based aircraft design entry."
+      ],
       "disciplines": [
-        "lab_research"
+        "aerospace",
+        "cad_simulation"
       ],
       "duration": {
         "notes": null,
@@ -54,7 +57,7 @@
         "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "General Army STEM internship program includes grades 9–12; host-site age, eligibility, and current individual listings not verified. Interactive search results were not available in the reviewed page.",
+        "notes": "For participating U.S. high schools; school team.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -74,42 +77,41 @@
         "region": null,
         "remote": false
       },
-      "official_url": "https://armystem.us/internships/search-opportunities",
-      "organization": "Army Educational Outreach Program",
-      "program_id": "aeop-research-internships",
-      "record_type": "internship",
+      "official_url": "https://gama.aero/opportunities-in-ga/aviation-challenge/",
+      "organization": "General Aviation Manufacturers Association",
+      "program_id": "gama-aviation-design-challenge",
+      "record_type": "competition",
       "relevance": {
         "level": "moderate",
-        "rationale": "Funded lab research in principle, but no verified opening was found."
+        "rationale": "Aircraft design practice, but the entry runs through a school team."
       },
       "residential": {
         "available": null,
         "notes": null
       },
       "responsibilities": [
-        "Work in a laboratory as a funded intern, depending on the host site."
+        "Work through the provided curriculum as a school team."
       ],
       "selectivity": {
-        "level": "competitive",
-        "evidence": "Official overview describes the positions as highly competitive; no acceptance rate supplied."
+        "evidence": null,
+        "level": "unknown"
       },
       "sources": [
-        "https://armystem.us/internships",
-        "https://armystem.us/internships/search-opportunities"
+        "https://gama.aero/opportunities-in-ga/aviation-challenge/"
       ],
-      "summary": "Army STEM research placements with qualified mentors at Army and partner university labs; current site-specific high-school openings remain unverified.",
+      "summary": "2027 school-team aircraft design competition using X-Plane 12 and free aviation STEM curriculum.",
       "tags": [
-        "internship",
-        "research",
-        "funded"
+        "competition",
+        "aviation",
+        "school-team"
       ],
-      "title": "AEOP research internships",
+      "title": "GAMA Aviation Design Challenge",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-12",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed new official opportunity portal, general high-school grades and stipend; no specific current opening verified.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Official 2027 competition registration deadline and school-team curriculum confirmed.",
         "status": "verified"
       }
     },
@@ -119,34 +121,151 @@
         "recommended": [],
         "required": []
       },
-      "application_url": null,
-      "availability": "conditional",
-      "category": "university_research",
+      "application_url": "https://zerorobotics.mit.edu/forms/5/public",
+      "availability": "open_reported",
+      "category": "competition",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
+        "cost_type": "free",
+        "currency": "USD",
         "financial_aid": null,
-        "notes": "ACS Project SEED placements are paid for eligible participants; terms for direct inquiries are not published.",
+        "notes": "Free for every team per official site.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
       },
-      "cycle": "2027",
-      "cycle_id": "purdue-canepa-lab-2027",
+      "cycle": "2026",
+      "cycle_id": "mit-zero-robotics-2026",
       "dates": {
-        "deadline": null,
-        "deadline_confidence": "unknown",
-        "notes": "Direct inquiry; no application window was published in the reviewed material.",
-        "opens": null,
+        "deadline": "2026-12-16",
+        "deadline_confidence": "confirmed",
+        "notes": "Five-week competition; final planned February 19, 2027. Official announcement confirms registration open, direct form not independently accessible.",
+        "opens": "2026-10-16",
+        "program_end": "2027-02-12",
+        "program_start": "2027-01-11",
+        "rolling": false
+      },
+      "deliverables": [
+        "Competition code submitted for ISS testing."
+      ],
+      "disciplines": [
+        "robotics",
+        "embedded_avionics"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": 5,
+        "weeks_min": 5
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "High-school teams with adult advisor; official announcement says at least four students, FAQ says three; confirm with organizers. International participation subject to MIT export restrictions.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "remote",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": true
+      },
+      "official_url": "https://zerorobotics.mit.edu/forms/5/public",
+      "organization": "Massachusetts Institute of Technology",
+      "program_id": "mit-zero-robotics",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Autonomous robotics with an ISS testing pathway."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Write autonomous control code as part of a high-school team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.zerorobotics.mit.edu/",
+        "https://zerorobotics.mit.edu/announcements/87/",
+        "https://www.zerorobotics.mit.edu/tournaments/46/",
+        "https://www.media.mit.edu/events/zero-robotics-2027-high-school-program-registration-is-open/"
+      ],
+      "summary": "High-school team programming competition using NASA Astrobee robots aboard the ISS; international participation subject to export restrictions.",
+      "tags": [
+        "competition",
+        "robotics",
+        "iss"
+      ],
+      "title": "MIT Zero Robotics",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed 2027 high-school tournament schedule, fee and official team registration window.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": "https://uas4stem.regfox.com/2027-uas4stem-drone-competition",
+      "availability": "open_reported",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Previously reported $995–$1,495 per team; current division pricing not reverified.",
+        "stipend": null,
+        "tuition_max": 1495,
+        "tuition_min": 995
+      },
+      "cycle": "2027",
+      "cycle_id": "uas4stem-2027",
+      "dates": {
+        "deadline": "2027-01-12",
+        "deadline_confidence": "confirmed",
+        "notes": "Roster due January 19; intermediate/advanced virtual preliminaries April 14–28, beginner May 12–26; invited championship July 26–28 in Oshkosh, Wisconsin. Registration announced open; form not independently accessible.",
+        "opens": "2026-09-01",
         "program_end": null,
         "program_start": null,
         "rolling": false
       },
-      "deliverables": [],
+      "deliverables": [
+        "A working autonomous drone and competition flights."
+      ],
       "disciplines": [
-        "lab_research"
+        "robotics",
+        "prototyping"
       ],
       "duration": {
         "notes": null,
@@ -161,9 +280,9 @@
         },
         "grade_max": null,
         "grade_min": null,
-        "max_age": null,
-        "min_age": null,
-        "notes": "Official lab invites high-school summer research inquiries directly to the professor, or via ACS Project SEED where eligible. Minimum age, individual acceptance, funding and availability remain unconfirmed.",
+        "max_age": 19,
+        "min_age": 11,
+        "notes": "Prior reported ages 11–19; current division-specific age rules not independently verified.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -175,49 +294,51 @@
           "required": null
         }
       },
-      "format": "in_person",
+      "format": "hybrid",
       "location": {
-        "city": "West Lafayette",
+        "city": null,
         "country": "US",
-        "notes": null,
-        "region": "Indiana",
-        "remote": false
+        "notes": "Virtual competitions; invited in-person championship at AirVenture, Oshkosh, Wisconsin.",
+        "region": null,
+        "remote": true
       },
-      "official_url": "https://caneparesearch.org/misc/join-our-team/",
-      "organization": "Purdue University",
-      "program_id": "purdue-canepa-lab",
-      "record_type": "faculty_lab_research",
+      "official_url": "https://amablog.modelaircraft.org/uas4stem/",
+      "organization": "Academy of Model Aeronautics",
+      "program_id": "uas4stem",
+      "record_type": "competition",
       "relevance": {
-        "level": "moderate",
-        "rationale": "Real faculty lab with a computational focus, but no published student application process."
+        "level": "high",
+        "rationale": "Hands-on autonomous flight engineering that extends the robotics work on this site."
       },
       "residential": {
         "available": null,
         "notes": null
       },
       "responsibilities": [
-        "Contribute to faculty-supervised computational materials research related to energy storage and conversion, subject to project availability."
+        "Build and fly an autonomous drone as a team."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://caneparesearch.org/misc/join-our-team/"
+        "https://amablog.modelaircraft.org/uas4stem/",
+        "https://www.amaflightschool.org/blog/uas4stem-2027-registration-open",
+        "https://amablog.modelaircraft.org/uas4stem/2026/09/02/uas4stem-2026-season-registration-now-open/"
       ],
-      "summary": "Faculty lab hosts high-school summer researchers through ACS Project SEED and direct faculty inquiries; no confirmed open seat or deadline.",
+      "summary": "Teams build, program and fly drones in a mission-driven engineering competition with virtual preliminary rounds.",
       "tags": [
-        "research",
-        "materials",
-        "indiana"
+        "competition",
+        "drones",
+        "team"
       ],
-      "title": "Purdue Canepa Lab",
+      "title": "UAS4STEM",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-12",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed official high-school direct inquiry and ACS Project SEED routes.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Verified season opening, registration deadline, division schedules and direct registration link.",
         "status": "verified"
       }
     },
@@ -225,60 +346,56 @@
       "academic_prerequisites": {
         "notes": null,
         "recommended": [],
-        "required": [
-          "High school GPA 3.5 or equivalent"
-        ]
+        "required": []
       },
-      "application_url": "https://lsu.qualtrics.com/jfe/form/SV_6sYDgKI91f5kwLQ",
-      "availability": "open_reported",
-      "category": "university_research",
+      "application_url": "https://www.gocivilairpatrol.com/join/youth-in-cadet-program/how-to-join---cadet",
+      "availability": "rolling",
+      "category": "community_organization",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "free",
+        "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Official program states interns are unpaid.",
+        "notes": "Approximate annual dues $25–$50 by location; a fully active first year may cost $300–$600 before assistance. Verify local dues.",
         "stipend": null,
         "tuition_max": null,
-        "tuition_min": 0
+        "tuition_min": null
       },
-      "cycle": "2027",
-      "cycle_id": "lsu-engineering-research-2027",
+      "cycle": "ongoing",
+      "cycle_id": "civil-air-patrol-ongoing",
       "dates": {
-        "deadline": "2027-02-05",
-        "deadline_confidence": "confirmed",
-        "notes": "Official 2027 application link posted; JavaScript-only form could not be independently inspected.",
-        "opens": "2026-12-01",
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
+        "opens": null,
         "program_end": null,
         "program_start": null,
-        "rolling": false
+        "rolling": true
       },
-      "deliverables": [
-        "Research project and expected regional science fair participation."
-      ],
+      "deliverables": [],
       "disciplines": [
-        "lab_research"
+        "aerospace"
       ],
       "duration": {
-        "notes": "15–20 hours per week, 120–140 hours total.",
+        "notes": null,
         "weeks_max": null,
         "weeks_min": null
       },
       "eligibility": {
         "age_reference": "unknown",
         "citizenship": {
-          "notes": null,
+          "notes": "U.S. citizens and permanent residents eligible; other legally admitted applicants may request a waiver through the squadron.",
           "requirement": "unknown"
         },
-        "grade_max": 11,
-        "grade_min": 9,
-        "max_age": null,
-        "min_age": 15,
-        "notes": "At least 15, currently in grades 9–11, GPA 3.5 or equivalent; local high school students sought.",
+        "grade_max": null,
+        "grade_min": null,
+        "max_age": 18,
+        "min_age": 12,
+        "notes": "Normally ages 12–18 when joining; certain school squadrons accept sixth graders under 12.",
         "residency": {
-          "notes": "Official program seeks qualified local high-school students.",
-          "requirement": "local",
+          "notes": null,
+          "requirement": "unknown",
           "states": []
         },
         "status": "stated",
@@ -289,48 +406,49 @@
       },
       "format": "in_person",
       "location": {
-        "city": "Baton Rouge",
+        "city": null,
         "country": "US",
         "notes": null,
-        "region": "Louisiana",
+        "region": null,
         "remote": false
       },
-      "official_url": "https://lsu.edu/eng/future/summer-camps/hssrprogram.php",
-      "organization": "Louisiana State University",
-      "program_id": "lsu-engineering-research",
-      "record_type": "faculty_lab_research",
+      "official_url": "https://www.gocivilairpatrol.com/programs/cadets",
+      "organization": "Civil Air Patrol",
+      "program_id": "civil-air-patrol",
+      "record_type": "club_organization",
       "relevance": {
-        "level": "moderate",
-        "rationale": "Genuine lab research, though the reported local-student restriction limits who it fits."
+        "level": "low",
+        "rationale": "Leadership and aviation exposure, but not an engineering project."
       },
       "residential": {
         "available": null,
         "notes": null
       },
       "responsibilities": [
-        "Work in an engineering lab alongside university researchers."
+        "Visit a local squadron and attend three meetings before joining; participate in recurring aerospace, leadership and fitness activities."
       ],
       "selectivity": {
-        "level": "competitive",
-        "evidence": "Provider describes selection as highly competitive with limited positions."
+        "evidence": null,
+        "level": "unknown"
       },
       "sources": [
-        "https://lsu.edu/eng/future/summer-camps/hssrprogram.php",
-        "https://lsu.qualtrics.com/jfe/form/SV_6sYDgKI91f5kwLQ"
+        "https://www.gocivilairpatrol.com/programs/cadets",
+        "https://www.gocivilairpatrol.com/join/youth-in-cadet-program/cadet-faqs/cadet-faq",
+        "https://www.gocivilairpatrol.com/join/youth-in-cadet-program/how-to-join---cadet"
       ],
-      "summary": "Unpaid engineering research under faculty and student mentors for local high-school students; 2027 application link posted.",
+      "summary": "A cadet programme run through local squadrons covering aviation and leadership; cost and requirements depend on the squadron.",
       "tags": [
-        "research",
-        "louisiana",
+        "cadets",
+        "aviation",
         "local"
       ],
-      "title": "LSU Engineering Research",
+      "title": "Civil Air Patrol",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-12",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed age, grade, GPA, local restriction, official application window and project commitments.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed cadet entry ages, citizenship exceptions, approximate dues and local joining process.",
         "status": "verified"
       }
     },
@@ -342,24 +460,24 @@
       },
       "application_url": null,
       "availability": "rolling",
-      "category": "community_organization",
+      "category": "educational_program",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "High school student membership dues are $0.",
+        "notes": "Free introductory flights; subject to local scheduling and availability.",
         "stipend": null,
-        "tuition_max": 0,
+        "tuition_max": null,
         "tuition_min": 0
       },
       "cycle": "ongoing",
-      "cycle_id": "aiaa-ongoing",
+      "cycle_id": "eaa-young-eagles-ongoing",
       "dates": {
         "deadline": null,
         "deadline_confidence": "unknown",
-        "notes": null,
+        "notes": "International Young Eagles Day June 12, 2027; local event dates and seats vary.",
         "opens": null,
         "program_end": null,
         "program_start": null,
@@ -382,9 +500,9 @@
         },
         "grade_max": null,
         "grade_min": null,
-        "max_age": null,
-        "min_age": null,
-        "notes": "High school students active in STEM or STEAM educational programs and considering aerospace careers.",
+        "max_age": 17,
+        "min_age": 8,
+        "notes": "Ages 8–17; local event registration and parent or guardian requirements apply.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -396,7 +514,7 @@
           "required": null
         }
       },
-      "format": "unknown",
+      "format": "in_person",
       "location": {
         "city": null,
         "country": "US",
@@ -404,42 +522,40 @@
         "region": null,
         "remote": false
       },
-      "official_url": "https://www.aiaa.org/membership/types-of-membership/high-school-student-membership/",
-      "organization": "American Institute of Aeronautics and Astronautics",
-      "program_id": "aiaa",
-      "record_type": "club_organization",
+      "official_url": "https://www.eaa.org/eaa/youth/free-ye-flights",
+      "organization": "Experimental Aircraft Association",
+      "program_id": "eaa-young-eagles",
+      "record_type": "experiential_program",
       "relevance": {
         "level": "low",
-        "rationale": "Useful for people and events, but not a programme with a project deliverable."
+        "rationale": "A single introductory flight: inspiring, but not sustained engineering practice."
       },
       "residential": {
         "available": null,
         "notes": null
       },
-      "responsibilities": [
-        "Join as a student member and take part in society activities."
-      ],
+      "responsibilities": [],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://www.aiaa.org/membership/types-of-membership/high-school-student-membership/",
-        "https://aiaa.org/membership/join-or-renew-your-aiaa-membership/Membership-Dues/"
+        "https://www.eaa.org/eaa/youth/free-ye-flights",
+        "https://chapters.eaa.org/eaa129/young-eagles"
       ],
-      "summary": "Free high-school membership in the aerospace professional society, including educational resources and community access.",
+      "summary": "A free introductory flight programme for young people, run through local EAA chapters and events.",
       "tags": [
-        "society",
-        "aerospace",
-        "membership"
+        "flight",
+        "introductory",
+        "local"
       ],
-      "title": "AIAA",
+      "title": "EAA Young Eagles",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-12",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed free high-school membership and official eligibility.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed free introductory flights, participant ages and 2027 national event date.",
         "status": "verified"
       }
     },
@@ -450,36 +566,33 @@
         "required": []
       },
       "application_url": null,
-      "availability": "closed",
-      "category": "competition",
+      "availability": "rolling",
+      "category": "community_organization",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
         "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Official FAQ confirms $195 team registration, with additional materials costs possible.",
+        "notes": "Junior membership $30 for ages 15 and under; other age brackets and club fees vary.",
         "stipend": null,
-        "tuition_max": 195,
-        "tuition_min": 195
+        "tuition_max": null,
+        "tuition_min": null
       },
-      "cycle": "2026",
-      "cycle_id": "american-rocketry-challenge-2026",
+      "cycle": "ongoing",
+      "cycle_id": "nar-ongoing",
       "dates": {
-        "deadline": "2026-12-06",
-        "deadline_confidence": "confirmed",
-        "notes": "2027 competition registration closed December 6, 2026 at 11:59 PM Eastern; next-cycle opening not established.",
+        "deadline": null,
+        "deadline_confidence": "unknown",
+        "notes": null,
         "opens": null,
         "program_end": null,
         "program_start": null,
-        "rolling": false
+        "rolling": true
       },
-      "deliverables": [
-        "A competition rocket and flight results."
-      ],
+      "deliverables": [],
       "disciplines": [
-        "rocketry_propulsion",
-        "prototyping"
+        "rocketry_propulsion"
       ],
       "duration": {
         "notes": null,
@@ -496,13 +609,13 @@
         "grade_min": null,
         "max_age": null,
         "min_age": null,
-        "notes": "Team and age requirements were not reviewed in detail.",
+        "notes": "Junior membership rate applies through age 15; association membership has additional age categories.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "conditional",
         "work_authorization": {
           "notes": null,
           "required": null
@@ -516,156 +629,377 @@
         "region": null,
         "remote": false
       },
-      "official_url": "https://www.rocketrychallenge.org/",
-      "organization": "Aerospace Industries Association",
-      "program_id": "american-rocketry-challenge",
-      "record_type": "competition",
+      "official_url": "https://www.nar.org/",
+      "organization": "National Association of Rocketry",
+      "program_id": "nar",
+      "record_type": "club_organization",
       "relevance": {
-        "level": "high",
-        "rationale": "Direct rocket design and testing, and the closest match to this site's own rocketry work."
+        "level": "low",
+        "rationale": "A route to local rocketry mentorship, not a structured programme."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://www.nar.org/content.aspx?club_id=114127&module_id=721450&page_id=22"
+      ],
+      "summary": "A model-rocketry association with local clubs; membership and club options vary by location.",
+      "tags": [
+        "rocketry",
+        "club",
+        "membership"
+      ],
+      "title": "National Association of Rocketry",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed junior membership fee and age bracket from official membership rate table.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official 2027 program fee $750.",
+        "stipend": null,
+        "tuition_max": 750,
+        "tuition_min": 750
+      },
+      "cycle": "2027",
+      "cycle_id": "usna-summer-stem-2027",
+      "dates": {
+        "deadline": "2027-03-31",
+        "deadline_confidence": "confirmed",
+        "notes": "Applications open January 5 at 9 am Eastern; June 7–12 rising grades 9–10; June 14–19 rising grades 10–11; June 21–25 rising grade 11. Confirm assigned session.",
+        "opens": "2027-01-05",
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Design and testing exercises completed during the session."
+      ],
+      "disciplines": [
+        "mechanical",
+        "prototyping"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 11,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grades 9–11; session grade restrictions apply.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Annapolis",
+        "country": "US",
+        "notes": null,
+        "region": "Maryland",
+        "remote": false
+      },
+      "official_url": "https://www.usna.edu/Admissions/Programs/STEM.php",
+      "organization": "United States Naval Academy",
+      "program_id": "usna-summer-stem",
+      "record_type": "summer_camp",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Structured design-and-test work, though not specifically aerospace."
       },
       "residential": {
         "available": null,
         "notes": null
       },
       "responsibilities": [
-        "Design, build, and test a model rocket as a team."
+        "Complete hands-on design and testing activities."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://www.rocketrychallenge.org/faq/"
+        "https://usna.edu/Admissions/Programs/STEM.php",
+        "https://www.usna.edu/Admissions/Programs/index.php"
       ],
-      "summary": "A model-rocketry design and flight competition whose registration closed on December 6, 2026; kept in the dataset as a next-cycle reference.",
+      "summary": "A summer STEM programme at the Naval Academy reported for rising grades 9-11, with an application window from January 5 to March 31, 2027.",
       "tags": [
-        "competition",
-        "rocketry",
-        "closed"
+        "camp",
+        "stem",
+        "maryland"
       ],
-      "title": "American Rocketry Challenge",
+      "title": "USNA Summer STEM",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-12",
-        "last_verified": "2026-12-12",
-        "material_change": "Official FAQ confirms closed registration and $195 team registration.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed 2027 application window, fee and grade-specific session dates.",
         "status": "verified"
       }
     },
     {
       "academic_prerequisites": {
-        "notes": "No minimum GPA or transcript required at application stage.",
+        "notes": null,
         "recommended": [],
         "required": []
       },
-      "application_url": "https://science.gmu.edu/assip/how-apply",
-      "availability": "open_verified",
-      "category": "university_research",
+      "application_url": null,
+      "availability": "expected",
+      "category": "educational_program",
       "cost": {
         "additional_costs": null,
-        "application_fee": 25,
+        "application_fee": null,
         "cost_type": "paid",
         "currency": "USD",
-        "financial_aid": "Need-based application and tuition waivers available; contact program.",
-        "notes": "Current 2027 program and tuition pages confirm $1,344 for three undergraduate credits plus $25 application fee. Older how-to-apply page still lists $1,299; confirm before payment.",
+        "financial_aid": "Need-based 25%, 50%, 75% and 100% waivers; payment plans available.",
+        "notes": "Early bird $3,500; standard $4,000; individual transportation not covered.",
         "stipend": null,
-        "tuition_max": 1344,
-        "tuition_min": 1344
+        "tuition_max": 4000,
+        "tuition_min": 3500
       },
       "cycle": "2027",
-      "cycle_id": "gmu-assip-2027",
+      "cycle_id": "uconn-explore-engineering-2027",
       "dates": {
-        "deadline": "2027-02-12",
+        "deadline": "2027-04-15",
         "deadline_confidence": "confirmed",
-        "notes": "Application opened December 7, 2026; deadline February 12, 2027, midnight Eastern as stated on the program page. Orientation June 17, mentor work begins June 21; symposium August 10 in person/hybrid or August 11 remotely, per the how-to-apply page.",
-        "opens": "2026-12-07",
-        "program_end": "2027-08-11",
-        "program_start": "2027-06-17",
+        "notes": "Applications coming soon; early bird February 1 through March 1, standard March 1 through April 15, 2027.",
+        "opens": "2027-02-01",
+        "program_end": "2027-07-23",
+        "program_start": "2027-07-11",
         "rolling": false
       },
-      "deliverables": [
-        "Final research poster"
-      ],
+      "deliverables": [],
       "disciplines": [
-        "robotics",
-        "lab_research"
+        "mechanical"
       ],
       "duration": {
-        "notes": "Full-time; mentor-specific hours.",
-        "weeks_max": 8,
-        "weeks_min": 8
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
       },
       "eligibility": {
-        "age_reference": "program_start",
+        "age_reference": "unknown",
         "citizenship": {
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 11,
+        "grade_min": 9,
         "max_age": null,
-        "min_age": 15,
-        "notes": "Age 15 by June 17 for remote or computer lab placements; age 16 for wet labs. Confirm mentor-specific requirements.",
+        "min_age": null,
+        "notes": "Entering grades 9–11 in fall 2027; out-of-state welcome; rising seniors welcome but may find camp insufficiently challenging.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "conditional",
+        "status": "stated",
         "work_authorization": {
           "notes": null,
           "required": null
         }
       },
-      "format": "hybrid",
+      "format": "in_person",
       "location": {
         "city": null,
         "country": "US",
         "notes": null,
-        "region": "Virginia",
-        "remote": true
+        "region": "Connecticut",
+        "remote": false
       },
-      "official_url": "https://science.gmu.edu/assip",
-      "organization": "George Mason University",
-      "program_id": "gmu-assip",
-      "record_type": "faculty_lab_research",
+      "official_url": "https://vergnano.institute.uconn.edu/programs-opportunities/k-12-programs/explore-engineering/",
+      "organization": "University of Connecticut",
+      "program_id": "uconn-explore-engineering",
+      "record_type": "summer_camp",
       "relevance": {
-        "level": "high",
-        "rationale": "Mentored research close to the robotics and modelling work already on this site."
+        "level": "low",
+        "rationale": "Broad engineering labs with no aerospace focus and a high reported cost."
       },
       "residential": {
-        "available": false,
-        "notes": "Not a residential program; housing and travel not included."
+        "available": true,
+        "notes": null
       },
       "responsibilities": [
-        "Work in a research group under a faculty mentor. Remote or flexible projects include satellite imagery and infrastructure or satellite network modeling; specific mentor placement is not guaranteed."
+        "Work in engineering labs during the session."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://science.gmu.edu/assip",
-        "https://science.gmu.edu/assip/faqs",
-        "https://science.gmu.edu/assip/how-apply",
-        "https://science.gmu.edu/assip/prospective-2027-assip-mentors",
-        "https://science.gmu.edu/assip/tuition-and-fees"
+        "https://vergnano.institute.uconn.edu/programs-opportunities/k-12-programs/explore-engineering/"
       ],
-      "summary": "Eight-week full-time faculty-mentored original research; mentor determines project and format.",
+      "summary": "An engineering lab experience for rising grades 9-11 reported with an application window from February 1 to April 15, 2027.",
       "tags": [
-        "research",
-        "robotics",
-        "virginia"
+        "camp",
+        "connecticut"
       ],
-      "title": "George Mason ASSIP",
+      "title": "UConn Explore Engineering",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-11",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed December 7 application opening and official orientation and symposium schedule.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed 2027 residential dates, opening, fee tiers and need-based fee waivers.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official program overview describes no participation cost apart from transportation, housing, meals and monetary award provided; 2027 award amount unannounced.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "uiuc-young-scholars-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "expected",
+        "notes": "Official page plans applications in January or February 2027; priority deadline not announced. Published 2026 program dates are not 2027 dates.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Present a research poster."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Program overview describes six weeks and 30–35 hours per week; 2027 calendar not yet announced.",
+        "weeks_max": 6,
+        "weeks_min": 6
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": "International students on a visa may apply if residing in an eligible Midwest state with parent or guardian.",
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 10,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grade 10 per the reviewed material.",
+        "residency": {
+          "notes": "Rising grades 10–12 from listed Midwest states per official program page.",
+          "requirement": "state",
+          "states": [
+            "Illinois",
+            "Indiana",
+            "Kentucky",
+            "Michigan",
+            "Missouri",
+            "Iowa",
+            "Wisconsin"
+          ]
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Urbana",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research",
+      "organization": "University of Illinois Urbana-Champaign",
+      "program_id": "uiuc-young-scholars",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Faculty-mentored research, reported as free, and aimed a year below the usual applicant pool."
+      },
+      "residential": {
+        "available": true,
+        "notes": "Housing provided per official program overview; 2027 logistics subject to confirmation."
+      },
+      "responsibilities": [
+        "Join a faculty research group as a high-school participant."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research/young-scholars-faqs",
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research"
+      ],
+      "summary": "Six-week mentored STEMM research program for rising grades 10–12 from eligible Midwest states; applications planned for January or February 2027.",
+      "tags": [
+        "research",
+        "illinois",
+        "summer"
+      ],
+      "title": "UIUC Young Scholars",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Clarified published visa-holder eligibility in the existing regional research program.",
         "status": "verified"
       }
     },
@@ -697,7 +1031,7 @@
       "dates": {
         "deadline": "2027-01-11",
         "deadline_confidence": "confirmed",
-        "notes": "Deadline 11:59 pm Central on January 11; information session December 9, 2026 at 4 pm Central. FAQ contains a conflicting recommendation-letter date; use application page deadline.",
+        "notes": "Deadline January 11, 2027, 11:59 pm Central; optional recommendation also due then per current FAQ. December 9 information session has passed.",
         "opens": null,
         "program_end": "2027-08-06",
         "program_start": "2027-06-14",
@@ -780,9 +1114,9 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-09",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Current FAQ confirms optional recommendation and aligns its deadline with January 11 application deadline.",
         "status": "verified"
       }
     }
