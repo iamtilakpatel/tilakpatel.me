@@ -1,37 +1,37 @@
 {
   "schema_version": "1.0",
   "kind": "incremental",
-  "generated_at": "2026-12-12T00:00:45Z",
+  "generated_at": "2026-12-13T00:00:45Z",
   "cycle_focus": "2026-2027",
   "records": [
     {
-      "scholarship_id": "bow-seat-blue-planet-awareness",
-      "cycle_id": "bow-seat-blue-planet-awareness-2027",
+      "scholarship_id": "nfte-world-series-innovation-impact",
+      "cycle_id": "nfte-world-series-innovation-impact-2027",
       "cycle": "2027",
-      "title": "Blue Planet Awareness Contest",
-      "organization": "Bow Seat Creative Action for Conservation",
-      "category": "other_monetary_award",
+      "title": "World Series of Innovation – Impact League",
+      "organization": "Network for Teaching Entrepreneurship (NFTE)",
+      "category": "innovation_entrepreneurship",
       "disciplines": [
-        "environmental_science",
-        "computer_science"
+        "any_field"
       ],
-      "summary": "International creative competition about environmental disinformation, including interactive multimedia submissions and cash awards.",
-      "tags": [],
-      "official_url": "https://bowseat.org/programs/blue-planet-awareness-contest/contest-overview/",
-      "application_url": "https://bowseat.secure-platform.com/a/page/home/submit-blue-planet-awareness",
+      "summary": "Free international idea competition addressing sustainable development challenges through entrepreneurship. Five challenge categories include responsible AI and workforce skills.",
+      "tags": [
+        "innovation",
+        "entrepreneurship",
+        "team-competition"
+      ],
+      "official_url": "https://innovation.nfte.com/impact-challenges/",
+      "application_url": "https://wsi.awardsplatform.com/",
       "sources": [
-        "https://bowseat.org/programs/blue-planet-awareness-contest/contest-overview/",
-        "https://bowseat.org/programs/blue-planet-awareness-contest/rules-eligibility/",
-        "https://bowseat.org/programs/blue-planet-awareness-contest/awards/",
-        "https://bowseat.org/programs/blue-planet-awareness-contest/how-to-enter/",
-        "https://bowseat.org/programs/blue-planet-awareness-contest/faqs/",
-        "https://bowseat.secure-platform.com/a/page/home/submit-blue-planet-awareness",
-        "https://www.mass.gov/info-details/cz-mail-november-2026"
+        "https://innovation.nfte.com/impact-challenges/",
+        "https://innovation.nfte.com/participation-agreement/",
+        "https://nfte.com/events/2026-27-world-series-of-innovation-new-challenges-launch-sept-9/",
+        "https://innovation.nfte.com/sponsors/"
       ],
       "award": {
         "currency": "USD",
-        "min_per_recipient": 50,
-        "max_per_recipient": 1000,
+        "min_per_recipient": null,
+        "max_per_recipient": 1500,
         "recipients": null,
         "total_program_funding": null,
         "basis": "one_time",
@@ -39,11 +39,9 @@
         "renewal_years": null,
         "max_lifetime_amount": null,
         "renewal_requirements": null,
-        "permitted_uses": [
-          "unrestricted cash"
-        ],
+        "permitted_uses": [],
         "disbursement_timing": "immediate",
-        "disbursement_restrictions": "Cash prizes by category and division; group awards are divided evenly among members. Winners announced November 2027; exact payment date not stated."
+        "disbursement_restrictions": "Per challenge category, team prizes are USD 1,500, 600 and 300 for first, second and third; a solo entrant receives the team award, while teams split awards. Cash prizes; no college deferral stated. Exact payment date unstated."
       },
       "costs": {
         "currency": "USD",
@@ -53,10 +51,10 @@
       },
       "eligibility": {
         "status": "stated",
-        "min_age": 11,
-        "max_age": 18,
+        "min_age": 13,
+        "max_age": 24,
         "age_reference": "unknown",
-        "age_rule": "Age at entry: junior 11–14, senior 15–18.",
+        "age_rule": null,
         "min_grade": null,
         "max_grade": null,
         "graduation_years": [],
@@ -70,11 +68,11 @@
           "requirement": "any",
           "states": [],
           "countries": [],
-          "notes": "Worldwide middle or high school students or equivalent homeschool."
+          "notes": "Worldwide."
         },
         "citizenship": {
           "requirement": "any",
-          "notes": "International contest."
+          "notes": "US citizenship not required."
         },
         "financial_need": {
           "required": null,
@@ -90,31 +88,28 @@
         },
         "academic_interests": [],
         "other": [
-          "Must not have started college or university.",
-          "Adult sponsor required.",
-          "Original work created during the 2026–27 academic year.",
-          "Group entries permitted; all group members must meet age limits.",
-          "Parent or guardian consent required for entrants under 13."
+          "Individual or team of up to four.",
+          "Parent or guardian must enter the participation agreement on behalf of minors."
         ],
         "exceptions": [],
-        "notes": "Special prizes have separate eligibility criteria."
+        "notes": null
       },
       "application": {
         "availability": "open_verified",
-        "opens": null,
-        "deadline": "2027-06-07",
+        "opens": "2026-09-09",
+        "deadline": "2026-12-13",
         "deadline_time": "23:59",
         "deadline_timezone": "America/New_York",
         "deadline_confidence": "confirmed",
         "rolling": false,
         "rounds": [],
-        "process": "Submit original creative work and accompanying reflection through the official portal.",
+        "process": "Select a challenge and submit a completed online entry describing the proposed innovation. Finalists submit a one-minute pitch video.",
         "requirements": {
           "mandatory": [
-            "Original submission in an eligible category",
-            "Written reflection",
-            "Adult sponsor contact",
-            "Citations where applicable"
+            "Online entry form",
+            "Original innovation concept and description",
+            "Target market and competitive advantage",
+            "Parent or guardian agreement for minors"
           ],
           "optional": []
         },
@@ -128,69 +123,70 @@
           "notes": null
         },
         "portfolio": {
-          "required": true,
-          "notes": "Creative work, including interactive and multimedia projects."
+          "required": null,
+          "notes": null
         },
         "interviews": {
           "required": null,
           "notes": null
         },
         "selection_criteria": [
-          "Theme relevance",
-          "Originality and imagination",
-          "Craftsmanship and accuracy",
-          "Compliance with category requirements"
+          "Innovation and relevance",
+          "Clarity of solution",
+          "Target market",
+          "Market opportunity and competitive advantage"
         ],
-        "notes": "AI-generated submissions are prohibited. One entry per category; up to seven categories."
+        "notes": "Top ten teams per category advance; finalists submit videos February 9–March 2, 2027. Three judged cash prizes per category."
       },
       "verification": {
         "status": "verified",
-        "first_discovered": "2026-12-10",
-        "imported_at": "2026-12-11",
-        "last_verified": "2026-12-11",
-        "last_updated": "2026-12-11",
+        "first_discovered": "2026-12-12",
+        "imported_at": "2026-12-13",
+        "last_verified": "2026-12-12",
+        "last_updated": "2026-12-12",
         "material_change": null
       },
       "relevance": {
-        "level": "moderate",
-        "rationale": "Interactive multimedia permits original software projects communicating environmental science and evidence."
+        "level": "high",
+        "rationale": "Encourages practical technology ideation and communicating engineering solutions to community problems."
       }
     },
     {
-      "scholarship_id": "npa-student-service-grants",
-      "cycle_id": "npa-student-service-grants-2027",
+      "scholarship_id": "gerald-ford-student-writing-challenge",
+      "cycle_id": "gerald-ford-student-writing-challenge-2027",
       "cycle": "2027",
-      "title": "Student Service Grants",
-      "organization": "National Principals Association / National Association of Student Councils",
-      "category": "educational_grant",
+      "title": "President Gerald R. Ford Student Writing Challenge",
+      "organization": "Gerald R. Ford Presidential Foundation",
+      "category": "essay_based",
       "disciplines": [
         "any_field"
       ],
-      "summary": "Competitive funding for youth-led service projects addressing US community needs, with standard and legacy grant tiers.",
-      "tags": [],
-      "official_url": "https://nasc.principals.org/leadership-development/nassp-student-service-grants/",
-      "application_url": "https://webportalapp.com/sp/npa_studentservicegrants",
+      "summary": "National essay contest about using personal interests to serve others, grounded in the example of President Ford.",
+      "tags": [
+        "writing",
+        "leadership",
+        "community-service"
+      ],
+      "official_url": "https://geraldrfordfoundation.org/student-writing-challenge",
+      "application_url": "https://forms.monday.com/forms/eee2b1d9958ae88adc6645c45519d38a?r=use1",
       "sources": [
-        "https://nasc.principals.org/leadership-development/nassp-student-service-grants/",
-        "https://nasc.principals.org/leadership-development/nassp-student-service-grants/nassp-student-service-grants-faqs/",
-        "https://webportalapp.com/sp/npa_studentservicegrants"
+        "https://geraldrfordfoundation.org/student-writing-challenge",
+        "https://forms.monday.com/forms/eee2b1d9958ae88adc6645c45519d38a?r=use1"
       ],
       "award": {
         "currency": "USD",
-        "min_per_recipient": 200,
-        "max_per_recipient": 3000,
+        "min_per_recipient": 500,
+        "max_per_recipient": 2500,
         "recipients": null,
-        "total_program_funding": 500000,
+        "total_program_funding": null,
         "basis": "one_time",
         "annual_renewal_amount": null,
         "renewal_years": null,
         "max_lifetime_amount": null,
         "renewal_requirements": null,
-        "permitted_uses": [
-          "approved youth-led community service project expenses"
-        ],
-        "disbursement_timing": "immediate",
-        "disbursement_restrictions": "Standard grants up to $1,000; legacy grants up to $3,000 for projects previously implemented successfully. Funds sent to the school in early February 2027, not directly to the student; unused funds returned. One grant per cycle; eligible students may reapply in a future cycle."
+        "permitted_uses": [],
+        "disbursement_timing": "unknown",
+        "disbursement_restrictions": "First USD 2,500; second USD 1,500; third USD 1,000; up to seven honorable mentions USD 500 each. Winners notified around June 15, 2027. Permitted uses and exact payment timing not stated."
       },
       "costs": {
         "currency": null,
@@ -199,13 +195,13 @@
         "notes": null
       },
       "eligibility": {
-        "status": "conditional",
-        "min_age": 13,
-        "max_age": 18,
+        "status": "stated",
+        "min_age": null,
+        "max_age": null,
         "age_reference": "unknown",
         "age_rule": null,
-        "min_grade": null,
-        "max_grade": null,
+        "min_grade": 9,
+        "max_grade": 12,
         "graduation_years": [],
         "gpa_requirement": {
           "min": null,
@@ -219,7 +215,7 @@
           "countries": [
             "US"
           ],
-          "notes": "US schools and US-based projects only."
+          "notes": "Students in grades 9–12 in the United States."
         },
         "citizenship": {
           "requirement": "unknown",
@@ -230,8 +226,8 @@
           "notes": null
         },
         "membership": {
-          "required": true,
-          "notes": "Current verified member of NHS, NJHS or NASC-affiliated student council at a school with active program membership."
+          "required": null,
+          "notes": null
         },
         "nomination": {
           "required": null,
@@ -239,44 +235,37 @@
         },
         "academic_interests": [],
         "other": [
-          "Adviser verifies membership.",
-          "Adviser and principal acknowledgement forms required.",
-          "One student applicant leads the project.",
-          "Legacy applicants must have participated in successful prior implementation."
+          "One entry per student per school year.",
+          "Household members or children of employees of the museum or foundation are excluded."
         ],
         "exceptions": [],
         "notes": null
       },
       "application": {
         "availability": "open_verified",
-        "opens": "2026-10-06",
-        "deadline": "2026-12-15",
-        "deadline_time": "17:00",
-        "deadline_timezone": "America/New_York",
+        "opens": null,
+        "deadline": "2027-03-12",
+        "deadline_time": null,
+        "deadline_timezone": null,
         "deadline_confidence": "confirmed",
         "rolling": false,
-        "rounds": [
-          {
-            "name": "Priority application",
-            "opens": "2026-10-06",
-            "deadline": "2026-12-08",
-            "deadline_time": "17:00",
-            "deadline_timezone": "America/New_York",
-            "notes": "Priority window has passed; last-call applications remain open."
-          }
-        ],
-        "process": "Create verified membership account; submit proposal and budget with adviser and principal acknowledgements.",
+        "rounds": [],
+        "process": "Submit an original 500–750 word essay with required title page through the official form.",
         "requirements": {
           "mandatory": [
-            "Problem statement",
-            "Proposed solution",
-            "Detailed project plan and budget",
-            "Adviser acknowledgement",
-            "Principal acknowledgement"
+            "Original essay of 500–750 words",
+            "Title page with required entrant and school information",
+            "Double-spaced, single-sided formatting"
           ],
           "optional": []
         },
-        "essays": [],
+        "essays": [
+          {
+            "prompt": "With President Ford as an example, how will you use your interests to help other people and strengthen your school, community, or society?",
+            "word_limit": 750,
+            "required": true
+          }
+        ],
         "recommendations": {
           "count": null,
           "notes": null
@@ -294,24 +283,22 @@
           "notes": null
         },
         "selection_criteria": [
-          "Community impact",
-          "Feasibility",
-          "Student leadership",
-          "Prior success and sustainability for legacy grants"
+          "Understanding of Ford's life and leadership",
+          "Connection to personal interests and specific service to the community"
         ],
-        "notes": "Project runs February 15–May 14, 2027; final report due May 21, 2027. Application fee not stated on public pages."
+        "notes": "Sponsor lists 5 PM EST in one place and 5 PM EDT in another; confirm exact cutoff with sponsor. AI use results in disqualification. Opening date not published."
       },
       "verification": {
         "status": "verified",
-        "first_discovered": "2026-12-11",
-        "imported_at": "2026-12-11",
-        "last_verified": "2026-12-11",
-        "last_updated": "2026-12-11",
+        "first_discovered": "2026-12-12",
+        "imported_at": "2026-12-13",
+        "last_verified": "2026-12-12",
+        "last_updated": "2026-12-12",
         "material_change": null
       },
       "relevance": {
-        "level": "high",
-        "rationale": "Can fund student-led engineering outreach, technical education or other community projects with measurable impact."
+        "level": "moderate",
+        "rationale": "Offers an opportunity to articulate how scientific and engineering interests support community service and leadership."
       }
     }
   ]
