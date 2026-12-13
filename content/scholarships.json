@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-12T00:00:45Z",
+  "generated_at": "2026-12-13T00:00:45Z",
   "kind": "snapshot",
   "records": [
     {
@@ -935,6 +935,156 @@
     {
       "application": {
         "availability": "open_verified",
+        "deadline": "2027-03-12",
+        "deadline_confidence": "confirmed",
+        "deadline_time": null,
+        "deadline_timezone": null,
+        "essays": [
+          {
+            "prompt": "With President Ford as an example, how will you use your interests to help other people and strengthen your school, community, or society?",
+            "required": true,
+            "word_limit": 750
+          }
+        ],
+        "interviews": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Sponsor lists 5 PM EST in one place and 5 PM EDT in another; confirm exact cutoff with sponsor. AI use results in disqualification. Opening date not published.",
+        "opens": null,
+        "portfolio": {
+          "notes": null,
+          "required": null
+        },
+        "process": "Submit an original 500–750 word essay with required title page through the official form.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Original essay of 500–750 words",
+            "Title page with required entrant and school information",
+            "Double-spaced, single-sided formatting"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [],
+        "selection_criteria": [
+          "Understanding of Ford's life and leadership",
+          "Connection to personal interests and specific service to the community"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": "https://forms.monday.com/forms/eee2b1d9958ae88adc6645c45519d38a?r=use1",
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "First USD 2,500; second USD 1,500; third USD 1,000; up to seven honorable mentions USD 500 each. Winners notified around June 15, 2027. Permitted uses and exact payment timing not stated.",
+        "disbursement_timing": "unknown",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 2500,
+        "min_per_recipient": 500,
+        "permitted_uses": [],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "essay_based",
+      "costs": {
+        "application_fee": null,
+        "currency": null,
+        "notes": null,
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "gerald-ford-student-writing-challenge-2027",
+      "disciplines": [
+        "any_field"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "unknown",
+        "age_rule": null,
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": null,
+        "max_grade": 12,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": null,
+        "min_grade": 9,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": null,
+        "other": [
+          "One entry per student per school year.",
+          "Household members or children of employees of the museum or foundation are excluded."
+        ],
+        "residency": {
+          "countries": [
+            "US"
+          ],
+          "notes": "Students in grades 9–12 in the United States.",
+          "requirement": "national",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://geraldrfordfoundation.org/student-writing-challenge",
+      "organization": "Gerald R. Ford Presidential Foundation",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Offers an opportunity to articulate how scientific and engineering interests support community service and leadership."
+      },
+      "scholarship_id": "gerald-ford-student-writing-challenge",
+      "sources": [
+        "https://geraldrfordfoundation.org/student-writing-challenge",
+        "https://forms.monday.com/forms/eee2b1d9958ae88adc6645c45519d38a?r=use1"
+      ],
+      "summary": "National essay contest about using personal interests to serve others, grounded in the example of President Ford.",
+      "tags": [
+        "writing",
+        "leadership",
+        "community-service"
+      ],
+      "title": "President Gerald R. Ford Student Writing Challenge",
+      "verification": {
+        "first_discovered": "2026-12-12",
+        "imported_at": "2026-12-13",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
         "deadline": "2027-01-01",
         "deadline_confidence": "confirmed",
         "deadline_time": null,
@@ -1075,6 +1225,153 @@
         "imported_at": "2026-12-10",
         "last_updated": "2026-12-10",
         "last_verified": "2026-12-10",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
+        "deadline": "2026-12-13",
+        "deadline_confidence": "confirmed",
+        "deadline_time": "23:59",
+        "deadline_timezone": "America/New_York",
+        "essays": [],
+        "interviews": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Top ten teams per category advance; finalists submit videos February 9–March 2, 2027. Three judged cash prizes per category.",
+        "opens": "2026-09-09",
+        "portfolio": {
+          "notes": null,
+          "required": null
+        },
+        "process": "Select a challenge and submit a completed online entry describing the proposed innovation. Finalists submit a one-minute pitch video.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Online entry form",
+            "Original innovation concept and description",
+            "Target market and competitive advantage",
+            "Parent or guardian agreement for minors"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [],
+        "selection_criteria": [
+          "Innovation and relevance",
+          "Clarity of solution",
+          "Target market",
+          "Market opportunity and competitive advantage"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": "https://wsi.awardsplatform.com/",
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Per challenge category, team prizes are USD 1,500, 600 and 300 for first, second and third; a solo entrant receives the team award, while teams split awards. Cash prizes; no college deferral stated. Exact payment date unstated.",
+        "disbursement_timing": "immediate",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 1500,
+        "min_per_recipient": null,
+        "permitted_uses": [],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "innovation_entrepreneurship",
+      "costs": {
+        "application_fee": 0,
+        "currency": "USD",
+        "notes": null,
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "nfte-world-series-innovation-impact-2027",
+      "disciplines": [
+        "any_field"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "unknown",
+        "age_rule": null,
+        "citizenship": {
+          "notes": "US citizenship not required.",
+          "requirement": "any"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": 24,
+        "max_grade": null,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": 13,
+        "min_grade": null,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": null,
+        "other": [
+          "Individual or team of up to four.",
+          "Parent or guardian must enter the participation agreement on behalf of minors."
+        ],
+        "residency": {
+          "countries": [],
+          "notes": "Worldwide.",
+          "requirement": "any",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://innovation.nfte.com/impact-challenges/",
+      "organization": "Network for Teaching Entrepreneurship (NFTE)",
+      "relevance": {
+        "level": "high",
+        "rationale": "Encourages practical technology ideation and communicating engineering solutions to community problems."
+      },
+      "scholarship_id": "nfte-world-series-innovation-impact",
+      "sources": [
+        "https://innovation.nfte.com/impact-challenges/",
+        "https://innovation.nfte.com/participation-agreement/",
+        "https://nfte.com/events/2026-27-world-series-of-innovation-new-challenges-launch-sept-9/",
+        "https://innovation.nfte.com/sponsors/"
+      ],
+      "summary": "Free international idea competition addressing sustainable development challenges through entrepreneurship. Five challenge categories include responsible AI and workforce skills.",
+      "tags": [
+        "innovation",
+        "entrepreneurship",
+        "team-competition"
+      ],
+      "title": "World Series of Innovation – Impact League",
+      "verification": {
+        "first_discovered": "2026-12-12",
+        "imported_at": "2026-12-13",
+        "last_updated": "2026-12-12",
+        "last_verified": "2026-12-12",
         "material_change": null,
         "status": "verified"
       }
