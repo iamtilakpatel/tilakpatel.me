@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-12T22:39:57Z",
+  "generated_at": "2026-12-13T22:39:57Z",
   "kind": "snapshot",
   "records": [
     {
@@ -338,16 +338,16 @@
         "recommended": [],
         "required": []
       },
-      "application_url": null,
+      "application_url": "https://www.gocivilairpatrol.com/join/youth-in-cadet-program/how-to-join---cadet",
       "availability": "rolling",
       "category": "community_organization",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
+        "cost_type": "paid",
+        "currency": "USD",
         "financial_aid": null,
-        "notes": "Local squadron costs vary.",
+        "notes": "Approximate annual dues $25–$50 by location; a fully active first year may cost $300–$600 before assistance. Verify local dues.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
@@ -375,26 +375,26 @@
       "eligibility": {
         "age_reference": "unknown",
         "citizenship": {
-          "notes": null,
+          "notes": "U.S. citizens and permanent residents eligible; other legally admitted applicants may request a waiver through the squadron.",
           "requirement": "unknown"
         },
         "grade_max": null,
         "grade_min": null,
-        "max_age": null,
-        "min_age": null,
-        "notes": "Cadet age requirements were not reviewed; check with a local squadron.",
+        "max_age": 18,
+        "min_age": 12,
+        "notes": "Normally ages 12–18 when joining; certain school squadrons accept sixth graders under 12.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "stated",
         "work_authorization": {
           "notes": null,
           "required": null
         }
       },
-      "format": "unknown",
+      "format": "in_person",
       "location": {
         "city": null,
         "country": "US",
@@ -415,13 +415,17 @@
         "notes": null
       },
       "responsibilities": [
-        "Join a local squadron and take part in cadet activities."
+        "Visit a local squadron and attend three meetings before joining; participate in recurring aerospace, leadership and fitness activities."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
+      "sources": [
+        "https://www.gocivilairpatrol.com/programs/cadets",
+        "https://www.gocivilairpatrol.com/join/youth-in-cadet-program/cadet-faqs/cadet-faq",
+        "https://www.gocivilairpatrol.com/join/youth-in-cadet-program/how-to-join---cadet"
+      ],
       "summary": "A cadet programme run through local squadrons covering aviation and leadership; cost and requirements depend on the squadron.",
       "tags": [
         "cadets",
@@ -432,10 +436,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed cadet entry ages, citizenship exceptions, approximate dues and local joining process.",
+        "status": "verified"
       }
     },
     {
@@ -668,7 +672,7 @@
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported free; local event scheduling applies.",
+        "notes": "Free introductory flights; subject to local scheduling and availability.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": 0
@@ -678,7 +682,7 @@
       "dates": {
         "deadline": null,
         "deadline_confidence": "unknown",
-        "notes": "Scheduled through local chapters and events.",
+        "notes": "International Young Eagles Day June 12, 2027; local event dates and seats vary.",
         "opens": null,
         "program_end": null,
         "program_start": null,
@@ -703,7 +707,7 @@
         "grade_min": null,
         "max_age": 17,
         "min_age": 8,
-        "notes": "Ages 8-17 (reported).",
+        "notes": "Ages 8–17; local event registration and parent or guardian requirements apply.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -740,7 +744,10 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
+      "sources": [
+        "https://www.eaa.org/eaa/youth/free-ye-flights",
+        "https://chapters.eaa.org/eaa129/young-eagles"
+      ],
       "summary": "A free introductory flight programme for young people, run through local EAA chapters and events.",
       "tags": [
         "flight",
@@ -751,10 +758,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed free introductory flights, participant ages and 2027 national event date.",
+        "status": "verified"
       }
     },
     {
@@ -987,7 +994,7 @@
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "A free curriculum was reported.",
+        "notes": "Free aviation STEM curriculum; technology assistance grant available to eligible schools.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
@@ -996,8 +1003,8 @@
       "cycle_id": "gama-aviation-design-challenge-2026",
       "dates": {
         "deadline": "2026-12-18",
-        "deadline_confidence": "reported",
-        "notes": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Official page lists registration open for the 2027 challenge through December 18, 2026; technology assistance applications due January 7, 2027. Direct registration form not independently inspected.",
         "opens": null,
         "program_end": null,
         "program_start": null,
@@ -1021,11 +1028,11 @@
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 12,
+        "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "Participation is reported through a school team.",
+        "notes": "For participating U.S. high schools; school team.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -1064,8 +1071,10 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A school-team aircraft design competition built around a free flight-simulation curriculum, reported with a December 18, 2026 deadline.",
+      "sources": [
+        "https://gama.aero/opportunities-in-ga/aviation-challenge/"
+      ],
+      "summary": "2027 school-team aircraft design competition using X-Plane 12 and free aviation STEM curriculum.",
       "tags": [
         "competition",
         "aviation",
@@ -1075,10 +1084,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Official 2027 competition registration deadline and school-team curriculum confirmed.",
+        "status": "verified"
       }
     },
     {
@@ -1637,7 +1646,7 @@
         "recommended": [],
         "required": []
       },
-      "application_url": null,
+      "application_url": "https://zerorobotics.mit.edu/forms/5/public",
       "availability": "open_reported",
       "category": "competition",
       "cost": {
@@ -1646,7 +1655,7 @@
         "cost_type": "free",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported free.",
+        "notes": "Free for every team per official site.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
@@ -1655,11 +1664,11 @@
       "cycle_id": "mit-zero-robotics-2026",
       "dates": {
         "deadline": "2026-12-16",
-        "deadline_confidence": "reported",
-        "notes": null,
-        "opens": null,
-        "program_end": null,
-        "program_start": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Five-week competition; final planned February 19, 2027. Official announcement confirms registration open, direct form not independently accessible.",
+        "opens": "2026-10-16",
+        "program_end": "2027-02-12",
+        "program_start": "2027-01-11",
         "rolling": false
       },
       "deliverables": [
@@ -1671,8 +1680,8 @@
       ],
       "duration": {
         "notes": null,
-        "weeks_max": null,
-        "weeks_min": null
+        "weeks_max": 5,
+        "weeks_min": 5
       },
       "eligibility": {
         "age_reference": "unknown",
@@ -1680,11 +1689,11 @@
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
+        "grade_max": 12,
+        "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "High-school team participation was reported.",
+        "notes": "High-school teams with adult advisor; official announcement says at least four students, FAQ says three; confirm with organizers. International participation subject to MIT export restrictions.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -1723,8 +1732,13 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A team competition that runs student code on robots aboard the International Space Station; the reviewed link is the public team form. Reported with a December 16, 2026 deadline.",
+      "sources": [
+        "https://www.zerorobotics.mit.edu/",
+        "https://zerorobotics.mit.edu/announcements/87/",
+        "https://www.zerorobotics.mit.edu/tournaments/46/",
+        "https://www.media.mit.edu/events/zero-robotics-2027-high-school-program-registration-is-open/"
+      ],
+      "summary": "High-school team programming competition using NASA Astrobee robots aboard the ISS; international participation subject to export restrictions.",
       "tags": [
         "competition",
         "robotics",
@@ -1734,10 +1748,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed 2027 high-school tournament schedule, fee and official team registration window.",
+        "status": "verified"
       }
     },
     {
@@ -1752,10 +1766,10 @@
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "unknown",
-        "currency": null,
+        "cost_type": "paid",
+        "currency": "USD",
         "financial_aid": null,
-        "notes": "Membership and club costs vary.",
+        "notes": "Junior membership $30 for ages 15 and under; other age brackets and club fees vary.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
@@ -1790,13 +1804,13 @@
         "grade_min": null,
         "max_age": null,
         "min_age": null,
-        "notes": "Membership requirements were not reviewed.",
+        "notes": "Junior membership rate applies through age 15; association membership has additional age categories.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "unknown",
+        "status": "conditional",
         "work_authorization": {
           "notes": null,
           "required": null
@@ -1827,7 +1841,9 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
+      "sources": [
+        "https://www.nar.org/content.aspx?club_id=114127&module_id=721450&page_id=22"
+      ],
       "summary": "A model-rocketry association with local clubs; membership and club options vary by location.",
       "tags": [
         "rocketry",
@@ -1838,10 +1854,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed junior membership fee and age bracket from official membership rate table.",
+        "status": "verified"
       }
     },
     {
@@ -2712,7 +2728,7 @@
         "recommended": [],
         "required": []
       },
-      "application_url": null,
+      "application_url": "https://uas4stem.regfox.com/2027-uas4stem-drone-competition",
       "availability": "open_reported",
       "category": "competition",
       "cost": {
@@ -2721,7 +2737,7 @@
         "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "Reported at $995-$1,495 per team.",
+        "notes": "Previously reported $995–$1,495 per team; current division pricing not reverified.",
         "stipend": null,
         "tuition_max": 1495,
         "tuition_min": 995
@@ -2730,9 +2746,9 @@
       "cycle_id": "uas4stem-2027",
       "dates": {
         "deadline": "2027-01-12",
-        "deadline_confidence": "reported",
-        "notes": null,
-        "opens": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Roster due January 19; intermediate/advanced virtual preliminaries April 14–28, beginner May 12–26; invited championship July 26–28 in Oshkosh, Wisconsin. Registration announced open; form not independently accessible.",
+        "opens": "2026-09-01",
         "program_end": null,
         "program_start": null,
         "rolling": false
@@ -2759,25 +2775,25 @@
         "grade_min": null,
         "max_age": 19,
         "min_age": 11,
-        "notes": "Ages 11-19 (reported).",
+        "notes": "Prior reported ages 11–19; current division-specific age rules not independently verified.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
           "states": []
         },
-        "status": "stated",
+        "status": "conditional",
         "work_authorization": {
           "notes": null,
           "required": null
         }
       },
-      "format": "unknown",
+      "format": "hybrid",
       "location": {
         "city": null,
         "country": "US",
-        "notes": null,
+        "notes": "Virtual competitions; invited in-person championship at AirVenture, Oshkosh, Wisconsin.",
         "region": null,
-        "remote": false
+        "remote": true
       },
       "official_url": "https://amablog.modelaircraft.org/uas4stem/",
       "organization": "Academy of Model Aeronautics",
@@ -2798,8 +2814,12 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "An autonomous drone engineering competition for teams, reported with a January 12, 2027 deadline and a per-team cost.",
+      "sources": [
+        "https://amablog.modelaircraft.org/uas4stem/",
+        "https://www.amaflightschool.org/blog/uas4stem-2027-registration-open",
+        "https://amablog.modelaircraft.org/uas4stem/2026/09/02/uas4stem-2026-season-registration-now-open/"
+      ],
+      "summary": "Teams build, program and fly drones in a mission-driven engineering competition with virtual preliminary rounds.",
       "tags": [
         "competition",
         "drones",
@@ -2809,10 +2829,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Verified season opening, registration deadline, division schedules and direct registration link.",
+        "status": "verified"
       }
     },
     {
@@ -2843,7 +2863,7 @@
       "dates": {
         "deadline": "2027-01-11",
         "deadline_confidence": "confirmed",
-        "notes": "Deadline 11:59 pm Central on January 11; information session December 9, 2026 at 4 pm Central. FAQ contains a conflicting recommendation-letter date; use application page deadline.",
+        "notes": "Deadline January 11, 2027, 11:59 pm Central; optional recommendation also due then per current FAQ. December 9 information session has passed.",
         "opens": null,
         "program_end": "2027-08-06",
         "program_start": "2027-06-14",
@@ -2926,9 +2946,9 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-09",
-        "last_verified": "2026-12-12",
-        "material_change": "Confirmed application window, dates, stipend, residency, work authorization and housing; minimum age remains unresolved.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Current FAQ confirms optional recommendation and aligns its deadline with January 11 application deadline.",
         "status": "verified"
       }
     },
@@ -2946,8 +2966,8 @@
         "application_fee": null,
         "cost_type": "paid",
         "currency": "USD",
-        "financial_aid": null,
-        "notes": "Reported at $3,500-$4,000.",
+        "financial_aid": "Need-based 25%, 50%, 75% and 100% waivers; payment plans available.",
+        "notes": "Early bird $3,500; standard $4,000; individual transportation not covered.",
         "stipend": null,
         "tuition_max": 4000,
         "tuition_min": 3500
@@ -2956,11 +2976,11 @@
       "cycle_id": "uconn-explore-engineering-2027",
       "dates": {
         "deadline": "2027-04-15",
-        "deadline_confidence": "reported",
-        "notes": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Applications coming soon; early bird February 1 through March 1, standard March 1 through April 15, 2027.",
         "opens": "2027-02-01",
-        "program_end": null,
-        "program_start": null,
+        "program_end": "2027-07-23",
+        "program_start": "2027-07-11",
         "rolling": false
       },
       "deliverables": [],
@@ -2982,7 +3002,7 @@
         "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "Rising grades 9-11 (reported).",
+        "notes": "Entering grades 9–11 in fall 2027; out-of-state welcome; rising seniors welcome but may find camp insufficiently challenging.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -3011,7 +3031,7 @@
         "rationale": "Broad engineering labs with no aerospace focus and a high reported cost."
       },
       "residential": {
-        "available": null,
+        "available": true,
         "notes": null
       },
       "responsibilities": [
@@ -3021,7 +3041,9 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
+      "sources": [
+        "https://vergnano.institute.uconn.edu/programs-opportunities/k-12-programs/explore-engineering/"
+      ],
       "summary": "An engineering lab experience for rising grades 9-11 reported with an application window from February 1 to April 15, 2027.",
       "tags": [
         "camp",
@@ -3031,10 +3053,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed 2027 residential dates, opening, fee tiers and need-based fee waivers.",
+        "status": "verified"
       }
     },
     {
@@ -3303,7 +3325,7 @@
       "eligibility": {
         "age_reference": "unknown",
         "citizenship": {
-          "notes": null,
+          "notes": "International students on a visa may apply if residing in an eligible Midwest state with parent or guardian.",
           "requirement": "unknown"
         },
         "grade_max": 12,
@@ -3371,9 +3393,9 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-10",
-        "last_verified": "2026-12-10",
-        "material_change": "Confirmed planned 2027 application opening and published program overview (grades, eligible states, research duration and housing).",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Clarified published visa-holder eligibility in the existing regional research program.",
         "status": "verified"
       }
     },
@@ -3507,7 +3529,7 @@
         "cost_type": "paid",
         "currency": "USD",
         "financial_aid": null,
-        "notes": "$750 was reported.",
+        "notes": "Official 2027 program fee $750.",
         "stipend": null,
         "tuition_max": 750,
         "tuition_min": 750
@@ -3516,8 +3538,8 @@
       "cycle_id": "usna-summer-stem-2027",
       "dates": {
         "deadline": "2027-03-31",
-        "deadline_confidence": "reported",
-        "notes": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Applications open January 5 at 9 am Eastern; June 7–12 rising grades 9–10; June 14–19 rising grades 10–11; June 21–25 rising grade 11. Confirm assigned session.",
         "opens": "2027-01-05",
         "program_end": null,
         "program_start": null,
@@ -3545,7 +3567,7 @@
         "grade_min": 9,
         "max_age": null,
         "min_age": null,
-        "notes": "Rising grades 9-11 (reported).",
+        "notes": "Rising grades 9–11; session grade restrictions apply.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -3584,7 +3606,10 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
+      "sources": [
+        "https://usna.edu/Admissions/Programs/STEM.php",
+        "https://www.usna.edu/Admissions/Programs/index.php"
+      ],
       "summary": "A summer STEM programme at the Naval Academy reported for rising grades 9-11, with an application window from January 5 to March 31, 2027.",
       "tags": [
         "camp",
@@ -3595,10 +3620,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-13",
+        "material_change": "Confirmed 2027 application window, fee and grade-specific session dates.",
+        "status": "verified"
       }
     },
     {
