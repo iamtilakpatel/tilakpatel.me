@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-13T22:39:57Z",
+  "generated_at": "2026-12-14T22:39:59Z",
   "kind": "snapshot",
   "records": [
     {
@@ -554,16 +554,16 @@
         "recommended": [],
         "required": []
       },
-      "application_url": null,
-      "availability": "unknown",
+      "application_url": "https://www.eaa.org/education/air-academy/participant-application-form",
+      "availability": "open_reported",
       "category": "educational_program",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
         "cost_type": "paid",
         "currency": "USD",
-        "financial_aid": null,
-        "notes": "Reported at $1,350-$1,700.",
+        "financial_aid": "Chapter sponsorship and need-based camperships possible; chapter timeline lists April 2 campership application deadline.",
+        "notes": "$1,350 ages 14–15; $1,700 ages 16–17.",
         "stipend": null,
         "tuition_max": 1700,
         "tuition_min": 1350
@@ -573,7 +573,7 @@
       "dates": {
         "deadline": null,
         "deadline_confidence": "unknown",
-        "notes": "Seat availability was reported as something to check; no date was published.",
+        "notes": "2027 registration open per EAA chapter resources. Ages 14–15: June 28–July 3 or July 12–17. Ages 16–17: July 20–28 or July 30–August 7. Chapter-sponsored camper application due March 8; general deadline not established.",
         "opens": null,
         "program_end": null,
         "program_start": null,
@@ -587,12 +587,12 @@
         "manufacturing_testing"
       ],
       "duration": {
-        "notes": null,
+        "notes": "Six-day sessions for ages 14–15; nine-day sessions for ages 16–17.",
         "weeks_max": null,
         "weeks_min": null
       },
       "eligibility": {
-        "age_reference": "unknown",
+        "age_reference": "program_start",
         "citizenship": {
           "notes": null,
           "requirement": "unknown"
@@ -601,7 +601,7 @@
         "grade_min": null,
         "max_age": 17,
         "min_age": 14,
-        "notes": "Ages 14-17 (reported).",
+        "notes": "Age at selected camp: 14–15 or 16–17 depending on session.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -631,7 +631,7 @@
       },
       "residential": {
         "available": true,
-        "notes": "An overnight camp (reported)."
+        "notes": "Overnight camp."
       },
       "responsibilities": [
         "Take part in aircraft fabrication activities."
@@ -640,8 +640,12 @@
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "An overnight aviation camp reported to include aircraft fabrication work; seat availability was unconfirmed.",
+      "sources": [
+        "https://www.eaa.org/education/eaa-air-academy/overnight_camps",
+        "https://www2.eaa.org/education/air-academy/chapter-resources",
+        "https://www.eaa.org/education/air-academy/participant-application-form"
+      ],
+      "summary": "Residential aviation camp with possible sheet metal, composites, 3D printing and flight simulation activities; official registration open, individual session seats unconfirmed.",
       "tags": [
         "camp",
         "aviation",
@@ -651,10 +655,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-14",
+        "last_verified": "2026-12-14",
+        "material_change": "Confirmed 2027 registration, age-specific session dates and prices, direct camper application and chapter sponsorship process; session seats not verified.",
+        "status": "verified"
       }
     },
     {
@@ -1335,9 +1339,9 @@
       "cycle_id": "lockheed-martin-space-2027",
       "dates": {
         "deadline": "2027-01-03",
-        "deadline_confidence": "reported",
-        "notes": null,
-        "opens": null,
+        "deadline_confidence": "confirmed",
+        "notes": "Summer internship June–August 2027; individual requisitions and active application forms not verified.",
+        "opens": "2026-11-02",
         "program_end": null,
         "program_start": null,
         "rolling": false
@@ -1361,9 +1365,9 @@
         "grade_min": null,
         "max_age": null,
         "min_age": 16,
-        "notes": "16 or older by the start date, and enrolled at a local school (reported).",
+        "notes": "Age 16 by internship start; enrolled at local high school and within commutable distance of participating facility; May graduates excluded; STEM interest required.",
         "residency": {
-          "notes": "A local school requirement was reported.",
+          "notes": "Local school and commutable distance required.",
           "requirement": "local",
           "states": []
         },
@@ -1377,7 +1381,7 @@
       "location": {
         "city": null,
         "country": "US",
-        "notes": null,
+        "notes": "Published locations include Sunnyvale CA, Cape Canaveral FL, King of Prussia/Valley Forge PA, Huntsville AL and Herndon VA.",
         "region": "Multiple states",
         "remote": false
       },
@@ -1394,14 +1398,16 @@
         "notes": null
       },
       "responsibilities": [
-        "Work as a high-school intern within a company team."
+        "Participate in on-the-job training, mentoring and professional development."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
-      "sources": [],
-      "summary": "A high-school internship pathway into an aerospace company, reported to require applicants to be 16 by the start date and enrolled at a local school.",
+      "sources": [
+        "https://sustainability.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html"
+      ],
+      "summary": "Aerospace company high-school internship with on-the-job training and mentoring; individual placement details not confirmed.",
       "tags": [
         "internship",
         "aerospace",
@@ -1411,10 +1417,10 @@
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-08",
-        "last_verified": null,
-        "material_change": null,
-        "status": "unverified"
+        "last_updated": "2026-12-14",
+        "last_verified": "2026-12-14",
+        "material_change": "Official 2027 application window, participating locations, age and local school/commute requirements confirmed; individual requisitions not verified.",
+        "status": "verified"
       }
     },
     {
@@ -2607,6 +2613,125 @@
         "last_verified": null,
         "material_change": null,
         "status": "unverified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "Transcript, short essays and one recommendation required.",
+        "recommended": [],
+        "required": [
+          "Strong programming skills and independent coding ability",
+          "Solid mathematics foundation",
+          "Interest in AI and healthcare"
+        ]
+      },
+      "application_url": "https://web.cvent.com/event/f5ff1253-faf5-4072-8ea0-ce3e0471fa05/register?rt=N3hsu16D0Uyk5IE7A0TiSA",
+      "availability": "open_verified",
+      "category": "mentored_research_program",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": 50,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "Partial or full need-based aid for eligible U.S. residents regardless of citizenship; application fee waived on dedicated financial aid application.",
+        "notes": "Tuition non-refundable; payment due within 48 hours of admission offer.",
+        "stipend": null,
+        "tuition_max": 3000,
+        "tuition_min": 3000
+      },
+      "cycle": "2027",
+      "cycle_id": "stanford-aimi-summer-research-2027",
+      "dates": {
+        "deadline": "2027-02-01",
+        "deadline_confidence": "confirmed",
+        "notes": "Financial aid application January 15; standard application February 1; recommendation February 8, all 11:59 p.m. Pacific. Session A June 14–25 or B July 12–23, 2027.",
+        "opens": "2026-11-10",
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Team research project deliverables and final research presentation."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Weekdays 9 a.m.–1 p.m. Pacific plus independent work.",
+        "weeks_max": 2,
+        "weeks_min": 2
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "notes": "U.S. and international applicants accepted.",
+          "requirement": "any"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": 15,
+        "notes": "Older than 14 by session start; entering grades 9–12 in fall 2027; full attendance required.",
+        "residency": {
+          "notes": "Financial aid limited to residents of the United States with required documentation.",
+          "requirement": "any",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": "Tuition-based virtual program, not employment; no work authorization requirement stated.",
+          "required": null
+        }
+      },
+      "format": "remote",
+      "location": {
+        "city": "Palo Alto",
+        "country": "US",
+        "notes": "Stanford-based; fully virtual, international applicants welcome.",
+        "region": "California",
+        "remote": true
+      },
+      "official_url": "https://aimi.stanford.edu/education/summer-research-internship",
+      "organization": "Stanford Center for Artificial Intelligence in Medicine and Imaging",
+      "program_id": "stanford-aimi-summer-research",
+      "record_type": "summer_research_program",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Transferable AI, image-analysis and research skills, but biomedical focus and short tuition-based format rather than aerospace industry work."
+      },
+      "residential": {
+        "available": false,
+        "notes": "Virtual only."
+      },
+      "responsibilities": [
+        "Formulate research questions and investigate health AI datasets in a small team.",
+        "Apply programming and model evaluation concepts; analyze results with mentor guidance.",
+        "Complete independent project work outside scheduled sessions."
+      ],
+      "selectivity": {
+        "evidence": "Official FAQ expects approximately 100 students across two sessions; acceptance rate not published.",
+        "level": "competitive"
+      },
+      "sources": [
+        "https://aimi.stanford.edu/education/summer-research-internship",
+        "https://web.cvent.com/event/f5ff1253-faf5-4072-8ea0-ce3e0471fa05/register?rt=N3hsu16D0Uyk5IE7A0TiSA",
+        "https://aimi.stanford.edu/hs-student-programs/student-research"
+      ],
+      "summary": "Two-week tuition-based virtual research experience in health AI. Small teams work with Stanford mentors on research questions and medical datasets alongside technical instruction.",
+      "tags": [
+        "research",
+        "ai",
+        "computational",
+        "remote"
+      ],
+      "title": "Stanford AIMI Summer Research Internship",
+      "verification": {
+        "first_discovered": "2026-12-14",
+        "imported_at": "2026-12-14",
+        "last_updated": "2026-12-14",
+        "last_verified": "2026-12-14",
+        "material_change": null,
+        "status": "verified"
       }
     },
     {
