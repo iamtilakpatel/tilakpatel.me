@@ -1,36 +1,39 @@
 {
   "schema_version": "1.0",
   "kind": "incremental",
-  "generated_at": "2026-12-14T00:00:52Z",
+  "generated_at": "2026-12-15T00:02:03.192Z",
   "cycle_focus": "2026-2027",
   "records": [
     {
-      "scholarship_id": "project-paradigm-challenge",
-      "cycle_id": "project-paradigm-challenge-2027",
+      "scholarship_id": "earth-prize",
+      "cycle_id": "earth-prize-2027",
       "cycle": "2027",
-      "title": "The Paradigm Challenge",
-      "organization": "Project Paradigm",
-      "category": "innovation_entrepreneurship",
+      "title": "The Earth Prize",
+      "organization": "The Earth Foundation",
+      "category": "educational_grant",
       "disciplines": [
-        "any_field"
+        "environmental_science",
+        "general_stem",
+        "prototyping"
       ],
-      "summary": "International judged competition for original solutions to designated real-world problems, including inventions and software.",
+      "summary": "International judged competition funding student-led environmental sustainability projects and offering mentoring.",
       "tags": [
-        "innovation",
-        "engineering-design",
-        "team-competition"
+        "environmental-sustainability",
+        "project-funding",
+        "engineering-design"
       ],
-      "official_url": "https://www.projectparadigm.org/",
-      "application_url": "https://challenge.projectparadigm.org/",
+      "official_url": "https://www.theearthprize.org/competition",
+      "application_url": "https://www.theearthprize.org/onboarding",
       "sources": [
-        "https://www.projectparadigm.org/",
-        "https://www.projectparadigm.org/rules",
-        "https://challenge.projectparadigm.org/"
+        "https://www.theearthprize.org/competition",
+        "https://www.theearthprize.org/rules",
+        "https://www.theearthprize.org/2027",
+        "https://theearthprize.pr.co/274900-registrations-closing-teenagers-worldwide-invited-to-join-100k-earth-prize-to-solve-our-toughest-eco-challenges/"
       ],
       "award": {
         "currency": "USD",
         "min_per_recipient": null,
-        "max_per_recipient": 25000,
+        "max_per_recipient": null,
         "recipients": null,
         "total_program_funding": null,
         "basis": "one_time",
@@ -38,22 +41,24 @@
         "renewal_years": null,
         "max_lifetime_amount": null,
         "renewal_requirements": null,
-        "permitted_uses": [],
+        "permitted_uses": [
+          "Implementing or scaling the team's project"
+        ],
         "disbursement_timing": "unknown",
-        "disbursement_restrictions": "One grand-prize team of four or more shares USD 100,000 instead of its division first-place prize; fewer than four members receive USD 25,000 each. Division prizes for teams of four or more are USD 10,000, 2,000 and 1,000; smaller teams receive 25% of the applicable team prize per member. Remaining finalist teams share up to USD 200; smaller teams receive USD 50 per member. At least 100 finalist entries. Cash prize, not a deferred college scholarship; exact payment date unstated. Travel and tax conditions apply."
+        "disbursement_restrictions": "35 Scholar teams receive USD 500 each; seven regional winning teams receive USD 10,000 each for project implementation. These are team awards, not per-student amounts or deferred tuition. Regional prize is paid in two installments, with the second following initial implementation reporting and a three-month interval; funds are subject to project oversight. Global recognition is separately decided by public voting."
       },
       "costs": {
         "currency": "USD",
         "application_fee": 0,
         "other_costs": null,
-        "notes": null
+        "notes": "Rules expressly prohibit entry or participation charges."
       },
       "eligibility": {
         "status": "stated",
-        "min_age": 4,
-        "max_age": 18,
+        "min_age": 13,
+        "max_age": 19,
         "age_reference": "unknown",
-        "age_rule": "Age measured on actual entry date; oldest member determines division.",
+        "age_rule": "Ages 13–19 at the time of competition.",
         "min_grade": null,
         "max_grade": null,
         "graduation_years": [],
@@ -67,11 +72,11 @@
           "requirement": "any",
           "states": [],
           "countries": [],
-          "notes": "Worldwide subject to excluded sanctioned jurisdictions and other legal restrictions in the official rules."
+          "notes": "Open worldwide."
         },
         "citizenship": {
           "requirement": "unknown",
-          "notes": "No general US citizenship requirement stated; sanctions, legal and travel restrictions apply."
+          "notes": "No separate citizenship restriction stated."
         },
         "financial_need": {
           "required": null,
@@ -87,33 +92,51 @@
         },
         "academic_interests": [],
         "other": [
-          "Parent or guardian permission required.",
-          "Every team member must qualify; solo or team of any size.",
-          "Sponsor-related persons and households excluded."
+          "Currently in secondary education, including home education; tertiary students excluded.",
+          "Individual or team of up to five; each member registers separately.",
+          "Parental or guardian consent for minors.",
+          "Foundation affiliates and specified relations excluded."
         ],
         "exceptions": [],
-        "notes": "Ages 14–18 form the oldest division. Winners must complete verification and consent documents; travel requirements may affect prizes."
+        "notes": "Educator support is optional; student-led original work required."
       },
       "application": {
         "availability": "open_verified",
-        "opens": "2025-05-02",
-        "deadline": "2027-05-01",
+        "opens": "2026-01-11",
+        "deadline": "2027-01-10",
         "deadline_time": null,
         "deadline_timezone": null,
         "deadline_confidence": "confirmed",
         "rolling": false,
-        "rounds": [],
-        "process": "Register and submit original English-language idea through the official entry form.",
+        "rounds": [
+          {
+            "name": "Project submission",
+            "opens": null,
+            "deadline": "2027-01-31",
+            "deadline_time": null,
+            "deadline_timezone": null,
+            "notes": "Submit the completed Earth Prize Blueprint."
+          },
+          {
+            "name": "Scholar submission",
+            "opens": "2027-03-03",
+            "deadline": "2027-03-31",
+            "deadline_time": null,
+            "deadline_timezone": null,
+            "notes": "Shortlisted Scholar teams only. Rules state 12 PM CET; confirm daylight-saving interpretation."
+          }
+        ],
+        "process": "Register individually, obtain any required parental consent and form the team. Team lead submits the Blueprint; shortlisted teams refine it with mentoring.",
         "requirements": {
           "mandatory": [
-            "Team name and member details",
-            "Brief idea statement of 140 characters or fewer",
-            "Idea category and explanation",
-            "Responses to participation questions",
-            "Parent or guardian permission"
+            "Online registration",
+            "Project problem research and stakeholder validation",
+            "Evidence of prototype or test",
+            "Implementation plan and budget",
+            "Video pitch"
           ],
           "optional": [
-            "Supporting files or video links"
+            "Educator support"
           ]
         },
         "essays": [],
@@ -126,64 +149,64 @@
           "notes": null
         },
         "portfolio": {
-          "required": null,
-          "notes": null
+          "required": true,
+          "notes": "Evidence of a tangible solution or test is evaluated."
         },
         "interviews": {
           "required": null,
-          "notes": null
+          "notes": "Regional winner candidates participate in a live panel interview."
         },
         "selection_criteria": [
-          "Effectiveness",
-          "Feasibility",
-          "Originality",
-          "Clarity of presentation",
-          "Collaboration"
+          "Problem validation",
+          "Proof of concept",
+          "Solution quality",
+          "Next steps and commitment",
+          "Feasibility and planning",
+          "Communication"
         ],
-        "notes": "Rules state 11:59 p.m. PST on May 1; fixed standard time wording during daylight-saving season is ambiguous, so submit early. Entries received more than 30 days before the deadline qualify for feedback. Review perpetual nonexclusive entry license and publicity provisions before submitting."
+        "notes": "Registration closes before project submission. Exact registration and initial submission cutoff times not published in reviewed rules."
       },
       "verification": {
         "status": "verified",
-        "first_discovered": "2026-12-13",
-        "imported_at": "2026-12-14",
-        "last_verified": "2026-12-13",
-        "last_updated": "2026-12-13",
+        "first_discovered": "2026-12-14",
+        "imported_at": "2026-12-15",
+        "last_verified": "2026-12-14",
+        "last_updated": "2026-12-14",
         "material_change": null
       },
       "relevance": {
         "level": "high",
-        "rationale": "Rewards practical problem-solving, iterative design, and original engineering or software concepts."
+        "rationale": "Supports experimentally tested environmental engineering concepts, design iteration, stakeholder research and implementation funding."
       }
     },
     {
-      "scholarship_id": "blue-ocean-student-entrepreneur",
-      "cycle_id": "blue-ocean-student-entrepreneur-2027",
+      "scholarship_id": "walden-live-deliberately-essay",
+      "cycle_id": "walden-live-deliberately-essay-2027",
       "cycle": "2027",
-      "title": "Blue Ocean Student Entrepreneur Competition",
-      "organization": "Blue Ocean Student Entrepreneurs Corporation",
-      "category": "innovation_entrepreneurship",
+      "title": "Live Deliberately Essay Contest",
+      "organization": "The Walden Woods Project",
+      "category": "essay_based",
       "disciplines": [
         "any_field"
       ],
-      "summary": "Free global high school entrepreneurship pitch competition with judged global and regional cash prizes.",
+      "summary": "International original personal essay competition inspired by the work of Henry David Thoreau.",
       "tags": [
-        "entrepreneurship",
-        "innovation",
-        "video-pitch"
+        "writing",
+        "reflection",
+        "cash-award"
       ],
-      "official_url": "https://blueoceancompetition.org/compete/",
-      "application_url": "https://blueoceancompetition.org/register/",
+      "official_url": "https://www.walden.org/education/essay-contest/",
+      "application_url": "https://walden.dm.networkforgood.com/forms/essay-contest-submission-form-2026-2027",
       "sources": [
-        "https://blueoceancompetition.org/compete/",
-        "https://blueoceancompetition.org/register/",
-        "https://blueoceancompetition.org/submit/",
-        "https://blueoceancompetition.org/faqs/"
+        "https://www.walden.org/education/essay-contest/",
+        "https://www.walden.org/the-2026-2027-live-deliberately-essay-contest-is-now-open/",
+        "https://walden.dm.networkforgood.com/forms/essay-contest-submission-form-2026-2027"
       ],
       "award": {
         "currency": "USD",
-        "min_per_recipient": null,
-        "max_per_recipient": 1000,
-        "recipients": null,
+        "min_per_recipient": 500,
+        "max_per_recipient": 500,
+        "recipients": 3,
         "total_program_funding": null,
         "basis": "one_time",
         "annual_renewal_amount": null,
@@ -192,22 +215,22 @@
         "renewal_requirements": null,
         "permitted_uses": [],
         "disbursement_timing": "unknown",
-        "disbursement_restrictions": "Global pitch prizes USD 1,000, 750 and 500; six regional winning pitches receive USD 500 each; a separate USD 750 popular-choice award exists. Amounts are per winning pitch, not guaranteed per team member. Exact team allocation and payment date not published; no college deferral stated."
+        "disbursement_restrictions": "Typically one winner in each of three age divisions, subject to advisory board discretion. Cash by check in the US or wire abroad, plus a book and certificate. No college deferral specified; payment date and permitted uses not stated."
       },
       "costs": {
-        "currency": "USD",
-        "application_fee": 0,
+        "currency": null,
+        "application_fee": null,
         "other_costs": null,
-        "notes": null
+        "notes": "No entry fee stated; reviewed online form contains no payment field."
       },
       "eligibility": {
         "status": "stated",
-        "min_age": null,
-        "max_age": null,
-        "age_reference": "unknown",
-        "age_rule": null,
-        "min_grade": 9,
-        "max_grade": 12,
+        "min_age": 14,
+        "max_age": 21,
+        "age_reference": "application_deadline",
+        "age_rule": "Ages 14–21 at contest close.",
+        "min_grade": null,
+        "max_grade": null,
         "graduation_years": [],
         "gpa_requirement": {
           "min": null,
@@ -219,11 +242,11 @@
           "requirement": "any",
           "states": [],
           "countries": [],
-          "notes": "Worldwide."
+          "notes": "Open worldwide."
         },
         "citizenship": {
-          "requirement": "any",
-          "notes": "Worldwide high school enrollment or equivalent; no nationality restriction stated."
+          "requirement": "unknown",
+          "notes": "No separate citizenship restriction stated."
         },
         "financial_need": {
           "required": null,
@@ -239,32 +262,29 @@
         },
         "academic_interests": [],
         "other": [
-          "Enrolled in high school or equivalent at registration.",
-          "Individual or team of up to five; every participant registers.",
-          "Homeschooled students ages 14–18 may also compete."
+          "Past winners cannot enter.",
+          "Contestants under 18 need an adult sponsor to review the submission."
         ],
         "exceptions": [
-          "Students graduating after registration may still submit."
+          "Age 22 allowed for college seniors."
         ],
-        "notes": null
+        "notes": "Age divisions 14–16, 17–18 and 19–21."
       },
       "application": {
         "availability": "open_verified",
         "opens": null,
-        "deadline": "2027-02-21",
-        "deadline_time": null,
-        "deadline_timezone": null,
+        "deadline": "2027-01-18",
+        "deadline_time": "12:00",
+        "deadline_timezone": "America/New_York",
         "deadline_confidence": "confirmed",
         "rolling": false,
         "rounds": [],
-        "process": "Register, complete the mini-course, develop a business idea and submit a video file and YouTube link.",
+        "process": "Submit one original English-language essay and accompanying image via the official form.",
         "requirements": {
           "mandatory": [
-            "Individual registration for every team member",
-            "Blue Ocean Mini-Course",
-            "Original English pitch video of 3 to under 5 minutes, under 1 GB",
-            "Strategy Canvas, Three Tiers of Noncustomers and Eliminate-Reduce-Raise-Create Grid",
-            "YouTube upload and submission form"
+            "Original essay of no more than 750 words in Word document format",
+            "Photograph, drawing or painting of the place described",
+            "Adult sponsor review for minors"
           ],
           "optional": []
         },
@@ -283,178 +303,28 @@
         },
         "interviews": {
           "required": null,
-          "notes": null
+          "notes": "Finalists may be interviewed."
         },
         "selection_criteria": [
-          "Value innovation",
-          "Market potential",
-          "Commercial viability and scalability",
-          "Technical feasibility",
-          "Presentation and use of required tools"
+          "Response to prompt",
+          "Focus",
+          "Organization and structure",
+          "Original voice",
+          "Personal reflection"
         ],
-        "notes": "Deadline is 23:59 in the entrant's local time zone; no single IANA zone applies worldwide. Winners announced May 13, 2027. Opening date and award payment date not stated."
+        "notes": "Sponsor announced the contest open on 2026-10-19. AI-generated work is disqualified. Guidelines specify a 2027 filename suffix but the submission form specifies 2026; confirm correct naming before uploading. Artwork is required but unscored."
       },
       "verification": {
         "status": "verified",
-        "first_discovered": "2026-12-13",
-        "imported_at": "2026-12-14",
-        "last_verified": "2026-12-13",
-        "last_updated": "2026-12-13",
-        "material_change": null
-      },
-      "relevance": {
-        "level": "high",
-        "rationale": "Develops commercialization, feasibility analysis and communication skills for student engineering inventions."
-      }
-    },
-    {
-      "scholarship_id": "bri-community-impact",
-      "cycle_id": "bri-community-impact-2027",
-      "cycle": "2027",
-      "title": "Community Impact Contest",
-      "organization": "Bill of Rights Institute",
-      "category": "community_service",
-      "disciplines": [
-        "any_field"
-      ],
-      "summary": "Judged national competition for completed student-led projects addressing community needs through service or entrepreneurship.",
-      "tags": [
-        "leadership",
-        "community-service",
-        "social-innovation"
-      ],
-      "official_url": "https://billofrightsinstitute.org/community-impact-contest/",
-      "application_url": "https://billofrightsinstitute.org/community-impact-contest-application/",
-      "sources": [
-        "https://billofrightsinstitute.org/community-impact-contest/",
-        "https://billofrightsinstitute.org/community-impact-contest/community-impact-contest-rubric/",
-        "https://billofrightsinstitute.org/videos/2026-myimpact-challenge-virtual-fair/"
-      ],
-      "award": {
-        "currency": "USD",
-        "min_per_recipient": null,
-        "max_per_recipient": 10000,
-        "recipients": null,
-        "total_program_funding": null,
-        "basis": "one_time",
-        "annual_renewal_amount": null,
-        "renewal_years": null,
-        "max_lifetime_amount": null,
-        "renewal_requirements": null,
-        "permitted_uses": [],
-        "disbursement_timing": "unknown",
-        "disbursement_restrictions": "Cash prizes per winning entry: USD 10,000, 5,000, 2,500, and up to nine honorable mentions of USD 500. Group awards divided equally. No deferred college payment or specific permitted-use terms stated."
-      },
-      "costs": {
-        "currency": null,
-        "application_fee": null,
-        "other_costs": null,
-        "notes": "No fee stated on accessible sponsor pages; full terms PDF unavailable. Independent sources report no entry fee."
-      },
-      "eligibility": {
-        "status": "stated",
-        "min_age": 13,
-        "max_age": 19,
-        "age_reference": "unknown",
-        "age_rule": "Ages 13–19 and enrolled in middle or high school on January 1, 2027.",
-        "min_grade": null,
-        "max_grade": null,
-        "graduation_years": [],
-        "gpa_requirement": {
-          "min": null,
-          "scale": null,
-          "notes": null
-        },
-        "coursework": [],
-        "residency": {
-          "requirement": "national",
-          "states": [],
-          "countries": [
-            "US"
-          ],
-          "notes": "US citizens and US-based students; includes US territories and Armed Forces Schools Abroad."
-        },
-        "citizenship": {
-          "requirement": "unknown",
-          "notes": "Sponsor describes eligibility as US citizens and US-based young people; do not assume citizenship is required of all US-based entrants."
-        },
-        "financial_need": {
-          "required": null,
-          "notes": null
-        },
-        "membership": {
-          "required": null,
-          "notes": null
-        },
-        "nomination": {
-          "required": null,
-          "notes": null
-        },
-        "academic_interests": [],
-        "other": [
-          "Solo or group of up to five.",
-          "Past grand, first, second or third prize MyImpact winners excluded."
-        ],
-        "exceptions": [],
-        "notes": "Complete official terms require review; linked terms PDF could not be retrieved during verification."
-      },
-      "application": {
-        "availability": "open_verified",
-        "opens": "2026-09-11",
-        "deadline": "2027-04-19",
-        "deadline_time": "23:59",
-        "deadline_timezone": "America/Los_Angeles",
-        "deadline_confidence": "confirmed",
-        "rolling": false,
-        "rounds": [],
-        "process": "Carry out a community impact project and submit through the official application portal.",
-        "requirements": {
-          "mandatory": [
-            "4–6 minute pitch video",
-            "Impact summary sheet",
-            "Civics reflection of at most 750 words",
-            "Project photos, video or other permitted visuals"
-          ],
-          "optional": [
-            "Data visualizations"
-          ]
-        },
-        "essays": [],
-        "recommendations": {
-          "count": null,
-          "notes": null
-        },
-        "transcript": {
-          "required": null,
-          "notes": null
-        },
-        "portfolio": {
-          "required": null,
-          "notes": null
-        },
-        "interviews": {
-          "required": null,
-          "notes": null
-        },
-        "selection_criteria": [
-          "Project need and solution",
-          "Demonstrated accomplishments and impact",
-          "Civic virtues and founding principles",
-          "Reflection on personal growth"
-        ],
-        "notes": "Application page and current dates verified; full linked terms PDF unavailable. No faces of minors may appear in submitted visuals."
-      },
-      "verification": {
-        "status": "verified",
-        "first_discovered": "2026-12-13",
-        "imported_at": "2026-12-14",
-        "last_verified": "2026-12-13",
-        "last_updated": "2026-12-13",
+        "first_discovered": "2026-12-14",
+        "imported_at": "2026-12-15",
+        "last_verified": "2026-12-14",
+        "last_updated": "2026-12-14",
         "material_change": null
       },
       "relevance": {
         "level": "moderate",
-        "rationale": "Engineering-based community service and technology education projects can demonstrate measurable impact and leadership."
+        "rationale": "Develops independent written communication and reflection skills useful across academic disciplines."
       }
     }
   ]
