@@ -1,6 +1,6 @@
 {
   "cycle_focus": "2026-2027",
-  "generated_at": "2026-12-14T00:00:52Z",
+  "generated_at": "2026-12-15T00:02:03.192Z",
   "kind": "snapshot",
   "records": [
     {
@@ -1077,6 +1077,181 @@
     {
       "application": {
         "availability": "open_verified",
+        "deadline": "2027-01-10",
+        "deadline_confidence": "confirmed",
+        "deadline_time": null,
+        "deadline_timezone": null,
+        "essays": [],
+        "interviews": {
+          "notes": "Regional winner candidates participate in a live panel interview.",
+          "required": null
+        },
+        "notes": "Registration closes before project submission. Exact registration and initial submission cutoff times not published in reviewed rules.",
+        "opens": "2026-01-11",
+        "portfolio": {
+          "notes": "Evidence of a tangible solution or test is evaluated.",
+          "required": true
+        },
+        "process": "Register individually, obtain any required parental consent and form the team. Team lead submits the Blueprint; shortlisted teams refine it with mentoring.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Online registration",
+            "Project problem research and stakeholder validation",
+            "Evidence of prototype or test",
+            "Implementation plan and budget",
+            "Video pitch"
+          ],
+          "optional": [
+            "Educator support"
+          ]
+        },
+        "rolling": false,
+        "rounds": [
+          {
+            "deadline": "2027-01-31",
+            "deadline_time": null,
+            "deadline_timezone": null,
+            "name": "Project submission",
+            "notes": "Submit the completed Earth Prize Blueprint.",
+            "opens": null
+          },
+          {
+            "deadline": "2027-03-31",
+            "deadline_time": null,
+            "deadline_timezone": null,
+            "name": "Scholar submission",
+            "notes": "Shortlisted Scholar teams only. Rules state 12 PM CET; confirm daylight-saving interpretation.",
+            "opens": "2027-03-03"
+          }
+        ],
+        "selection_criteria": [
+          "Problem validation",
+          "Proof of concept",
+          "Solution quality",
+          "Next steps and commitment",
+          "Feasibility and planning",
+          "Communication"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": "https://www.theearthprize.org/onboarding",
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "35 Scholar teams receive USD 500 each; seven regional winning teams receive USD 10,000 each for project implementation. These are team awards, not per-student amounts or deferred tuition. Regional prize is paid in two installments, with the second following initial implementation reporting and a three-month interval; funds are subject to project oversight. Global recognition is separately decided by public voting.",
+        "disbursement_timing": "unknown",
+        "max_lifetime_amount": null,
+        "max_per_recipient": null,
+        "min_per_recipient": null,
+        "permitted_uses": [
+          "Implementing or scaling the team's project"
+        ],
+        "recipients": null,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "educational_grant",
+      "costs": {
+        "application_fee": 0,
+        "currency": "USD",
+        "notes": "Rules expressly prohibit entry or participation charges.",
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "earth-prize-2027",
+      "disciplines": [
+        "environmental_science",
+        "general_stem",
+        "prototyping"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "unknown",
+        "age_rule": "Ages 13–19 at the time of competition.",
+        "citizenship": {
+          "notes": "No separate citizenship restriction stated.",
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": 19,
+        "max_grade": null,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": 13,
+        "min_grade": null,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Educator support is optional; student-led original work required.",
+        "other": [
+          "Currently in secondary education, including home education; tertiary students excluded.",
+          "Individual or team of up to five; each member registers separately.",
+          "Parental or guardian consent for minors.",
+          "Foundation affiliates and specified relations excluded."
+        ],
+        "residency": {
+          "countries": [],
+          "notes": "Open worldwide.",
+          "requirement": "any",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://www.theearthprize.org/competition",
+      "organization": "The Earth Foundation",
+      "relevance": {
+        "level": "high",
+        "rationale": "Supports experimentally tested environmental engineering concepts, design iteration, stakeholder research and implementation funding."
+      },
+      "scholarship_id": "earth-prize",
+      "sources": [
+        "https://www.theearthprize.org/competition",
+        "https://www.theearthprize.org/rules",
+        "https://www.theearthprize.org/2027",
+        "https://theearthprize.pr.co/274900-registrations-closing-teenagers-worldwide-invited-to-join-100k-earth-prize-to-solve-our-toughest-eco-challenges/"
+      ],
+      "summary": "International judged competition funding student-led environmental sustainability projects and offering mentoring.",
+      "tags": [
+        "environmental-sustainability",
+        "project-funding",
+        "engineering-design"
+      ],
+      "title": "The Earth Prize",
+      "verification": {
+        "first_discovered": "2026-12-14",
+        "imported_at": "2026-12-15",
+        "last_updated": "2026-12-14",
+        "last_verified": "2026-12-14",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
         "deadline": "2027-02-24",
         "deadline_confidence": "confirmed",
         "deadline_time": null,
@@ -2138,6 +2313,154 @@
         "imported_at": "2026-12-11",
         "last_updated": "2026-12-10",
         "last_verified": "2026-12-10",
+        "material_change": null,
+        "status": "verified"
+      }
+    },
+    {
+      "application": {
+        "availability": "open_verified",
+        "deadline": "2027-01-18",
+        "deadline_confidence": "confirmed",
+        "deadline_time": "12:00",
+        "deadline_timezone": "America/New_York",
+        "essays": [],
+        "interviews": {
+          "notes": "Finalists may be interviewed.",
+          "required": null
+        },
+        "notes": "Sponsor announced the contest open on 2026-10-19. AI-generated work is disqualified. Guidelines specify a 2027 filename suffix but the submission form specifies 2026; confirm correct naming before uploading. Artwork is required but unscored.",
+        "opens": null,
+        "portfolio": {
+          "notes": null,
+          "required": null
+        },
+        "process": "Submit one original English-language essay and accompanying image via the official form.",
+        "recommendations": {
+          "count": null,
+          "notes": null
+        },
+        "requirements": {
+          "mandatory": [
+            "Original essay of no more than 750 words in Word document format",
+            "Photograph, drawing or painting of the place described",
+            "Adult sponsor review for minors"
+          ],
+          "optional": []
+        },
+        "rolling": false,
+        "rounds": [],
+        "selection_criteria": [
+          "Response to prompt",
+          "Focus",
+          "Organization and structure",
+          "Original voice",
+          "Personal reflection"
+        ],
+        "transcript": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "application_url": "https://walden.dm.networkforgood.com/forms/essay-contest-submission-form-2026-2027",
+      "award": {
+        "annual_renewal_amount": null,
+        "basis": "one_time",
+        "currency": "USD",
+        "disbursement_restrictions": "Typically one winner in each of three age divisions, subject to advisory board discretion. Cash by check in the US or wire abroad, plus a book and certificate. No college deferral specified; payment date and permitted uses not stated.",
+        "disbursement_timing": "unknown",
+        "max_lifetime_amount": null,
+        "max_per_recipient": 500,
+        "min_per_recipient": 500,
+        "permitted_uses": [],
+        "recipients": 3,
+        "renewal_requirements": null,
+        "renewal_years": null,
+        "total_program_funding": null
+      },
+      "category": "essay_based",
+      "costs": {
+        "application_fee": null,
+        "currency": null,
+        "notes": "No entry fee stated; reviewed online form contains no payment field.",
+        "other_costs": null
+      },
+      "cycle": "2027",
+      "cycle_id": "walden-live-deliberately-essay-2027",
+      "disciplines": [
+        "any_field"
+      ],
+      "eligibility": {
+        "academic_interests": [],
+        "age_reference": "application_deadline",
+        "age_rule": "Ages 14–21 at contest close.",
+        "citizenship": {
+          "notes": "No separate citizenship restriction stated.",
+          "requirement": "unknown"
+        },
+        "coursework": [],
+        "exceptions": [
+          "Age 22 allowed for college seniors."
+        ],
+        "financial_need": {
+          "notes": null,
+          "required": null
+        },
+        "gpa_requirement": {
+          "min": null,
+          "notes": null,
+          "scale": null
+        },
+        "graduation_years": [],
+        "max_age": 21,
+        "max_grade": null,
+        "membership": {
+          "notes": null,
+          "required": null
+        },
+        "min_age": 14,
+        "min_grade": null,
+        "nomination": {
+          "notes": null,
+          "required": null
+        },
+        "notes": "Age divisions 14–16, 17–18 and 19–21.",
+        "other": [
+          "Past winners cannot enter.",
+          "Contestants under 18 need an adult sponsor to review the submission."
+        ],
+        "residency": {
+          "countries": [],
+          "notes": "Open worldwide.",
+          "requirement": "any",
+          "states": []
+        },
+        "status": "stated"
+      },
+      "official_url": "https://www.walden.org/education/essay-contest/",
+      "organization": "The Walden Woods Project",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Develops independent written communication and reflection skills useful across academic disciplines."
+      },
+      "scholarship_id": "walden-live-deliberately-essay",
+      "sources": [
+        "https://www.walden.org/education/essay-contest/",
+        "https://www.walden.org/the-2026-2027-live-deliberately-essay-contest-is-now-open/",
+        "https://walden.dm.networkforgood.com/forms/essay-contest-submission-form-2026-2027"
+      ],
+      "summary": "International original personal essay competition inspired by the work of Henry David Thoreau.",
+      "tags": [
+        "writing",
+        "reflection",
+        "cash-award"
+      ],
+      "title": "Live Deliberately Essay Contest",
+      "verification": {
+        "first_discovered": "2026-12-14",
+        "imported_at": "2026-12-15",
+        "last_updated": "2026-12-14",
+        "last_verified": "2026-12-14",
         "material_change": null,
         "status": "verified"
       }
