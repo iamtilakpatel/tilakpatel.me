@@ -1,182 +1,63 @@
 {
   "schema_version": "2.0",
   "kind": "incremental",
-  "generated_at": "2026-12-14T22:39:59Z",
+  "generated_at": "2026-12-15T22:39:57Z",
   "cycle_focus": "2026-2027",
   "records": [
-    {
-      "cycle_id": "stanford-aimi-summer-research-2027",
-      "program_id": "stanford-aimi-summer-research",
-      "title": "Stanford AIMI Summer Research Internship",
-      "organization": "Stanford Center for Artificial Intelligence in Medicine and Imaging",
-      "category": "mentored_research_program",
-      "record_type": "summer_research_program",
-      "disciplines": [
-        "lab_research"
-      ],
-      "summary": "Two-week tuition-based virtual research experience in health AI. Small teams work with Stanford mentors on research questions and medical datasets alongside technical instruction.",
-      "responsibilities": [
-        "Formulate research questions and investigate health AI datasets in a small team.",
-        "Apply programming and model evaluation concepts; analyze results with mentor guidance.",
-        "Complete independent project work outside scheduled sessions."
-      ],
-      "deliverables": [
-        "Team research project deliverables and final research presentation."
-      ],
-      "official_url": "https://aimi.stanford.edu/education/summer-research-internship",
-      "application_url": "https://web.cvent.com/event/f5ff1253-faf5-4072-8ea0-ce3e0471fa05/register?rt=N3hsu16D0Uyk5IE7A0TiSA",
-      "sources": [
-        "https://aimi.stanford.edu/education/summer-research-internship",
-        "https://web.cvent.com/event/f5ff1253-faf5-4072-8ea0-ce3e0471fa05/register?rt=N3hsu16D0Uyk5IE7A0TiSA",
-        "https://aimi.stanford.edu/hs-student-programs/student-research"
-      ],
-      "cycle": "2027",
-      "availability": "open_verified",
-      "format": "remote",
-      "location": {
-        "country": "US",
-        "region": "California",
-        "city": "Palo Alto",
-        "remote": true,
-        "notes": "Stanford-based; fully virtual, international applicants welcome."
-      },
-      "duration": {
-        "weeks_min": 2,
-        "weeks_max": 2,
-        "notes": "Weekdays 9 a.m.–1 p.m. Pacific plus independent work."
-      },
-      "dates": {
-        "opens": "2026-11-10",
-        "deadline": "2027-02-01",
-        "deadline_confidence": "confirmed",
-        "program_start": null,
-        "program_end": null,
-        "rolling": false,
-        "notes": "Financial aid application January 15; standard application February 1; recommendation February 8, all 11:59 p.m. Pacific. Session A June 14–25 or B July 12–23, 2027."
-      },
-      "eligibility": {
-        "status": "stated",
-        "min_age": 15,
-        "max_age": null,
-        "age_reference": "program_start",
-        "grade_min": 9,
-        "grade_max": 12,
-        "citizenship": {
-          "requirement": "any",
-          "notes": "U.S. and international applicants accepted."
-        },
-        "work_authorization": {
-          "required": null,
-          "notes": "Tuition-based virtual program, not employment; no work authorization requirement stated."
-        },
-        "residency": {
-          "requirement": "any",
-          "states": [],
-          "notes": "Financial aid limited to residents of the United States with required documentation."
-        },
-        "notes": "Older than 14 by session start; entering grades 9–12 in fall 2027; full attendance required."
-      },
-      "academic_prerequisites": {
-        "required": [
-          "Strong programming skills and independent coding ability",
-          "Solid mathematics foundation",
-          "Interest in AI and healthcare"
-        ],
-        "recommended": [],
-        "notes": "Transcript, short essays and one recommendation required."
-      },
-      "cost": {
-        "cost_type": "paid",
-        "currency": "USD",
-        "application_fee": 50,
-        "tuition_min": 3000,
-        "tuition_max": 3000,
-        "additional_costs": null,
-        "stipend": null,
-        "financial_aid": "Partial or full need-based aid for eligible U.S. residents regardless of citizenship; application fee waived on dedicated financial aid application.",
-        "notes": "Tuition non-refundable; payment due within 48 hours of admission offer."
-      },
-      "residential": {
-        "available": false,
-        "notes": "Virtual only."
-      },
-      "selectivity": {
-        "level": "competitive",
-        "evidence": "Official FAQ expects approximately 100 students across two sessions; acceptance rate not published."
-      },
-      "relevance": {
-        "level": "moderate",
-        "rationale": "Transferable AI, image-analysis and research skills, but biomedical focus and short tuition-based format rather than aerospace industry work."
-      },
-      "verification": {
-        "status": "verified",
-        "first_discovered": "2026-12-14",
-        "imported_at": "2026-12-14",
-        "last_verified": "2026-12-14",
-        "last_updated": "2026-12-14",
-        "material_change": null
-      },
-      "tags": [
-        "research",
-        "ai",
-        "computational",
-        "remote"
-      ]
-    },
     {
       "academic_prerequisites": {
         "notes": null,
         "recommended": [],
         "required": []
       },
-      "application_url": "https://www.eaa.org/education/air-academy/participant-application-form",
+      "application_url": "https://zerorobotics.mit.edu/forms/5/public",
       "availability": "open_reported",
-      "category": "educational_program",
+      "category": "competition",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
-        "cost_type": "paid",
+        "cost_type": "free",
         "currency": "USD",
-        "financial_aid": "Chapter sponsorship and need-based camperships possible; chapter timeline lists April 2 campership application deadline.",
-        "notes": "$1,350 ages 14–15; $1,700 ages 16–17.",
+        "financial_aid": null,
+        "notes": "Free for every team per official site.",
         "stipend": null,
-        "tuition_max": 1700,
-        "tuition_min": 1350
+        "tuition_max": null,
+        "tuition_min": null
       },
-      "cycle": "2027",
-      "cycle_id": "eaa-explore-aviation-2027",
+      "cycle": "2026",
+      "cycle_id": "mit-zero-robotics-2026",
       "dates": {
-        "deadline": null,
-        "deadline_confidence": "unknown",
-        "notes": "2027 registration open per EAA chapter resources. Ages 14–15: June 28–July 3 or July 12–17. Ages 16–17: July 20–28 or July 30–August 7. Chapter-sponsored camper application due March 8; general deadline not established.",
-        "opens": null,
-        "program_end": null,
-        "program_start": null,
+        "deadline": "2026-12-30",
+        "deadline_confidence": "confirmed",
+        "notes": "Registration extended to December 30, 2026, 11:59 PM Eastern in the official December 14 announcement. Five-week season January 11–February 12, 2027; final planned February 19. Direct form not independently inspected.",
+        "opens": "2026-10-16",
+        "program_end": "2027-02-12",
+        "program_start": "2027-01-11",
         "rolling": false
       },
       "deliverables": [
-        "Fabrication work completed during the camp."
+        "Competition code submitted for ISS testing."
       ],
       "disciplines": [
-        "aerospace",
-        "manufacturing_testing"
+        "robotics",
+        "embedded_avionics"
       ],
       "duration": {
-        "notes": "Six-day sessions for ages 14–15; nine-day sessions for ages 16–17.",
-        "weeks_max": null,
-        "weeks_min": null
+        "notes": null,
+        "weeks_max": 5,
+        "weeks_min": 5
       },
       "eligibility": {
-        "age_reference": "program_start",
+        "age_reference": "unknown",
         "citizenship": {
           "notes": null,
           "requirement": "unknown"
         },
-        "grade_max": null,
-        "grade_min": null,
-        "max_age": 17,
-        "min_age": 14,
-        "notes": "Age at selected camp: 14–15 or 16–17 depending on session.",
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "High-school teams with adult advisor; official announcement says at least four students, FAQ says three; confirm with organizers. International participation subject to MIT export restrictions.",
         "residency": {
           "notes": null,
           "requirement": "unknown",
@@ -188,51 +69,166 @@
           "required": null
         }
       },
-      "format": "in_person",
+      "format": "remote",
       "location": {
-        "city": "Oshkosh",
+        "city": null,
         "country": "US",
         "notes": null,
-        "region": "Wisconsin",
-        "remote": false
+        "region": null,
+        "remote": true
       },
-      "official_url": "https://www.eaa.org/education/eaa-air-academy/overnight_camps",
-      "organization": "Experimental Aircraft Association",
-      "program_id": "eaa-explore-aviation",
-      "record_type": "summer_camp",
+      "official_url": "https://zerorobotics.mit.edu/forms/5/public",
+      "organization": "Massachusetts Institute of Technology",
+      "program_id": "mit-zero-robotics",
+      "record_type": "competition",
       "relevance": {
-        "level": "moderate",
-        "rationale": "Aircraft fabrication is unusually hands-on for a high-school camp."
+        "level": "high",
+        "rationale": "Autonomous robotics with an ISS testing pathway."
       },
       "residential": {
-        "available": true,
-        "notes": "Overnight camp."
+        "available": null,
+        "notes": null
       },
       "responsibilities": [
-        "Take part in aircraft fabrication activities."
+        "Write autonomous control code as part of a high-school team."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://www.eaa.org/education/eaa-air-academy/overnight_camps",
-        "https://www2.eaa.org/education/air-academy/chapter-resources",
-        "https://www.eaa.org/education/air-academy/participant-application-form"
+        "https://www.zerorobotics.mit.edu/",
+        "https://zerorobotics.mit.edu/announcements/87/",
+        "https://www.zerorobotics.mit.edu/tournaments/46/",
+        "https://www.media.mit.edu/events/zero-robotics-2027-high-school-program-registration-is-open/",
+        "https://zerorobotics.mit.edu/",
+        "https://zerorobotics.mit.edu/announcements/88/"
       ],
-      "summary": "Residential aviation camp with possible sheet metal, composites, 3D printing and flight simulation activities; official registration open, individual session seats unconfirmed.",
+      "summary": "High-school team programming competition using NASA Astrobee robots aboard the ISS; international participation subject to export restrictions.",
       "tags": [
-        "camp",
-        "aviation",
-        "residential"
+        "competition",
+        "robotics",
+        "iss"
       ],
-      "title": "EAA Explore Aviation",
+      "title": "MIT Zero Robotics",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-14",
-        "last_verified": "2026-12-14",
-        "material_change": "Confirmed 2027 registration, age-specific session dates and prices, direct camper application and chapter sponsorship process; session seats not verified.",
+        "last_updated": "2026-12-15",
+        "last_verified": "2026-12-15",
+        "material_change": "Official registration deadline extended from December 16 to December 30, 2026; season dates unchanged.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": "https://forms.cloud.microsoft/r/XDrg1kU1wc",
+      "availability": "open_reported",
+      "category": "competition",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Free aviation STEM curriculum; technology assistance grant available to eligible schools.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2026",
+      "cycle_id": "gama-aviation-design-challenge-2026",
+      "dates": {
+        "deadline": "2026-12-18",
+        "deadline_confidence": "confirmed",
+        "notes": "Official 2027 registration page gives December 18, 2026 deadline and January 7, 2027 technology assistance deadline; official registration link resolves to Microsoft Forms, but form content is not independently readable.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "A simulation-based aircraft design entry."
+      ],
+      "disciplines": [
+        "aerospace",
+        "cad_simulation"
+      ],
+      "duration": {
+        "notes": null,
+        "weeks_max": null,
+        "weeks_min": null
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "U.S. high schools; first 150 schools, one team per school, at least three students including two of different genders (exception for non-coed schools).",
+        "residency": {
+          "notes": "Participating school must be in the United States.",
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "unknown",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": null,
+        "remote": false
+      },
+      "official_url": "https://gama.aero/opportunities-in-ga/aviation-challenge/",
+      "organization": "General Aviation Manufacturers Association",
+      "program_id": "gama-aviation-design-challenge",
+      "record_type": "competition",
+      "relevance": {
+        "level": "moderate",
+        "rationale": "Aircraft design practice, but the entry runs through a school team."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Work through the aviation curriculum and modify a simulated aircraft design as a school team."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://gama.aero/opportunities-in-ga/aviation-challenge/",
+        "https://forms.cloud.microsoft/r/XDrg1kU1wc"
+      ],
+      "summary": "2027 school-team aircraft design competition using X-Plane 12 and free aviation STEM curriculum.",
+      "tags": [
+        "competition",
+        "aviation",
+        "school-team"
+      ],
+      "title": "GAMA Aviation Design Challenge",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-15",
+        "last_verified": "2026-12-15",
+        "material_change": "Confirmed school team size, one-team limit, first-150-school capacity and direct official registration link.",
         "status": "verified"
       }
     },
@@ -243,33 +239,36 @@
         "required": []
       },
       "application_url": null,
-      "availability": "open_reported",
-      "category": "employment_internship",
+      "availability": "expected",
+      "category": "competition",
       "cost": {
         "additional_costs": null,
         "application_fee": null,
         "cost_type": "unknown",
         "currency": null,
         "financial_aid": null,
-        "notes": "Pay was not stated; multiple states were reported.",
+        "notes": "Cost was not stated in the reviewed material.",
         "stipend": null,
         "tuition_max": null,
         "tuition_min": null
       },
       "cycle": "2027",
-      "cycle_id": "lockheed-martin-space-2027",
+      "cycle_id": "sch-mission-innovation-2027",
       "dates": {
-        "deadline": "2027-01-03",
+        "opens": "2027-01-14",
+        "deadline": "2027-03-18",
         "deadline_confidence": "confirmed",
-        "notes": "Summer internship June–August 2027; individual requisitions and active application forms not verified.",
-        "opens": "2026-11-02",
-        "program_end": null,
         "program_start": null,
-        "rolling": false
+        "program_end": null,
+        "rolling": false,
+        "notes": "Official guide gives spring launch January 14, submissions March 18 and virtual awards April 1, 2027. Spring submission form not yet verified open."
       },
-      "deliverables": [],
+      "deliverables": [
+        "Pitch deck of up to eight slides including system diagram and references. No physical prototype required."
+      ],
       "disciplines": [
-        "aerospace"
+        "aerospace",
+        "prototyping"
       ],
       "duration": {
         "notes": null,
@@ -277,20 +276,371 @@
         "weeks_min": null
       },
       "eligibility": {
-        "age_reference": "program_start",
+        "age_reference": "unknown",
         "citizenship": {
           "notes": null,
           "requirement": "unknown"
         },
+        "grade_max": 12,
+        "grade_min": 6,
+        "max_age": null,
+        "min_age": null,
+        "notes": "K–12 overall; middle/high school guide covers grades 6–12. Individual or team of 2–5; one submission per student.",
+        "residency": {
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "stated",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "remote",
+      "location": {
+        "country": "US",
+        "region": null,
+        "city": null,
+        "remote": true,
+        "notes": "Online submission and virtual awards; organizer based in Houston, Texas."
+      },
+      "official_url": "https://spacecenter.org/education-programs/mission-innovation-challenge/",
+      "organization": "Space Center Houston",
+      "program_id": "sch-mission-innovation",
+      "record_type": "competition",
+      "relevance": {
+        "level": "high",
+        "rationale": "Directly relevant to spacecraft surface systems and conceptual engineering design; competition rather than internship."
+      },
+      "residential": {
+        "available": null,
+        "notes": null
+      },
+      "responsibilities": [
+        "Research a lunar dust hazard, design a conceptual mitigation system, explain constraints, testing strategy and trade-offs."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://spacecenter.org/education-programs/mission-innovation-challenge/",
+        "https://spacecenter.org/wp-content/uploads/2026/08/LunarDust_ChallengeGuideMS_HS-1.pdf"
+      ],
+      "summary": "2027 spring semester Lunar Dust Defense conceptual design challenge: propose a dust-mitigation system for Artemis surface operations.",
+      "tags": [
+        "competition",
+        "space",
+        "texas"
+      ],
+      "title": "Space Center Houston Mission Innovation",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-15",
+        "last_verified": "2026-12-15",
+        "material_change": "Official spring 2027 Lunar Dust Defense guide confirms launch, submission, awards dates, scope and team eligibility.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "No minimum GPA or transcript required at application stage.",
+        "recommended": [],
+        "required": []
+      },
+      "application_url": "https://science.gmu.edu/assip/how-apply",
+      "availability": "open_verified",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": 25,
+        "cost_type": "paid",
+        "currency": "USD",
+        "financial_aid": "Need-based application and tuition waivers available; contact program.",
+        "notes": "Current 2027 program and tuition pages confirm $1,344 for three undergraduate credits plus $25 application fee. Older how-to-apply page still lists $1,299; confirm before payment.",
+        "stipend": null,
+        "tuition_max": 1344,
+        "tuition_min": 1344
+      },
+      "cycle": "2027",
+      "cycle_id": "gmu-assip-2027",
+      "dates": {
+        "deadline": "2027-02-12",
+        "deadline_confidence": "confirmed",
+        "notes": "Application opened December 7, 2026; deadline February 12, 2027, midnight Eastern as stated on the program page. Orientation June 17, mentor work begins June 21; symposium August 10 in person/hybrid or August 11 remotely, per the how-to-apply page.",
+        "opens": "2026-12-07",
+        "program_end": "2027-08-11",
+        "program_start": "2027-06-17",
+        "rolling": false
+      },
+      "deliverables": [
+        "Final research poster"
+      ],
+      "disciplines": [
+        "robotics",
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Full-time; mentor-specific hours.",
+        "weeks_max": 8,
+        "weeks_min": 8
+      },
+      "eligibility": {
+        "age_reference": "program_start",
+        "citizenship": {
+          "requirement": "any",
+          "notes": "Non-U.S. citizens and non-permanent residents may apply; some labs are restricted. Program does not sponsor visas."
+        },
         "grade_max": null,
         "grade_min": null,
         "max_age": null,
-        "min_age": 16,
-        "notes": "Age 16 by internship start; enrolled at local high school and within commutable distance of participating facility; May graduates excluded; STEM interest required.",
+        "min_age": 15,
+        "notes": "Age 15 by June 17 for remote or computer lab placements; age 16 for wet labs. Confirm mentor-specific requirements.",
         "residency": {
-          "notes": "Local school and commutable distance required.",
+          "notes": null,
+          "requirement": "unknown",
+          "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": null,
+          "required": null
+        }
+      },
+      "format": "hybrid",
+      "location": {
+        "city": null,
+        "country": "US",
+        "notes": null,
+        "region": "Virginia",
+        "remote": true
+      },
+      "official_url": "https://science.gmu.edu/assip",
+      "organization": "George Mason University",
+      "program_id": "gmu-assip",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Mentored research close to the robotics and modelling work already on this site."
+      },
+      "residential": {
+        "available": false,
+        "notes": "Not a residential program; housing and travel not included."
+      },
+      "responsibilities": [
+        "Work in a research group under a faculty mentor. Remote or flexible projects include satellite imagery and infrastructure or satellite network modeling; specific mentor placement is not guaranteed."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://science.gmu.edu/assip",
+        "https://science.gmu.edu/assip/faqs",
+        "https://science.gmu.edu/assip/how-apply",
+        "https://science.gmu.edu/assip/prospective-2027-assip-mentors",
+        "https://science.gmu.edu/assip/tuition-and-fees"
+      ],
+      "summary": "Eight-week full-time faculty-mentored original research; mentor determines project and format.",
+      "tags": [
+        "research",
+        "robotics",
+        "virginia"
+      ],
+      "title": "George Mason ASSIP",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-15",
+        "last_verified": "2026-12-15",
+        "material_change": "Official FAQ confirms noncitizens may apply, subject to lab-specific restrictions; no visa sponsorship.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": "Prior research not required.",
+        "recommended": [
+          "Programming familiarity",
+          "Relevant computer science, statistics or mathematics coursework"
+        ],
+        "required": []
+      },
+      "application_url": "https://datascience.uchicago.edu/education/internships/application/",
+      "availability": "open_verified",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "stipend",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Published 2027 stipend: $5,600.",
+        "stipend": 5600,
+        "tuition_max": null,
+        "tuition_min": null
+      },
+      "cycle": "2027",
+      "cycle_id": "uchicago-dsi-summer-lab-2027",
+      "dates": {
+        "deadline": "2027-01-11",
+        "deadline_confidence": "confirmed",
+        "notes": "Deadline January 11, 2027, 11:59 pm Central; optional recommendation also due then per current FAQ. December 9 information session has passed.",
+        "opens": null,
+        "program_end": "2027-08-06",
+        "program_start": "2027-06-14",
+        "rolling": false
+      },
+      "deliverables": [
+        "Research project and final poster"
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Full-time, 9 am to 5 pm.",
+        "weeks_max": 8,
+        "weeks_min": 8
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": null,
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 9,
+        "max_age": null,
+        "min_age": null,
+        "notes": "High school applicants must attend school and live year-round in the Chicago area and be able to commute. No explicit minimum age published; confirm eligibility at age 15.",
+        "residency": {
+          "notes": "Chicago area year-round residence and school attendance.",
           "requirement": "local",
           "states": []
+        },
+        "status": "conditional",
+        "work_authorization": {
+          "notes": "US work authorization and documentation required for stipend.",
+          "required": true
+        }
+      },
+      "format": "in_person",
+      "location": {
+        "city": "Chicago",
+        "country": "US",
+        "notes": null,
+        "region": "Illinois",
+        "remote": false
+      },
+      "official_url": "https://datascience.uchicago.edu/education/summerlab/",
+      "organization": "University of Chicago Data Science Institute",
+      "program_id": "uchicago-dsi-summer-lab",
+      "record_type": "faculty_lab_research",
+      "relevance": {
+        "level": "high",
+        "rationale": "Paid computational research with a published deadline and a defined programme."
+      },
+      "residential": {
+        "available": false,
+        "notes": "Housing not provided for high school students."
+      },
+      "responsibilities": [
+        "Carry out a supervised computational research project."
+      ],
+      "selectivity": {
+        "evidence": null,
+        "level": "unknown"
+      },
+      "sources": [
+        "https://datascience.uchicago.edu/education/summerlab/",
+        "https://datascience.uchicago.edu/education/summerlab/faq/",
+        "https://datascience.uchicago.edu/education/summerlab/program-details/",
+        "https://datascience.uchicago.edu/education/internships/application/"
+      ],
+      "summary": "Eight-week paid, in-person interdisciplinary computational research with a research mentor.",
+      "tags": [
+        "research",
+        "data-science",
+        "stipend",
+        "chicago"
+      ],
+      "title": "UChicago DSI Summer Lab",
+      "verification": {
+        "first_discovered": null,
+        "imported_at": "2026-12-08",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-15",
+        "material_change": "Current FAQ confirms optional recommendation and aligns its deadline with January 11 application deadline.",
+        "status": "verified"
+      }
+    },
+    {
+      "academic_prerequisites": {
+        "notes": null,
+        "recommended": [],
+        "required": []
+      },
+      "application_url": null,
+      "availability": "expected",
+      "category": "university_research",
+      "cost": {
+        "additional_costs": null,
+        "application_fee": null,
+        "cost_type": "free",
+        "currency": "USD",
+        "financial_aid": null,
+        "notes": "Official program overview describes no participation cost apart from transportation, housing, meals and monetary award provided; 2027 award amount unannounced.",
+        "stipend": null,
+        "tuition_max": null,
+        "tuition_min": 0
+      },
+      "cycle": "2027",
+      "cycle_id": "uiuc-young-scholars-2027",
+      "dates": {
+        "deadline": null,
+        "deadline_confidence": "expected",
+        "notes": "Official page plans applications in January or February 2027; priority deadline not announced. Published 2026 program dates are not 2027 dates.",
+        "opens": null,
+        "program_end": null,
+        "program_start": null,
+        "rolling": false
+      },
+      "deliverables": [
+        "Present a research poster."
+      ],
+      "disciplines": [
+        "lab_research"
+      ],
+      "duration": {
+        "notes": "Program overview describes six weeks and 30–35 hours per week; 2027 calendar not yet announced.",
+        "weeks_max": 6,
+        "weeks_min": 6
+      },
+      "eligibility": {
+        "age_reference": "unknown",
+        "citizenship": {
+          "notes": "International students on a visa may apply if residing in an eligible Midwest state with parent or guardian.",
+          "requirement": "unknown"
+        },
+        "grade_max": 12,
+        "grade_min": 10,
+        "max_age": null,
+        "min_age": null,
+        "notes": "Rising grade 10 per the reviewed material.",
+        "residency": {
+          "notes": "Rising grades 10–12 from listed Midwest states per official program page.",
+          "requirement": "state",
+          "states": [
+            "Illinois",
+            "Indiana",
+            "Kentucky",
+            "Michigan",
+            "Missouri",
+            "Iowa",
+            "Wisconsin"
+          ]
         },
         "status": "stated",
         "work_authorization": {
@@ -300,47 +650,48 @@
       },
       "format": "in_person",
       "location": {
-        "city": null,
+        "city": "Urbana",
         "country": "US",
-        "notes": "Published locations include Sunnyvale CA, Cape Canaveral FL, King of Prussia/Valley Forge PA, Huntsville AL and Herndon VA.",
-        "region": "Multiple states",
+        "notes": null,
+        "region": "Illinois",
         "remote": false
       },
-      "official_url": "https://sustainability.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html",
-      "organization": "Lockheed Martin",
-      "program_id": "lockheed-martin-space",
-      "record_type": "internship",
+      "official_url": "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research",
+      "organization": "University of Illinois Urbana-Champaign",
+      "program_id": "uiuc-young-scholars",
+      "record_type": "faculty_lab_research",
       "relevance": {
         "level": "high",
-        "rationale": "Direct aerospace industry experience, with eligibility conditions that decide fit."
+        "rationale": "Faculty-mentored research, reported as free, and aimed a year below the usual applicant pool."
       },
       "residential": {
-        "available": null,
-        "notes": null
+        "available": true,
+        "notes": "Housing provided per official program overview; 2027 logistics subject to confirmation."
       },
       "responsibilities": [
-        "Participate in on-the-job training, mentoring and professional development."
+        "Join a faculty research group as a high-school participant."
       ],
       "selectivity": {
         "evidence": null,
         "level": "unknown"
       },
       "sources": [
-        "https://sustainability.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html"
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research/young-scholars-faqs",
+        "https://wyse.grainger.illinois.edu/summer-programs/young-scholars-summer-research"
       ],
-      "summary": "Aerospace company high-school internship with on-the-job training and mentoring; individual placement details not confirmed.",
+      "summary": "Six-week mentored STEMM research program for rising grades 10–12 from eligible Midwest states; applications planned for January or February 2027.",
       "tags": [
-        "internship",
-        "aerospace",
-        "industry"
+        "research",
+        "illinois",
+        "summer"
       ],
-      "title": "Lockheed Martin Space",
+      "title": "UIUC Young Scholars",
       "verification": {
         "first_discovered": null,
         "imported_at": "2026-12-08",
-        "last_updated": "2026-12-14",
-        "last_verified": "2026-12-14",
-        "material_change": "Official 2027 application window, participating locations, age and local school/commute requirements confirmed; individual requisitions not verified.",
+        "last_updated": "2026-12-13",
+        "last_verified": "2026-12-15",
+        "material_change": "Clarified published visa-holder eligibility in the existing regional research program.",
         "status": "verified"
       }
     }
