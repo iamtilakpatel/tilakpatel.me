@@ -1,66 +1,70 @@
 {
   "schema_version": "1.0",
   "kind": "incremental",
-  "generated_at": "2026-12-15T00:02:03.192Z",
+  "generated_at": "2026-12-16T00:02:57Z",
   "cycle_focus": "2026-2027",
   "records": [
     {
-      "scholarship_id": "earth-prize",
-      "cycle_id": "earth-prize-2027",
+      "scholarship_id": "iagc-distinguished-student",
+      "cycle_id": "iagc-distinguished-student-2027",
       "cycle": "2027",
-      "title": "The Earth Prize",
-      "organization": "The Earth Foundation",
+      "title": "IAGC Distinguished Student Scholarship",
+      "organization": "Illinois Association for Gifted Children",
       "category": "educational_grant",
       "disciplines": [
-        "environmental_science",
-        "general_stem",
-        "prototyping"
+        "any_field"
       ],
-      "summary": "International judged competition funding student-led environmental sustainability projects and offering mentoring.",
+      "summary": "Illinois high school talent-development scholarship supporting advanced educational experiences during 2027. Financial need is a consideration.",
       "tags": [
-        "environmental-sustainability",
-        "project-funding",
-        "engineering-design"
+        "illinois",
+        "enrichment",
+        "summer-programs",
+        "stem-innovation"
       ],
-      "official_url": "https://www.theearthprize.org/competition",
-      "application_url": "https://www.theearthprize.org/onboarding",
+      "official_url": "https://www.iagcgifted.org/student-scholarship",
+      "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSfsKrXsXeFlhpYhGY8JCfNYLQpR8FDqA5XoIxjo-YeL09EfoQ/viewform",
       "sources": [
-        "https://www.theearthprize.org/competition",
-        "https://www.theearthprize.org/rules",
-        "https://www.theearthprize.org/2027",
-        "https://theearthprize.pr.co/274900-registrations-closing-teenagers-worldwide-invited-to-join-100k-earth-prize-to-solve-our-toughest-eco-challenges/"
+        "https://www.iagcgifted.org/student-scholarship",
+        "https://www.iagcgifted.org/Awards-and-Scholarships"
       ],
       "award": {
         "currency": "USD",
         "min_per_recipient": null,
-        "max_per_recipient": null,
+        "max_per_recipient": 1000,
         "recipients": null,
-        "total_program_funding": null,
+        "total_program_funding": 1000,
         "basis": "one_time",
         "annual_renewal_amount": null,
         "renewal_years": null,
         "max_lifetime_amount": null,
         "renewal_requirements": null,
         "permitted_uses": [
-          "Implementing or scaling the team's project"
+          "summer camps",
+          "enrichment classes",
+          "tutoring",
+          "mentoring",
+          "special materials",
+          "competitions",
+          "independent projects",
+          "advanced coursework"
         ],
         "disbursement_timing": "unknown",
-        "disbursement_restrictions": "35 Scholar teams receive USD 500 each; seven regional winning teams receive USD 10,000 each for project implementation. These are team awards, not per-student amounts or deferred tuition. Regional prize is paid in two installments, with the second following initial implementation reporting and a three-month interval; funds are subject to project oversight. Global recognition is separately decided by public voting."
+        "disbursement_restrictions": "USD 1,000 total for one or more high school recipients. Supports talent development between March and December 2027; no deferred college funding stated. Payment timing not published."
       },
       "costs": {
-        "currency": "USD",
-        "application_fee": 0,
+        "currency": null,
+        "application_fee": null,
         "other_costs": null,
-        "notes": "Rules expressly prohibit entry or participation charges."
+        "notes": "No entry fee is stated on the reviewed public material; confirm if any cost applies."
       },
       "eligibility": {
         "status": "stated",
-        "min_age": 13,
-        "max_age": 19,
+        "min_age": null,
+        "max_age": null,
         "age_reference": "unknown",
-        "age_rule": "Ages 13–19 at the time of competition.",
-        "min_grade": null,
-        "max_grade": null,
+        "age_rule": null,
+        "min_grade": 9,
+        "max_grade": 12,
         "graduation_years": [],
         "gpa_requirement": {
           "min": null,
@@ -69,14 +73,174 @@
         },
         "coursework": [],
         "residency": {
-          "requirement": "any",
-          "states": [],
-          "countries": [],
-          "notes": "Open worldwide."
+          "requirement": "state",
+          "states": [
+            "Illinois"
+          ],
+          "countries": [
+            "US"
+          ],
+          "notes": "Student in Illinois enrolled in the stated grades."
         },
         "citizenship": {
           "requirement": "unknown",
-          "notes": "No separate citizenship restriction stated."
+          "notes": null
+        },
+        "financial_need": {
+          "required": null,
+          "notes": "Financial need is considered and a financial need statement is required; no income cutoff is stated."
+        },
+        "membership": {
+          "required": null,
+          "notes": null
+        },
+        "nomination": {
+          "required": null,
+          "notes": null
+        },
+        "academic_interests": [
+          "Visual or performing arts",
+          "Academic achievement",
+          "STEM innovation",
+          "Service and leadership"
+        ],
+        "other": [
+          "Passion, aptitude and readiness for advanced talent development in 2027."
+        ],
+        "exceptions": [],
+        "notes": "No minimum GPA, citizenship, membership or nomination rule is specified on the award page."
+      },
+      "application": {
+        "availability": "open_verified",
+        "opens": "2026-12-13",
+        "deadline": "2027-02-15",
+        "deadline_time": null,
+        "deadline_timezone": null,
+        "deadline_confidence": "confirmed",
+        "rolling": false,
+        "rounds": [],
+        "process": "Student, parent or guardian completes the linked application with a funding-purpose statement, financial need statement, recommendation and work examples.",
+        "requirements": {
+          "mandatory": [
+            "Online application",
+            "100–300 word funding-purpose statement",
+            "Financial need statement",
+            "Teacher or mentor recommendation",
+            "One or two relevant work samples"
+          ],
+          "optional": []
+        },
+        "essays": [],
+        "recommendations": {
+          "count": 1,
+          "notes": "Teacher or mentor should address advanced academic performance, engagement and readiness."
+        },
+        "transcript": {
+          "required": null,
+          "notes": null
+        },
+        "portfolio": {
+          "required": true,
+          "notes": "One or two examples of relevant excellence, such as a project, schoolwork or presentation."
+        },
+        "interviews": {
+          "required": null,
+          "notes": null
+        },
+        "selection_criteria": [
+          "Passion and aptitude",
+          "Readiness for talent development",
+          "Leadership, initiative or community service",
+          "Financial need",
+          "Relevant evidence of work or innovation"
+        ],
+        "notes": "Sponsor explicitly confirms this application window. The separate linked form could not be independently retrieved. Notification by March 15, 2027; cutoff time not published."
+      },
+      "verification": {
+        "status": "verified",
+        "first_discovered": "2026-12-09",
+        "imported_at": "2026-12-16",
+        "last_verified": "2026-12-15",
+        "last_updated": "2026-12-14",
+        "material_change": null
+      },
+      "relevance": {
+        "level": "high",
+        "rationale": "Can fund advanced summer engineering enrichment, independent projects, mentorship or coursework for Illinois high school students."
+      }
+    },
+    {
+      "scholarship_id": "energypath-science-fair-high-school",
+      "cycle_id": "energypath-science-fair-high-school-2027",
+      "cycle": "2027",
+      "title": "Energypath Science Fair – High School Division",
+      "organization": "Regenerative Energy Initiative",
+      "category": "robotics_research",
+      "disciplines": [
+        "general_stem",
+        "environmental_science",
+        "mechanical",
+        "lab_research"
+      ],
+      "summary": "In-person student research competition in Pennsylvania for projects about sustainable energy, energy conservation or efficiency, with cash awards in the high school division.",
+      "tags": [
+        "science-fair",
+        "energy",
+        "sustainability",
+        "research"
+      ],
+      "official_url": "https://energypath.org/science-fair/",
+      "application_url": "https://energypath.org/2027-science-fair-registration/",
+      "sources": [
+        "https://energypath.org/science-fair/",
+        "https://energypath.org/2027-science-fair-registration/",
+        "https://regenerativeenergyinitiative.org/event/2027-energypath-science-fair/"
+      ],
+      "award": {
+        "currency": "USD",
+        "min_per_recipient": null,
+        "max_per_recipient": 1250,
+        "recipients": null,
+        "total_program_funding": null,
+        "basis": "one_time",
+        "annual_renewal_amount": null,
+        "renewal_years": null,
+        "max_lifetime_amount": null,
+        "renewal_requirements": null,
+        "permitted_uses": [],
+        "disbursement_timing": "unknown",
+        "disbursement_restrictions": "Three high school winning entries receive USD 1,250, 750 and 250. Total across both divisions USD 4,500. Individual and team entries are allowed; team allocation and actual payment date are not specified. No college deferral stated."
+      },
+      "costs": {
+        "currency": null,
+        "application_fee": null,
+        "other_costs": null,
+        "notes": "No fee stated on rules or registration page. In-person travel and adult chaperone required; associated costs not published."
+      },
+      "eligibility": {
+        "status": "stated",
+        "min_age": null,
+        "max_age": null,
+        "age_reference": "unknown",
+        "age_rule": null,
+        "min_grade": 9,
+        "max_grade": 12,
+        "graduation_years": [],
+        "gpa_requirement": {
+          "min": null,
+          "scale": null,
+          "notes": null
+        },
+        "coursework": [],
+        "residency": {
+          "requirement": "unknown",
+          "states": [],
+          "countries": [],
+          "notes": null
+        },
+        "citizenship": {
+          "requirement": "unknown",
+          "notes": null
         },
         "financial_need": {
           "required": null,
@@ -90,53 +254,42 @@
           "required": null,
           "notes": null
         },
-        "academic_interests": [],
+        "academic_interests": [
+          "Renewable energy",
+          "Energy efficiency",
+          "Energy conservation",
+          "Sustainability"
+        ],
         "other": [
-          "Currently in secondary education, including home education; tertiary students excluded.",
-          "Individual or team of up to five; each member registers separately.",
-          "Parental or guardian consent for minors.",
-          "Foundation affiliates and specified relations excluded."
+          "High school division grades 9–12; a separate middle school division is not covered by this record.",
+          "Individual or team entry; each student may enter one project.",
+          "Parent, guardian or designated responsible adult must accompany the student throughout the fair.",
+          "Original student research on sustainable or regenerative energy."
         ],
         "exceptions": [],
-        "notes": "Educator support is optional; student-led original work required."
+        "notes": "No state, nationality, GPA or financial-need restriction is stated in the reviewed rules. Confirm team allocation and out-of-state participation if needed."
       },
       "application": {
         "availability": "open_verified",
-        "opens": "2026-01-11",
-        "deadline": "2027-01-10",
-        "deadline_time": null,
-        "deadline_timezone": null,
+        "opens": null,
+        "deadline": "2027-04-10",
+        "deadline_time": "17:00",
+        "deadline_timezone": "America/New_York",
         "deadline_confidence": "confirmed",
         "rolling": false,
-        "rounds": [
-          {
-            "name": "Project submission",
-            "opens": null,
-            "deadline": "2027-01-31",
-            "deadline_time": null,
-            "deadline_timezone": null,
-            "notes": "Submit the completed Earth Prize Blueprint."
-          },
-          {
-            "name": "Scholar submission",
-            "opens": "2027-03-03",
-            "deadline": "2027-03-31",
-            "deadline_time": null,
-            "deadline_timezone": null,
-            "notes": "Shortlisted Scholar teams only. Rules state 12 PM CET; confirm daylight-saving interpretation."
-          }
-        ],
-        "process": "Register individually, obtain any required parental consent and form the team. Team lead submits the Blueprint; shortlisted teams refine it with mentoring.",
+        "rounds": [],
+        "process": "Register with a project title, research summary and responsible adult information; attend the fair to present the finished project and respond to judges.",
         "requirements": {
           "mandatory": [
             "Online registration",
-            "Project problem research and stakeholder validation",
-            "Evidence of prototype or test",
-            "Implementation plan and budget",
-            "Video pitch"
+            "Project title and approximately 150–300 word research summary",
+            "Responsible adult information and consent",
+            "Original research display, no larger than 3 by 4 feet",
+            "Three-minute presentation and judge questions"
           ],
           "optional": [
-            "Educator support"
+            "Project advisor",
+            "Related equipment subject to safety approval"
           ]
         },
         "essays": [],
@@ -150,181 +303,32 @@
         },
         "portfolio": {
           "required": true,
-          "notes": "Evidence of a tangible solution or test is evaluated."
+          "notes": "Research poster and optional project objects presented in person."
         },
         "interviews": {
           "required": null,
-          "notes": "Regional winner candidates participate in a live panel interview."
+          "notes": null
         },
         "selection_criteria": [
-          "Problem validation",
-          "Proof of concept",
-          "Solution quality",
-          "Next steps and commitment",
-          "Feasibility and planning",
-          "Communication"
+          "Contribution to sustainable energy",
+          "Creativity and innovation",
+          "Research design and methodology",
+          "Research depth, execution and reflection",
+          "Presentation and documentation"
         ],
-        "notes": "Registration closes before project submission. Exact registration and initial submission cutoff times not published in reviewed rules."
+        "notes": "Fair on May 8, 2027, at Lehigh Carbon Community College, Schnecksville, Pennsylvania. The sponsor confirms registration is open; exact opening date not stated."
       },
       "verification": {
         "status": "verified",
-        "first_discovered": "2026-12-14",
-        "imported_at": "2026-12-15",
-        "last_verified": "2026-12-14",
-        "last_updated": "2026-12-14",
-        "material_change": null
-      },
-      "relevance": {
-        "level": "high",
-        "rationale": "Supports experimentally tested environmental engineering concepts, design iteration, stakeholder research and implementation funding."
-      }
-    },
-    {
-      "scholarship_id": "walden-live-deliberately-essay",
-      "cycle_id": "walden-live-deliberately-essay-2027",
-      "cycle": "2027",
-      "title": "Live Deliberately Essay Contest",
-      "organization": "The Walden Woods Project",
-      "category": "essay_based",
-      "disciplines": [
-        "any_field"
-      ],
-      "summary": "International original personal essay competition inspired by the work of Henry David Thoreau.",
-      "tags": [
-        "writing",
-        "reflection",
-        "cash-award"
-      ],
-      "official_url": "https://www.walden.org/education/essay-contest/",
-      "application_url": "https://walden.dm.networkforgood.com/forms/essay-contest-submission-form-2026-2027",
-      "sources": [
-        "https://www.walden.org/education/essay-contest/",
-        "https://www.walden.org/the-2026-2027-live-deliberately-essay-contest-is-now-open/",
-        "https://walden.dm.networkforgood.com/forms/essay-contest-submission-form-2026-2027"
-      ],
-      "award": {
-        "currency": "USD",
-        "min_per_recipient": 500,
-        "max_per_recipient": 500,
-        "recipients": 3,
-        "total_program_funding": null,
-        "basis": "one_time",
-        "annual_renewal_amount": null,
-        "renewal_years": null,
-        "max_lifetime_amount": null,
-        "renewal_requirements": null,
-        "permitted_uses": [],
-        "disbursement_timing": "unknown",
-        "disbursement_restrictions": "Typically one winner in each of three age divisions, subject to advisory board discretion. Cash by check in the US or wire abroad, plus a book and certificate. No college deferral specified; payment date and permitted uses not stated."
-      },
-      "costs": {
-        "currency": null,
-        "application_fee": null,
-        "other_costs": null,
-        "notes": "No entry fee stated; reviewed online form contains no payment field."
-      },
-      "eligibility": {
-        "status": "stated",
-        "min_age": 14,
-        "max_age": 21,
-        "age_reference": "application_deadline",
-        "age_rule": "Ages 14–21 at contest close.",
-        "min_grade": null,
-        "max_grade": null,
-        "graduation_years": [],
-        "gpa_requirement": {
-          "min": null,
-          "scale": null,
-          "notes": null
-        },
-        "coursework": [],
-        "residency": {
-          "requirement": "any",
-          "states": [],
-          "countries": [],
-          "notes": "Open worldwide."
-        },
-        "citizenship": {
-          "requirement": "unknown",
-          "notes": "No separate citizenship restriction stated."
-        },
-        "financial_need": {
-          "required": null,
-          "notes": null
-        },
-        "membership": {
-          "required": null,
-          "notes": null
-        },
-        "nomination": {
-          "required": null,
-          "notes": null
-        },
-        "academic_interests": [],
-        "other": [
-          "Past winners cannot enter.",
-          "Contestants under 18 need an adult sponsor to review the submission."
-        ],
-        "exceptions": [
-          "Age 22 allowed for college seniors."
-        ],
-        "notes": "Age divisions 14–16, 17–18 and 19–21."
-      },
-      "application": {
-        "availability": "open_verified",
-        "opens": null,
-        "deadline": "2027-01-18",
-        "deadline_time": "12:00",
-        "deadline_timezone": "America/New_York",
-        "deadline_confidence": "confirmed",
-        "rolling": false,
-        "rounds": [],
-        "process": "Submit one original English-language essay and accompanying image via the official form.",
-        "requirements": {
-          "mandatory": [
-            "Original essay of no more than 750 words in Word document format",
-            "Photograph, drawing or painting of the place described",
-            "Adult sponsor review for minors"
-          ],
-          "optional": []
-        },
-        "essays": [],
-        "recommendations": {
-          "count": null,
-          "notes": null
-        },
-        "transcript": {
-          "required": null,
-          "notes": null
-        },
-        "portfolio": {
-          "required": null,
-          "notes": null
-        },
-        "interviews": {
-          "required": null,
-          "notes": "Finalists may be interviewed."
-        },
-        "selection_criteria": [
-          "Response to prompt",
-          "Focus",
-          "Organization and structure",
-          "Original voice",
-          "Personal reflection"
-        ],
-        "notes": "Sponsor announced the contest open on 2026-10-19. AI-generated work is disqualified. Guidelines specify a 2027 filename suffix but the submission form specifies 2026; confirm correct naming before uploading. Artwork is required but unscored."
-      },
-      "verification": {
-        "status": "verified",
-        "first_discovered": "2026-12-14",
-        "imported_at": "2026-12-15",
-        "last_verified": "2026-12-14",
-        "last_updated": "2026-12-14",
+        "first_discovered": "2026-12-15",
+        "imported_at": "2026-12-16",
+        "last_verified": "2026-12-15",
+        "last_updated": "2026-12-15",
         "material_change": null
       },
       "relevance": {
         "level": "moderate",
-        "rationale": "Develops independent written communication and reflection skills useful across academic disciplines."
+        "rationale": "Supports student engineering experimentation and research communication; in-person travel may outweigh the award for some applicants."
       }
     }
   ]
